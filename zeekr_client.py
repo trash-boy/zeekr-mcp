@@ -278,12 +278,11 @@ class GricClient:
     def user_vehicle_settings(self) -> tuple[int, dict[str, Any]]:
         return self.request("POST", "/ms-tsp-user-setting/api/v1.0/userVeh/setting/query", payload={})
 
-    def app_heartbeat(self, hb_type: int = 1, device_type: str = "2") -> tuple[int, dict[str, Any]]:
-        ts = int(time.time() * 1000)
+    def app_heartbeat(self, hb_type: int = 2, device_type: int = 2, enable_wakeup: bool = True) -> tuple[int, dict[str, Any]]:
         return self.request(
             "POST",
             "/ms-app-online-center/api/v2.0/app/hb",
-            payload={"hbType": hb_type, "deviceType": device_type, "hbTimestamp": ts, "timestamp": ts},
+            payload={"deviceType": device_type, "enableWakeUp": enable_wakeup, "hbType": hb_type, "ts": int(time.time() * 1000)},
         )
 
     # --- Status & Charging ---
@@ -482,10 +481,9 @@ class TocClient:
 
     def activity_sessions(
         self,
-        city_code: str = "310100",
         city_name: str = "上海市",
-        longitude: str = "121.4737",
-        latitude: str = "31.2304",
+        longitude: float = 121.4737,
+        latitude: float = 31.2304,
         page_no: int = 1,
         page_size: int = 20,
     ) -> tuple[int, dict[str, Any]]:
@@ -493,13 +491,21 @@ class TocClient:
             "POST",
             "/zeekrlife-bbs-theme/v1/discovery/pub/list/activitySessionListWithRecommendationsV2",
             payload={
-                "cityCode": city_code,
-                "cityName": city_name,
-                "city": city_name,
-                "longitude": longitude,
-                "latitude": latitude,
+                "carType": "",
+                "themeIp": "",
                 "pageNo": page_no,
                 "pageSize": page_size,
+                "startTime": "",
+                "endTime": "",
+                "activityStatusList": [],
+                "activityOnlineType": "",
+                "organizeType": "",
+                "activityIpList": [],
+                "cityNameFilter": city_name,
+                "cityNamePosition": city_name,
+                "latitude": float(latitude),
+                "longitude": float(longitude),
+                "recommend": 1,
             },
             mode="h5",
             require_auth=False,
@@ -523,8 +529,129 @@ class TocClient:
     def search_shading(self) -> tuple[int, dict[str, Any]]:
         return self.request("GET", "/zeekrlife-dod-search/v2/open/search/shading", require_auth=False)
 
-    def public_dict(self, payload: dict[str, Any] | None = None) -> tuple[int, dict[str, Any]]:
-        return self.request("POST", "/zeekr-configboss/toc/configboss/dict/public/list", payload=payload or {}, require_auth=False)
+    def public_dict(self, type_id: str = "zkapp_domain") -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekr-configboss/toc/configboss/dict/public/list", payload={"typeId": type_id}, require_auth=False)
+
+    # --- Charging Map (ToC side) ---
+    def search_charging_stations(
+        self,
+        latitude: float = 31.2304,
+        longitude: float = 121.4737,
+        delta: float = 0.02,
+        sort_type: int = 2,
+        scope_option: int = 1,
+        search_conditions: list[dict[str, Any]] | None = None,
+        current: int = 1,
+        size: int = 20,
+    ) -> tuple[int, dict[str, Any]]:
+        return self.request(
+            "POST",
+            "/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/V4/station/list",
+            payload={
+                "condition": {
+                    "sortType": sort_type,
+                    "currentLat": latitude,
+                    "currentLng": longitude,
+                    "centerLat": latitude,
+                    "centerLng": longitude,
+                    "topRightLat": latitude + delta,
+                    "topRightLng": longitude + delta,
+                    "bottomLeftLat": latitude - delta,
+                    "bottomLeftLng": longitude - delta,
+                    "scopeOption": scope_option,
+                    "searchConditionList": search_conditions or [],
+                },
+                "current": current,
+                "size": size,
+            },
+        )
+
+    def charging_bubbles(
+        self,
+        latitude: float = 31.2304,
+        longitude: float = 121.4737,
+        delta: float = 0.02,
+        zoom: int = 500,
+    ) -> tuple[int, dict[str, Any]]:
+        return self.request(
+            "POST",
+            "/zeekrlife-bbs-theme/v1/discovery/pub/bubble/charge/getListV2",
+            payload={
+                "currentLat": latitude,
+                "currentLng": longitude,
+                "centerLat": latitude,
+                "centerLng": longitude,
+                "upperRightCornerLat": latitude + delta,
+                "upperRightCornerLng": longitude + delta,
+                "bizType": 3,
+                "mapZoomRatio": zoom,
+            },
+        )
+
+    def charging_map_config(self, province_code: str = "310000", city_code: str = "310100") -> tuple[int, dict[str, Any]]:
+        c1, r1 = self.request("POST", "/zeekrlife-bbs-theme/v1/discovery/v2/pub/chargeMap/functionSetting", payload={})
+        c2, r2 = self.request(
+            "POST",
+            "/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/V4/user/features",
+            payload={"type": 1, "provinceCode": province_code, "cityCode": city_code},
+        )
+        return max(c1, c2), {"function_setting": r1, "user_features": r2}
+
+    def active_charge_order(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-bbs-theme/v1/discovery/order/charge/orderDetail", payload={})
+
+    # --- Service Shops (极氪家门店) ---
+    def search_service_shops(
+        self,
+        city: str = "上海市",
+        latitude: str = "31.2304",
+        longitude: str = "121.4737",
+        sort_type: int = 1,
+        page_no: int = 1,
+        page_size: int = 20,
+    ) -> tuple[int, dict[str, Any]]:
+        return self.request(
+            "POST",
+            "/zeekrlife-mp-integral/v1/shops/pub/queryShops",
+            payload={
+                "city": city,
+                "latitude": str(latitude),
+                "longitude": str(longitude),
+                "sortType": sort_type,
+                "pageNo": page_no,
+                "pageSize": page_size,
+            },
+        )
+
+    # --- Community Deep Read ---
+    def post_detail(self, invitation_id: str) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/zeekrlife-bbs-theme/v1/invitation/pub/detail", query={"id": invitation_id})
+
+    def post_comments(self, module_id: str, module_type: int = 1, page_no: int = 1, page_size: int = 15) -> tuple[int, dict[str, Any]]:
+        return self.request(
+            "GET",
+            "/zeekrlife-bbs-theme/v1/comment/pub/list",
+            query={"moduleId": module_id, "moduleType": module_type, "pageNo": page_no, "pageSize": page_size},
+        )
+
+    def list_topics(self, page_no: int = 1, page_size: int = 20) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/zeekrlife-bbs-theme/v1/topic/pub/list", query={"pageNo": page_no, "pageSize": page_size})
+
+    def bbs_user(self, account_id: str) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/zeekrlife-bbs-theme/v1/bbsUser/pub/user", query={"accountId": account_id})
+
+    # --- Mine Deep Read (Z-Green / Zeekr Value / Check-in Calendar) ---
+    def zgreen_center(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-mp-val/toc/v1/zgreen/center", payload={}, mode="h5")
+
+    def uncollected_energy_balls(self, account_id: str) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-mp-val/v1/carEnergy/getUncollectedBallsPageNew", payload={"accountId": account_id}, mode="h5")
+
+    def zlevel_welfare(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-mp-integral/toc/v1/zlevelWelfare/listDefMsg", payload={}, mode="h5")
+
+    def zeekr_value_tasks(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-mp-integral/v1/zeekr/zeekrTaskList", payload={}, mode="h5")
 
     # --- User, Points, Welfare, Messages, IM ---
     def user_home(self) -> tuple[int, dict[str, Any]]:
@@ -563,8 +690,12 @@ class TocClient:
     def im_address_book(self) -> tuple[int, dict[str, Any]]:
         return self.request("POST", "/zeekrlife-bbs-theme/v1/im/addressBook/listNoGrouping", payload={})
 
-    def im_butler_cards(self) -> tuple[int, dict[str, Any]]:
-        return self.request("POST", "/zeekrlife-bbs-theme/v1/im/zeekrButler/pub/queryCardList", payload={})
+    def im_butler_cards(self, butler_position: str = "5", query_team_id: str = "1") -> tuple[int, dict[str, Any]]:
+        return self.request(
+            "POST",
+            "/zeekrlife-bbs-theme/v1/im/zeekrButler/pub/queryCardList",
+            payload={"butlerPosition": butler_position, "queryTeamId": query_team_id},
+        )
 
     # --- FOTA ---
     def fota_query(self, encrypted_vin: str, model_code: str, language: int = 0) -> tuple[int, dict[str, Any]]:
@@ -614,18 +745,20 @@ class TocClient:
 
 
 class HaohanClient:
-    """Client for Haohan Energy charging network (no request signing; Bearer JWT)."""
+    """Client for Haohan Energy charging network (no request signing; Bearer JWT + SDK headers)."""
 
     HOST = "gateway-prod.haohanpower.tech"
 
-    def __init__(self, bearer_token: str = "", device_code: str = "") -> None:
+    def __init__(self, bearer_token: str = "", app_user: str = "", device_code: str = "") -> None:
         self.bearer_token = bearer_token.strip()
+        self.app_user = app_user.strip()
         self.device_code = device_code.strip() or uuid.uuid4().hex
 
     @classmethod
     def from_env(cls) -> "HaohanClient":
         return cls(
             bearer_token=os.environ.get("ZEEKR_HAOHAN_TOKEN", os.environ.get("ZEEKR_TOC_TOKEN", "")),
+            app_user=os.environ.get("ZEEKR_HAOHAN_APPUSER", os.environ.get("ZEEKR_ACCOUNT_ID", "")),
             device_code=os.environ.get("ZEEKR_TOC_DEVICE_ID", ""),
         )
 
@@ -634,11 +767,22 @@ class HaohanClient:
             "accept": "application/json",
             "content-type": "application/json",
             "accept-encoding": "gzip",
+            "appid": "11001",
+            "channelid": "100000001",
+            "sourcecode": "1",
+            "sdkversion": "2.0.8.9",
+            "devicetype": "IOS",
+            "system": "iOS 27.2.1",
+            "version": "5.1.1",
+            "language": "zh_CN",
+            "datatheme": "light",
+            "xpatternsize": "63",
             "devicecode": self.device_code,
-            "devicetype": "iOS",
             "request-original": "zeekr-app",
             "requestid": uuid.uuid4().hex,
         }
+        if self.app_user:
+            headers["appuser"] = self.app_user
         if self.bearer_token:
             headers["authorization"] = f"Bearer {self.bearer_token}"
         body = json.dumps(payload if payload is not None else {}, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
@@ -649,6 +793,22 @@ class HaohanClient:
 
     def charge_params(self) -> tuple[int, dict[str, Any]]:
         return self.request("POST", "/haohan-charge/common/param/query", {})
+
+    def global_config(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/haohan-base-front/user/global/config", {})
+
+    def station_detail(self, station_id: str) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/haohan-charge/find/station/detail", {"stationId": str(station_id)})
+
+    def station_dynamic(self, station_id: str) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/haohan-charge/find/station/dynamic", {"stationId": str(station_id)})
+
+    def station_connectors(self, station_id: str, current: int = 1, size: int = 20) -> tuple[int, dict[str, Any]]:
+        return self.request(
+            "POST",
+            "/haohan-charge/find/station/connector/page/V2",
+            {"condition": {"stationId": str(station_id)}, "current": current, "size": size},
+        )
 
 
 def format_vehicle_summary(resp: dict[str, Any]) -> dict[str, Any]:

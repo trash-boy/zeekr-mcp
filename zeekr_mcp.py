@@ -29,7 +29,7 @@ from zeekr_client import (
     load_dotenv,
 )
 
-SERVER_INFO = {"name": "zeekr-mcp", "version": "2.0.0"}
+SERVER_INFO = {"name": "zeekr-mcp", "version": "3.0.0"}
 PROTOCOL_VERSION = "2024-11-05"
 
 _EMPTY_SCHEMA = {"type": "object", "properties": {}, "additionalProperties": False}
@@ -132,8 +132,18 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "zeekr_list_activities",
-        "description": "[ToC Public] List community square activity sessions.",
-        "inputSchema": {"type": "object", "properties": {"page_no": {"type": "integer", "default": 1}, "page_size": {"type": "integer", "default": 20}}, "additionalProperties": False},
+        "description": "[ToC Public] List community square activity sessions by city & coordinates.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "city_name": {"type": "string", "default": "上海市"},
+                "latitude": {"type": "number", "default": 31.2304},
+                "longitude": {"type": "number", "default": 121.4737},
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 20},
+            },
+            "additionalProperties": False,
+        },
     },
     {
         "name": "zeekr_get_app_version",
@@ -154,7 +164,147 @@ TOOLS: list[dict[str, Any]] = [
         },
     },
     {"name": "zeekr_get_search_shading", "description": "[ToC Public] Query top search box hot keywords.", "inputSchema": _EMPTY_SCHEMA},
-    {"name": "zeekr_get_public_dict", "description": "[ToC Public] Query global public dictionary (77 entries).", "inputSchema": _EMPTY_SCHEMA},
+    {
+        "name": "zeekr_get_public_dict",
+        "description": "[ToC Public] Query global public dictionary by type_id (default 'zkapp_domain').",
+        "inputSchema": {"type": "object", "properties": {"type_id": {"type": "string", "default": "zkapp_domain"}}, "additionalProperties": False},
+    },
+
+    # --- Charging Map (ToC + Haohan Energy, 7 tools) ---
+    {
+        "name": "zeekr_search_charging_stations",
+        "description": "[Charging Map V4] Search nearby charging stations around (latitude, longitude) with distance, brand, power, price, and free guns.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "latitude": {"type": "number", "default": 31.2304},
+                "longitude": {"type": "number", "default": 121.4737},
+                "delta": {"type": "number", "description": "Bounding box half-size in degrees (~0.02 = ~2km)", "default": 0.02},
+                "sort_type": {"type": "integer", "description": "1=recommended, 2=distance", "default": 2},
+                "current": {"type": "integer", "default": 1},
+                "size": {"type": "integer", "default": 20},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_charging_bubbles",
+        "description": "[Charging Map] Fetch map cluster/station bubbles with live free/total gun badges around (latitude, longitude).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "latitude": {"type": "number", "default": 31.2304},
+                "longitude": {"type": "number", "default": 121.4737},
+                "delta": {"type": "number", "default": 0.02},
+                "zoom": {"type": "integer", "default": 500},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_charging_map_config",
+        "description": "[Charging Map] Query charging map filter definitions and user charging features.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "province_code": {"type": "string", "default": "310000"},
+                "city_code": {"type": "string", "default": "310100"},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {"name": "zeekr_get_active_charge_order", "description": "[Charging Map] Query currently active charging order details.", "inputSchema": _EMPTY_SCHEMA},
+    {
+        "name": "zeekr_get_station_detail",
+        "description": "[Haohan Energy] Get full charging station detail (address, opening hours, time-of-use electricity/service prices, parking fee, score).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"station_id": {"type": "string", "description": "Station ID from zeekr_search_charging_stations"}},
+            "required": ["station_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_station_dynamic",
+        "description": "[Haohan Energy] Get live charging station availability (ableDcCount/dcCount, ableAcCount/acCount, powerRangeStr, review tags).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"station_id": {"type": "string"}},
+            "required": ["station_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_station_connectors",
+        "description": "[Haohan Energy] List individual charging connectors/guns at a station (status, kW power, connector ID, ground lock).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "station_id": {"type": "string"},
+                "current": {"type": "integer", "default": 1},
+                "size": {"type": "integer", "default": 20},
+            },
+            "required": ["station_id"],
+            "additionalProperties": False,
+        },
+    },
+
+    # --- Service Stores & Community Deep Read & Mine Deep Read (7 tools) ---
+    {
+        "name": "zeekr_search_service_shops",
+        "description": "[Service] Search Zeekr service centers / Zeekr Home stores by city and coordinates.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "city": {"type": "string", "default": "上海市"},
+                "latitude": {"type": "string", "default": "31.2304"},
+                "longitude": {"type": "string", "default": "121.4737"},
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 20},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_post_detail",
+        "description": "[Community] Fetch full detail of a community post by invitation id.",
+        "inputSchema": {"type": "object", "properties": {"invitation_id": {"type": "string"}}, "required": ["invitation_id"], "additionalProperties": False},
+    },
+    {
+        "name": "zeekr_get_post_comments",
+        "description": "[Community] List paginated comments on a community post.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "module_id": {"type": "string", "description": "Post/invitation ID"},
+                "module_type": {"type": "integer", "default": 1},
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 15},
+            },
+            "required": ["module_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_list_topics",
+        "description": "[Community] List trending community topics/hashtags for publishing posts.",
+        "inputSchema": {"type": "object", "properties": {"page_no": {"type": "integer", "default": 1}, "page_size": {"type": "integer", "default": 20}}, "additionalProperties": False},
+    },
+    {
+        "name": "zeekr_get_bbs_user",
+        "description": "[Community] Query community user profile by account_id.",
+        "inputSchema": {"type": "object", "properties": {"account_id": {"type": "string"}}, "additionalProperties": False},
+    },
+    {
+        "name": "zeekr_get_zgreen_center",
+        "description": "[Mine] Query Z-Green carbon reduction achievements, rankings, and uncollected energy balls.",
+        "inputSchema": {"type": "object", "properties": {"account_id": {"type": "string"}}, "additionalProperties": False},
+    },
+    {
+        "name": "zeekr_get_zeekr_value_tasks",
+        "description": "[Mine] Query Zeekr Value (极值) level welfare definitions and growth tasks.",
+        "inputSchema": _EMPTY_SCHEMA,
+    },
 
     # --- Plane 2: ToC / mPaaS Authenticated (10 tools) ---
     {"name": "zeekr_get_user_home", "description": "[ToC Auth] Query points (极分), Zeekr value (极值), medals, check-in streak.", "inputSchema": _EMPTY_SCHEMA},
@@ -288,6 +438,9 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
             )
         elif name == "zeekr_list_activities":
             code, data = TocClient.from_env().activity_sessions(
+                city_name=str(args.get("city_name", "上海市")),
+                latitude=float(args.get("latitude", 31.2304)),
+                longitude=float(args.get("longitude", 121.4737)),
                 page_no=int(args.get("page_no", 1)),
                 page_size=int(args.get("page_size", 20)),
             )
@@ -302,7 +455,80 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
         elif name == "zeekr_get_search_shading":
             code, data = TocClient.from_env().search_shading()
         elif name == "zeekr_get_public_dict":
-            code, data = TocClient.from_env().public_dict()
+            code, data = TocClient.from_env().public_dict(str(args.get("type_id", "zkapp_domain")))
+
+        # Charging Map (ToC + Haohan)
+        elif name == "zeekr_search_charging_stations":
+            code, data = TocClient.from_env().search_charging_stations(
+                latitude=float(args.get("latitude", 31.2304)),
+                longitude=float(args.get("longitude", 121.4737)),
+                delta=float(args.get("delta", 0.02)),
+                sort_type=int(args.get("sort_type", 2)),
+                current=int(args.get("current", 1)),
+                size=int(args.get("size", 20)),
+            )
+        elif name == "zeekr_get_charging_bubbles":
+            code, data = TocClient.from_env().charging_bubbles(
+                latitude=float(args.get("latitude", 31.2304)),
+                longitude=float(args.get("longitude", 121.4737)),
+                delta=float(args.get("delta", 0.02)),
+                zoom=int(args.get("zoom", 500)),
+            )
+        elif name == "zeekr_get_charging_map_config":
+            code, data = TocClient.from_env().charging_map_config(
+                province_code=str(args.get("province_code", "310000")),
+                city_code=str(args.get("city_code", "310100")),
+            )
+        elif name == "zeekr_get_active_charge_order":
+            code, data = TocClient.from_env().active_charge_order()
+        elif name == "zeekr_get_station_detail":
+            code, data = HaohanClient.from_env().station_detail(str(args["station_id"]))
+        elif name == "zeekr_get_station_dynamic":
+            code, data = HaohanClient.from_env().station_dynamic(str(args["station_id"]))
+        elif name == "zeekr_get_station_connectors":
+            code, data = HaohanClient.from_env().station_connectors(
+                station_id=str(args["station_id"]),
+                current=int(args.get("current", 1)),
+                size=int(args.get("size", 20)),
+            )
+
+        # Service Shops & Community Deep & Mine Deep
+        elif name == "zeekr_search_service_shops":
+            code, data = TocClient.from_env().search_service_shops(
+                city=str(args.get("city", "上海市")),
+                latitude=str(args.get("latitude", "31.2304")),
+                longitude=str(args.get("longitude", "121.4737")),
+                page_no=int(args.get("page_no", 1)),
+                page_size=int(args.get("page_size", 20)),
+            )
+        elif name == "zeekr_get_post_detail":
+            code, data = TocClient.from_env().post_detail(str(args["invitation_id"]))
+        elif name == "zeekr_get_post_comments":
+            code, data = TocClient.from_env().post_comments(
+                module_id=str(args["module_id"]),
+                module_type=int(args.get("module_type", 1)),
+                page_no=int(args.get("page_no", 1)),
+                page_size=int(args.get("page_size", 15)),
+            )
+        elif name == "zeekr_list_topics":
+            code, data = TocClient.from_env().list_topics(int(args.get("page_no", 1)), int(args.get("page_size", 20)))
+        elif name == "zeekr_get_bbs_user":
+            aid = args.get("account_id") or os.environ.get("ZEEKR_ACCOUNT_ID", "")
+            code, data = TocClient.from_env().bbs_user(str(aid))
+        elif name == "zeekr_get_zgreen_center":
+            tc = TocClient.from_env()
+            c1, r1 = tc.zgreen_center()
+            aid = args.get("account_id") or os.environ.get("ZEEKR_ACCOUNT_ID", "")
+            if aid:
+                c2, r2 = tc.uncollected_energy_balls(str(aid))
+                code, data = max(c1, c2), {"zgreen": r1, "energy_balls": r2}
+            else:
+                code, data = c1, {"zgreen": r1}
+        elif name == "zeekr_get_zeekr_value_tasks":
+            tc = TocClient.from_env()
+            c1, r1 = tc.zlevel_welfare()
+            c2, r2 = tc.zeekr_value_tasks()
+            code, data = max(c1, c2), {"zlevel_welfare": r1, "tasks": r2}
 
         # Plane 2: ToC Authenticated
         elif name == "zeekr_get_user_home":
@@ -330,10 +556,14 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
             c2, r2 = tc.im_butler_cards()
             code, data = max(c1, c2), {"address_book": r1, "butler_cards": r2}
         elif name == "zeekr_get_fota_status":
-            enc_vin = args.get("encrypted_vin") or os.environ.get("ZEEKR_VEHICLE_IDENTIFIER", "")
+            enc_vin = (
+                args.get("encrypted_vin")
+                or os.environ.get("ZEEKR_FOTA_ENCRYPTED_VIN")
+                or os.environ.get("ZEEKR_VEHICLE_IDENTIFIER", "")
+            )
             model_code = args.get("model_code") or os.environ.get("ZEEKR_MODEL_CODE", "")
             if not enc_vin or not model_code:
-                return True, {"error": "encrypted_vin and model_code are required (or set ZEEKR_VEHICLE_IDENTIFIER / ZEEKR_MODEL_CODE in .env)"}
+                return True, {"error": "encrypted_vin and model_code are required (or set ZEEKR_FOTA_ENCRYPTED_VIN / ZEEKR_MODEL_CODE in .env)"}
             tc = TocClient.from_env()
             code, data = tc.fota_query(enc_vin, model_code)
             if args.get("include_night_config", True):

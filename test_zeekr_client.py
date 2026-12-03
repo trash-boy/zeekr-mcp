@@ -130,8 +130,11 @@ class ZeekrSigningTests(unittest.TestCase):
 
         self.assertEqual(r1["result"]["serverInfo"]["name"], "zeekr-mcp")
         tool_names = [t["name"] for t in r2["result"]["tools"]]
-        self.assertEqual(len(tool_names), 38)
+        self.assertEqual(len(tool_names), 52)
         self.assertIn("zeekr_get_soc", tool_names)
+        self.assertIn("zeekr_search_charging_stations", tool_names)
+        self.assertIn("zeekr_get_station_connectors", tool_names)
+        self.assertIn("zeekr_search_service_shops", tool_names)
         self.assertIn("zeekr_remote_control", tool_names)
         self.assertIn("zeekr_publish_post", tool_names)
         self.assertIn("zeekr_raw_request", tool_names)

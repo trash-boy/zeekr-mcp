@@ -221,17 +221,34 @@ x_ca_sign = hashlib.sha1(
 | `POST` | `/svc/journey-statistics-service/api/v2.0/h5/mileageBaseInfo` | `{"vin": "str", "accountId": "str"}` | `mileage`, `monthTotalMileage`, `monthElectricityConsumed`, `monthAvgEc`, `monthDynamicAvgEc`, `existingMonth[]`, `yesterdayDisplay`, `allowRecordMark`, `powerType`, `avgFuelConsumption`（兼容混动/增程） |
 | `POST` | `/svc/ms-charge-manage/api/v2.0/charge/log/queryGroupMouth` | 52B | 按月分组的充电历史记录 |
 
-### 4.2 浩瀚能源充电生态（`*.haohanpower.tech`）
-无请求签名，鉴权仅用 `Authorization: Bearer <Token>` + 固定 SDK 头（`appid`, `channelid`, `sdkversion`, `devicecode`, `sourcecode`, `requestid`）：
-* `POST https://gateway-prod.haohanpower.tech/haohan-base-front/app/config`（充电站引导配置与 H5 白名单）
-* `POST https://gateway-prod.haohanpower.tech/haohan-base-front/sdk/common/sys/config`
-* `POST https://gateway-prod.haohanpower.tech/haohan-charge/common/param/query`（起充超时/占位费文案）
-* `POST https://galaxy-gateway-prod.haohanpower.tech/haohan-data-collect/accept/buried/point`（埋点）
-* `WSS  https://haohan-socket-prod.haohanpower.tech/socket.io/?EIO=...&token=...&transport=websocket`（充电状态 Socket.IO 实时推送）
+### 4.2 浩瀚能源充电生态（`*.haohanpower.tech` + `api-gw-toc` 充电地图协作）
 
-### 4.3 内嵌 H5 商城与活动前端域
-* 商城 Uni-App H5：`zeekrlife-halvie-mall-uni-h5.halvie.com`（如 `/pagesOrder/confirm/index`）
-* 活动/积分/权益 Nuxt H5：`activity-h5.zeekrlife.com`（`/activity/index`、`/csr/mine/integral`、`/vehicleEquity/index`）
+充电地图由 **ToC 网关（列表/气泡） + 浩瀚能源网关（电站详情/实时空枪/逐枪列表）** 双层协作完成：
+
+#### A. ToC 侧充电地图接口（`api-gw-toc.zeekrlife.com`，`APP-SIGN-SECRET-KEY` + `Bearer JWT`）
+| Method | Path | 请求 Body 核心字段 | 响应摘要 |
+|---|---|---|---|
+| `POST` | `/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/V4/station/list` | `{"condition": {"sortType": 2, "currentLat/Lng", "centerLat/Lng", "topRightLat/Lng", "bottomLeftLat/Lng", "scopeOption": 1, "searchConditionList": []}, "current": 1, "size": 20}` | 附近充电站分页列表（站名、距离、品牌、价格、空枪） |
+| `POST` | `/zeekrlife-bbs-theme/v1/discovery/pub/bubble/charge/getListV2` | `{"currentLat/Lng", "centerLat/Lng", "upperRightCornerLat/Lng", "bizType": 3, "mapZoomRatio": 500}` | 地图视野内充电站气泡数组（单次可返 500–700 站） |
+| `POST` | `/zeekrlife-bbs-theme/v1/discovery/v2/pub/chargeMap/functionSetting` | `{}` | 充电地图功能/筛选配置（6 项） |
+| `POST` | `/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/V4/user/features` | `{"type": 1, "provinceCode", "cityCode"}` | 用户充电权益特性 |
+| `POST` | `/zeekrlife-bbs-theme/v1/discovery/order/charge/orderDetail` | `{}` | 当前进行中的充电订单 |
+
+#### B. 浩瀚能源电站详情与实时空枪（`gateway-prod.haohanpower.tech`）
+无请求签名，鉴权使用 `Authorization: Bearer <Token>` + 固定 SDK 头（`appid: 11001`, `channelid: 100000001`, `sourcecode: 1`, `sdkversion: 2.0.8.9`, `devicetype: IOS`, `version: 5.1.1`, `xpatternsize: 63`, `datatheme: light`, `appuser`, `devicecode`, `requestid`）：
+* `POST /haohan-charge/find/station/detail`（`{"stationId": "str"}`）：站名、地址、营业时间、分时电价、总价、评分
+* `POST /haohan-charge/find/station/dynamic`（`{"stationId": "str"}`）：实时快充空闲 `ableDcCount/dcCount`、慢充 `ableAcCount/acCount`、功率范围 `powerRangeStr`、评价标签
+* `POST /haohan-charge/find/station/connector/page/V2`（`{"condition": {"stationId": "str"}, "current": 1, "size": 20}`）：逐枪分页列表（每把枪状态、功率、编号、地锁）
+* `POST /haohan-charge/autoCharge/station/index/icon`（`{"currentLat", "currentLng"}`）：即插即充入口图标
+* `POST /haohan-base-front/app/config` & `/haohan-base-front/user/global/config` & `/haohan-charge/common/param/query`：充电配置与占位费参数
+* `WSS  https://haohan-socket-prod.haohanpower.tech/socket.io/?EIO=...&token=...&transport=websocket`：充电实时 Socket.IO 推送
+* `POST https://hh-wd-prod.haohanpower.tech/common-business/haohan/api/haohan-base-front/member/queryMemberIdentityCard` & `superMemberConfig`：浩瀚超级会员配置
+
+### 4.3 服务网点、社区深度、个人中心深度与极物商城补充接口
+* **服务网点（极氪家）**：`POST api-gw-toc.zeekrlife.com/zeekrlife-mp-integral/v1/shops/pub/queryShops`（`{"city", "latitude", "longitude", "sortType", "pageNo", "pageSize"}`）
+* **社区深度**：`GET /zeekrlife-bbs-theme/v1/invitation/pub/detail?id=...`（帖子详情）、`GET /zeekrlife-bbs-theme/v1/comment/pub/list?moduleId&moduleType=1&pageNo&pageSize`（评论列表）、`GET /zeekrlife-bbs-theme/v1/topic/pub/list?pageNo&pageSize`（热门话题）、`GET /zeekrlife-bbs-theme/v1/bbsUser/pub/user?accountId=...`
+* **个人中心深度（H5 签）**：`POST /zeekrlife-mp-val/toc/v1/zgreen/center`（Z-Green 减排成就与榜单）、`POST /zeekrlife-mp-val/v1/carEnergy/getUncollectedBallsPageNew`（待收能量球）、`POST /zeekrlife-mp-integral/toc/v1/zlevelWelfare/listDefMsg`（极值等级权益）、`POST /zeekrlife-mp-integral/v1/zeekr/zeekrTaskList`（极值成长任务）、`POST /zeekrlife-mp-sic/v1/feign/signincalendar/festival`（签到日历）
+* **极物商城第 5 独立网关（`zkmall-apigw.halvie.com`）**：采用阿里云 API Gateway `x-ca-key` / `x-ca-signature` / `x-ca-signature-headers` 签名，核心接口含 `GET /pub/v7/index/getAppIndexInfo?type=...`、`POST /pub/v2/index/getWaterFallPagingInfo`、`POST /pub/v1/sts/credentials`；前端 H5 域为 `zeekrlife-halvie-mall-uni-h5.halvie.com` 与 `activity-h5.zeekrlife.com`
 
 ---
 
