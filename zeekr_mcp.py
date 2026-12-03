@@ -29,7 +29,7 @@ from zeekr_client import (
     load_dotenv,
 )
 
-SERVER_INFO = {"name": "zeekr-mcp", "version": "4.0.0"}
+SERVER_INFO = {"name": "zeekr-mcp", "version": "4.1.0"}
 PROTOCOL_VERSION = "2024-11-05"
 
 _EMPTY_SCHEMA = {"type": "object", "properties": {}, "additionalProperties": False}
@@ -331,12 +331,25 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "zeekr_publish_post",
-        "description": "[ToC Auth - WRITE] Publish a short community post (动态, max 800 chars). Only call when explicitly requested.",
+        "description": "[ToC Auth - WRITE] Publish a short community post (动态, max 800 chars) with optional topic_ids and img_items ({url, width, height} on zeekrlife-oss). Only call when explicitly requested.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "content": {"type": "string"},
                 "topic_ids": {"type": "array", "items": {"type": "string"}, "default": []},
+                "img_items": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "url": {"type": "string"},
+                            "width": {"type": "integer"},
+                            "height": {"type": "integer"},
+                        },
+                        "required": ["url", "width", "height"],
+                    },
+                    "default": [],
+                },
             },
             "required": ["content"],
             "additionalProperties": False,
@@ -435,6 +448,116 @@ TOOLS: list[dict[str, Any]] = [
                 "keyword": {"type": "string", "default": ""},
                 "page_no": {"type": "integer", "default": 1},
                 "page_size": {"type": "integer", "default": 10},
+            },
+            "additionalProperties": False,
+        },
+    },
+
+    # --- Points, Sign-in, Z-Green & Campaign Tools (10 tools) ---
+    {
+        "name": "zeekr_get_integral_history",
+        "description": "[Points] Query Zeekr points (极分) ledger history (earn & spend records).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 20},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_earn_integral_rules",
+        "description": "[Points] Query official earn-points (赚极分) task list and reward rules.",
+        "inputSchema": _EMPTY_SCHEMA,
+    },
+    {
+        "name": "zeekr_get_uncollected_balls",
+        "description": "[Z-Green] List uncollected Z-Green energy, points, and fragment balls (待领取极分/碎片球).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "account_id": {"type": "string"},
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 20},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_daily_signin",
+        "description": "[Points - WRITE] Execute daily check-in (每日签到). Set with_lucky=true to also trigger the daily lucky draw.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "with_lucky": {"type": "boolean", "default": False},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_daily_signin_lucky",
+        "description": "[Points - WRITE] Trigger daily sign-in lucky draw (签到抽奖).",
+        "inputSchema": _EMPTY_SCHEMA,
+    },
+    {
+        "name": "zeekr_signin_omission",
+        "description": "[Points - WRITE] Retroactive sign-in for a missed day (漏签补签). Pass optional payload fields if required.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "payload": {"type": "object", "default": {}},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_collect_energy_balls",
+        "description": "[Z-Green - WRITE] Collect uncollected Z-Green energy/points/fragment balls. Set collect_all=true for collectedAllEnergy or provide ball_ids/payload for collectIntegralZeekrBalls.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "ball_ids": {"type": "array", "items": {"type": "string"}},
+                "collect_all": {"type": "boolean", "default": False},
+                "payload": {"type": "object"},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_user_posts",
+        "description": "[Community] List published posts of the current user (or specified account_id), including attached topicInfos and imgItemList.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "account_id": {"type": "string"},
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 20},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_topic_detail",
+        "description": "[Community] Query full topic description, rules, post count, and interaction count by topic_id.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "topic_id": {"type": "string"},
+            },
+            "required": ["topic_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_scan_points_campaigns",
+        "description": "[Community / Points] Scan trending topics for points/prize campaigns and cross-reference against the current user's published posts to show joined vs missed campaigns.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 15},
+                "user_post_limit": {"type": "integer", "default": 50},
             },
             "additionalProperties": False,
         },
@@ -717,7 +840,11 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
             content = str(args.get("content", "")).strip()
             if not content:
                 return True, {"error": "content cannot be empty"}
-            code, data = TocClient.from_env().publish_post(content, topic_ids=args.get("topic_ids"))
+            code, data = TocClient.from_env().publish_post(
+                content,
+                topic_ids=args.get("topic_ids"),
+                img_items=args.get("img_items"),
+            )
         elif name == "zeekr_delete_post":
             inv_id = str(args.get("invitation_id", "")).strip()
             if not inv_id:
@@ -755,6 +882,55 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
                 keyword=str(args.get("keyword", "")),
                 page_no=int(args.get("page_no", 1)),
                 page_size=int(args.get("page_size", 10)),
+            )
+
+        # Points, Sign-in, Z-Green & Campaigns
+        elif name == "zeekr_get_integral_history":
+            code, data = TocClient.from_env().integral_history(
+                page_no=int(args.get("page_no", 1)),
+                page_size=int(args.get("page_size", 20)),
+            )
+        elif name == "zeekr_get_earn_integral_rules":
+            code, data = TocClient.from_env().earn_integral_rules()
+        elif name == "zeekr_get_uncollected_balls":
+            code, data = TocClient.from_env().uncollected_energy_balls(
+                account_id=args.get("account_id"),
+                page_no=int(args.get("page_no", 1)),
+                page_size=int(args.get("page_size", 20)),
+            )
+        elif name == "zeekr_daily_signin":
+            tc = TocClient.from_env()
+            code, data = tc.daily_signin()
+            if args.get("with_lucky"):
+                c2, r2 = tc.daily_signin_lucky()
+                code = max(code, c2)
+                data = {"signin": data, "lucky": r2}
+        elif name == "zeekr_daily_signin_lucky":
+            code, data = TocClient.from_env().daily_signin_lucky()
+        elif name == "zeekr_signin_omission":
+            code, data = TocClient.from_env().signin_omission(args.get("payload"))
+        elif name == "zeekr_collect_energy_balls":
+            code, data = TocClient.from_env().collect_energy_balls(
+                ball_ids=args.get("ball_ids"),
+                collect_all=bool(args.get("collect_all", False)),
+                payload=args.get("payload"),
+            )
+        elif name == "zeekr_get_user_posts":
+            code, data = TocClient.from_env().user_posts(
+                account_id=args.get("account_id"),
+                page_no=int(args.get("page_no", 1)),
+                page_size=int(args.get("page_size", 20)),
+            )
+        elif name == "zeekr_get_topic_detail":
+            tid = str(args.get("topic_id", "")).strip()
+            if not tid:
+                return True, {"error": "topic_id is required"}
+            code, data = TocClient.from_env().topic_detail(tid)
+        elif name == "zeekr_scan_points_campaigns":
+            code, data = TocClient.from_env().scan_points_campaigns(
+                page_no=int(args.get("page_no", 1)),
+                page_size=int(args.get("page_size", 15)),
+                user_post_limit=int(args.get("user_post_limit", 50)),
             )
 
         # Local 1,073-endpoint catalog search

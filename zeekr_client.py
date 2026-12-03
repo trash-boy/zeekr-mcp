@@ -828,6 +828,17 @@ class TocClient:
     def list_topics(self, page_no: int = 1, page_size: int = 20) -> tuple[int, dict[str, Any]]:
         return self.request("GET", "/zeekrlife-bbs-theme/v1/topic/pub/list", query={"pageNo": page_no, "pageSize": page_size})
 
+    def topic_detail(self, topic_id: str) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/zeekrlife-bbs-theme/v1/topic/pub/detail", query={"id": str(topic_id)})
+
+    def user_posts(self, account_id: str | None = None, page_no: int = 1, page_size: int = 20) -> tuple[int, dict[str, Any]]:
+        aid = self.resolve_account_id(account_id)
+        return self.request(
+            "GET",
+            "/zeekrlife-bbs-theme/v1/invitation/pub/list",
+            query={"accountId": aid, "pageNo": page_no, "pageSize": page_size},
+        )
+
     def resolve_account_id(self, explicit: str | None = None) -> str:
         """Resolve the 19-digit ToC accountId from explicit arg, env, or user_profile()."""
         if explicit and explicit.strip():
@@ -847,18 +858,111 @@ class TocClient:
         aid = self.resolve_account_id(account_id)
         return self.request("GET", "/zeekrlife-bbs-theme/v1/bbsUser/pub/user", query={"accountId": aid})
 
-    # --- Mine Deep Read (Z-Green / Zeekr Value / Check-in Calendar) ---
+    # --- Mine Deep Read & Points / Sign-in / Z-Green ---
     def zgreen_center(self) -> tuple[int, dict[str, Any]]:
         return self.request("POST", "/zeekrlife-mp-val/toc/v1/zgreen/center", payload={}, mode="h5")
 
-    def uncollected_energy_balls(self, account_id: str) -> tuple[int, dict[str, Any]]:
-        return self.request("POST", "/zeekrlife-mp-val/v1/carEnergy/getUncollectedBallsPageNew", payload={"accountId": account_id}, mode="h5")
+    def uncollected_energy_balls(
+        self,
+        account_id: str | None = None,
+        page_no: int = 1,
+        page_size: int = 20,
+    ) -> tuple[int, dict[str, Any]]:
+        payload: dict[str, Any] = {"pageNo": page_no, "pageSize": page_size}
+        aid = self.resolve_account_id(account_id)
+        if aid:
+            payload["accountId"] = aid
+        return self.request("POST", "/zeekrlife-mp-val/v1/carEnergy/getUncollectedBallsPageNew", payload=payload)
+
+    def collect_energy_balls(
+        self,
+        ball_ids: list[str] | None = None,
+        collect_all: bool = False,
+        payload: dict[str, Any] | None = None,
+    ) -> tuple[int, dict[str, Any]]:
+        if collect_all:
+            return self.request("POST", "/zeekrlife-mp-val/v1/carEnergy/collectedAllEnergy", payload=payload or {})
+        body = dict(payload or {})
+        if ball_ids is not None and "ids" not in body and "idList" not in body:
+            body["ids"] = [str(x) for x in ball_ids]
+        return self.request("POST", "/zeekrlife-mp-val/v1/carEnergy/collectIntegralZeekrBalls", payload=body)
 
     def zlevel_welfare(self) -> tuple[int, dict[str, Any]]:
         return self.request("POST", "/zeekrlife-mp-integral/toc/v1/zlevelWelfare/listDefMsg", payload={}, mode="h5")
 
     def zeekr_value_tasks(self) -> tuple[int, dict[str, Any]]:
         return self.request("POST", "/zeekrlife-mp-integral/v1/zeekr/zeekrTaskList", payload={}, mode="h5")
+
+    def integral_history(self, page_no: int = 1, page_size: int = 20) -> tuple[int, dict[str, Any]]:
+        return self.request(
+            "POST",
+            "/zeekrlife-mp-integral/v2/integral/detail",
+            payload={"pageNo": page_no, "pageSize": page_size},
+        )
+
+    def earn_integral_rules(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/zeekrlife-mp-integral/v2/integral/open/earnIntegral")
+
+    def daily_signin(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-app-user/v1/sign", payload={})
+
+    def daily_signin_lucky(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-app-user/v1/sign/lucky", payload={})
+
+    def signin_omission(self, payload: dict[str, Any] | None = None) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-app-user/v3/sign/omission", payload=payload or {})
+
+    def scan_points_campaigns(
+        self,
+        page_no: int = 1,
+        page_size: int = 15,
+        user_post_limit: int = 50,
+    ) -> tuple[int, dict[str, Any]]:
+        """List trending community topics, inspect topic details for points/prize rules, and check user participation."""
+        c1, t_resp = self.list_topics(page_no=page_no, page_size=min(max(page_size, 1), 30))
+        c2, p_resp = self.user_posts(page_no=1, page_size=user_post_limit)
+        posts = ((p_resp.get("data") or {}).get("list") or []) if isinstance(p_resp, dict) else []
+        joined_topics: dict[str, list[str]] = {}
+        for post in posts:
+            pid = str(post.get("id") or "")
+            for tp in post.get("topicInfos") or []:
+                tid = str(tp.get("topicId") or tp.get("id") or "")
+                if tid:
+                    joined_topics.setdefault(tid, []).append(pid)
+
+        topics = ((t_resp.get("data") or {}).get("list") or []) if isinstance(t_resp, dict) else []
+        keywords = ("极分", "瓜分", "积分", "有礼", "好礼", "奖", "福利", "礼盒", "周边")
+        campaigns: list[dict[str, Any]] = []
+        for tp in topics:
+            tid = str(tp.get("topicId") or tp.get("id") or "")
+            title = str(tp.get("topicTitle") or tp.get("title") or "")
+            content = str(tp.get("content") or "")
+            if tid and not content:
+                dc, d_resp = self.topic_detail(tid)
+                if dc == 200 and isinstance(d_resp, dict):
+                    detail_data = d_resp.get("data") or {}
+                    if isinstance(detail_data, dict):
+                        content = str(detail_data.get("content") or "")
+            blob = f"{title} {content}"
+            is_points_campaign = any(k in blob for k in keywords)
+            campaigns.append(
+                {
+                    "topic_id": tid,
+                    "title": title,
+                    "is_points_campaign": is_points_campaign,
+                    "participated": tid in joined_topics,
+                    "user_post_ids": joined_topics.get(tid, []),
+                    "content_num": tp.get("contentNum"),
+                    "interact_num": tp.get("interactNum"),
+                    "summary": content.replace("\n", " ")[:180],
+                }
+            )
+        return max(c1, c2), {
+            "total_topics_scanned": len(topics),
+            "user_posts_scanned": len(posts),
+            "points_campaigns": [c for c in campaigns if c["is_points_campaign"]],
+            "all_topics": campaigns,
+        }
 
     # --- User, Points, Welfare, Messages, IM ---
     def user_home(self) -> tuple[int, dict[str, Any]]:

@@ -150,11 +150,13 @@ class ZeekrSigningTests(unittest.TestCase):
     def test_all_mcp_tool_schemas_valid(self) -> None:
         names = [t["name"] for t in TOOLS]
         self.assertEqual(len(names), len(set(names)), "Duplicate MCP tool names detected")
-        self.assertEqual(len(names), 80)
+        self.assertEqual(len(names), 90)
         for t in TOOLS:
             self.assertTrue(t["name"].startswith("zeekr_"))
             self.assertTrue(t["description"])
             self.assertEqual(t["inputSchema"]["type"], "object")
+        pub = next(t for t in TOOLS if t["name"] == "zeekr_publish_post")
+        self.assertIn("img_items", pub["inputSchema"]["properties"])
 
     def test_search_api_catalog_tool(self) -> None:
         from zeekr_mcp import dispatch_tool
@@ -178,6 +180,16 @@ class ZeekrSigningTests(unittest.TestCase):
             "zeekr_get_orders",
             "zeekr_global_search",
             "zeekr_search_api_catalog",
+            "zeekr_get_integral_history",
+            "zeekr_get_earn_integral_rules",
+            "zeekr_get_uncollected_balls",
+            "zeekr_daily_signin",
+            "zeekr_daily_signin_lucky",
+            "zeekr_signin_omission",
+            "zeekr_collect_energy_balls",
+            "zeekr_get_user_posts",
+            "zeekr_get_topic_detail",
+            "zeekr_scan_points_campaigns",
         ):
             self.assertIn(tool, names)
 
@@ -209,8 +221,8 @@ class ZeekrSigningTests(unittest.TestCase):
 
         self.assertEqual(r1["result"]["serverInfo"]["name"], "zeekr-mcp")
         tool_names = [t["name"] for t in r2["result"]["tools"]]
-        self.assertEqual(len(tool_names), 80)
-        for must_have in ("zeekr_get_soc", "zeekr_search_charging_stations", "zeekr_get_station_connectors", "zeekr_search_service_shops", "zeekr_remote_control", "zeekr_publish_post", "zeekr_raw_request"):
+        self.assertEqual(len(tool_names), 90)
+        for must_have in ("zeekr_get_soc", "zeekr_search_charging_stations", "zeekr_get_station_connectors", "zeekr_search_service_shops", "zeekr_remote_control", "zeekr_publish_post", "zeekr_scan_points_campaigns", "zeekr_daily_signin", "zeekr_collect_energy_balls", "zeekr_raw_request"):
             self.assertIn(must_have, tool_names)
 
 
