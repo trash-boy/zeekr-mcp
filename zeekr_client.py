@@ -47,6 +47,47 @@ def load_dotenv(path: Path) -> None:
             os.environ[k] = v
 
 
+def _dotenv_path() -> Path:
+    override = os.environ.get("ZEEKR_ENV_FILE", "").strip()
+    if override:
+        return Path(override).expanduser()
+    return Path(__file__).resolve().parent / ".env"
+
+
+def persist_tokens(access_token: str, refresh_token: str) -> bool:
+    """Write refreshed tokens back into .env so the next process start reuses them."""
+    path = _dotenv_path()
+    if not access_token and not refresh_token:
+        return False
+    try:
+        text = path.read_text(encoding="utf-8") if path.is_file() else ""
+        updates = {}
+        if access_token:
+            updates["ZEEKR_GRIC_ACCESS_TOKEN"] = access_token
+        if refresh_token:
+            updates["ZEEKR_GRIC_REFRESH_TOKEN"] = refresh_token
+        lines = text.splitlines()
+        seen = set()
+        for i, line in enumerate(lines):
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+            key = stripped.split("=", 1)[0].strip()
+            if key in updates:
+                lines[i] = f"{key}={updates[key]}"
+                seen.add(key)
+        for key, value in updates.items():
+            if key not in seen:
+                lines.append(f"{key}={value}")
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        tmp.chmod(0o600)
+        tmp.replace(path)
+        return True
+    except OSError:
+        return False
+
+
 def _decode_response(resp: Any) -> dict[str, Any]:
     raw = resp.read()
     enc = (resp.headers.get("Content-Encoding") or "").lower()
@@ -147,6 +188,19 @@ def gric_sign(
     return sts, sig
 
 
+# GRIC error codes that mean "the access token is gone/expired" rather than
+# "this endpoint is not authorized for your account".
+AUTH_EXPIRED_CODES = {"00A03", "00A04", "1000P002", "1000P003", "000004", "010001"}
+ENDPOINT_DENIED_CODES = {"079001", "079002", "00A06"}
+
+
+def _is_auth_expired(code: int, body: Any) -> bool:
+    api_code = str(body.get("code", "")) if isinstance(body, dict) else ""
+    if api_code in ENDPOINT_DENIED_CODES:
+        return False
+    return code == 401 or api_code in AUTH_EXPIRED_CODES
+
+
 class GricClient:
     """Client for gric-z-api.geely.com / gric-api.geely.com (v2.1) & snc-static.zeekrlife.com/svc (v2.0)."""
 
@@ -192,6 +246,64 @@ class GricClient:
         )
 
     def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        host: str | None = None,
+        query: dict[str, Any] | None = None,
+        payload: Any = None,
+        with_identifier: bool = True,
+        with_auth: bool = True,
+        sig_version: str = "2.1",
+        auto_refresh: bool = True,
+    ) -> tuple[int, dict[str, Any]]:
+        code, body = self._send(
+            method,
+            path,
+            host=host,
+            query=query,
+            payload=payload,
+            with_identifier=with_identifier,
+            with_auth=with_auth,
+            sig_version=sig_version,
+        )
+        if auto_refresh and with_auth and _is_auth_expired(code, body) and self.refresh_token_val:
+            if self._try_refresh():
+                code, body = self._send(
+                    method,
+                    path,
+                    host=host,
+                    query=query,
+                    payload=payload,
+                    with_identifier=with_identifier,
+                    with_auth=with_auth,
+                    sig_version=sig_version,
+                )
+        return code, body
+
+    def _try_refresh(self) -> bool:
+        """Refresh the access token once and persist it. Returns True on success."""
+        try:
+            code, body = self.refresh_tokens()
+        except (RuntimeError, OSError):
+            return False
+        if code != 200 or not isinstance(body, dict) or str(body.get("code")) != "0":
+            return False
+        data = body.get("data") or {}
+        access = str(data.get("accessToken") or "").strip()
+        refresh = str(data.get("refreshToken") or "").strip()
+        if not access:
+            return False
+        self.access_token = access
+        os.environ["ZEEKR_GRIC_ACCESS_TOKEN"] = access
+        if refresh:
+            self.refresh_token_val = refresh
+            os.environ["ZEEKR_GRIC_REFRESH_TOKEN"] = refresh
+        persist_tokens(access, refresh)
+        return True
+
+    def _send(
         self,
         method: str,
         path: str,
@@ -258,6 +370,7 @@ class GricClient:
             payload={"refreshToken": rt},
             with_identifier=False,
             with_auth=False,
+            auto_refresh=False,
         )
 
     def favorite_vehicles(self) -> tuple[int, dict[str, Any]]:
@@ -366,6 +479,84 @@ class GricClient:
             "POST",
             "/ms-charge-manage/api/v2.0/charge/log/queryGroupMouth",
             payload=payload or {},
+        )
+
+    # --- Deep status sub-resources (verified live 2026-12-03) ---
+    def power_mode(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-vehicle-status/api/v1.0/vehicle/status/powerMode")
+
+    def qrvs_status(self) -> tuple[int, dict[str, Any]]:
+        """Quick-refresh vehicle status: charger state, voltage/current/power."""
+        return self.request("GET", "/ms-vehicle-status/api/v1.0/vehicle/status/qrvs")
+
+    def vtm_status(self) -> tuple[int, dict[str, Any]]:
+        """VTM (vehicle thermal management / pre-climate) state."""
+        return self.request("GET", "/ms-vehicle-status/api/v1.0/vehicle/status/vtm")
+
+    def fridge_status(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-vehicle-status/api/v1.0/vehicle/status/carFridge")
+
+    def widget_status(self) -> tuple[int, dict[str, Any]]:
+        """Compact status payload used by the home-screen widget."""
+        return self.request("GET", "/ms-vehicle-status/api/v2.0/vehicle/status/widget")
+
+    def charging_plan(self) -> tuple[int, dict[str, Any]]:
+        """Scheduled charging plan (start/end time, target SOC)."""
+        return self.request("GET", "/ms-charge-manage/api/v1.0/charge/getChargingPlanNew")
+
+    def latest_discharge_soc(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-charge-manage/api/v1.0/charge/getLatestDischargeSoc")
+
+    def latest_travel_plan(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-charge-manage/api/v1.0/charge/getLatestTravelPlanNew")
+
+    def booking_vtm(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-charge-manage/api/v1.0/charge/getBookingVtm")
+
+    def travel_plan(self) -> tuple[int, dict[str, Any]]:
+        """Departure/booking travel plan list (v2, POST with empty body)."""
+        return self.request("POST", "/ms-charge-manage/api/v2.0/charge/getTravelPlan", payload={})
+
+    def ai_climate_status(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-remote-control/api/v1.0/remoteControl/queryAiClimate")
+
+    def smart_temp(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-app-bff/api/v1.0/remoteControl/getSmartTemp")
+
+    def fridge_data(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-app-bff/api/v1.0/remoteControl/queryFridgeData")
+
+    def trip_journal(self, page_no: int = 1, page_size: int = 10) -> tuple[int, dict[str, Any]]:
+        """Trip journal (行车日志) paged list."""
+        return self.request(
+            "POST",
+            "/ms-vehicle-trail/api/v1.0/journalLog/trip/listForPage",
+            payload={"current": page_no, "pageSize": page_size},
+        )
+
+    def car_message_count(self) -> tuple[int, dict[str, Any]]:
+        return self.request("GET", "/ms-app-message-center/api/v1.0/car/message/messageCount")
+
+    def iot_products(self) -> tuple[int, dict[str, Any]]:
+        """IoT accessory catalog (灵动贴/安全舱/机械臂/...)."""
+        return self.request("GET", "/ms-iot-device/api/v1.0/iot/product/modelProductList")
+
+    def fence_page(self, page_no: int = 1, page_size: int = 10) -> tuple[int, dict[str, Any]]:
+        """Geofence (电子围栏) list."""
+        return self.request(
+            "POST",
+            "/ms-vehicle-defence/api/v1.0/fence/page",
+            payload={"pageNo": page_no, "pageSize": page_size},
+        )
+
+    def sentinel_photo_list(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/ms-vehicle-guard/api/v1.0/sentinel/queryPhotoList", payload={})
+
+    def digital_key_slots(self) -> tuple[int, dict[str, Any]]:
+        return self.request(
+            "POST",
+            "/ms-tsp-dkbs-geely/api/v1.0/app/digital-key-center/get-remaining-slot-quantity",
+            payload={"deviceId": self.device_id},
         )
 
 
@@ -973,8 +1164,19 @@ def main() -> int:
         "home", "profile", "messages", "integral", "online-devices", "vehicle-menu",
         "im-contacts", "zgreen", "zeekr-value", "fota", "topics", "haohan-config",
         "charging-map-config", "active-charge-order",
+        "power-mode", "qrvs", "vtm", "fridge", "widget", "charging-plan", "discharge-soc",
+        "travel-plan-latest", "booking-vtm", "travel-plan", "ai-climate", "smart-temp",
+        "fridge-data", "car-msg-count", "iot-products", "sentinel-photos", "key-slots",
     ):
         sub.add_parser(name)
+
+    p_tj = sub.add_parser("trip-journal", help="Paged trip journal (行车日志)")
+    p_tj.add_argument("--page", type=int, default=1)
+    p_tj.add_argument("--size", type=int, default=10)
+
+    p_fn = sub.add_parser("fences", help="List geofences (电子围栏)")
+    p_fn.add_argument("--page", type=int, default=1)
+    p_fn.add_argument("--size", type=int, default=10)
 
     p_cs = sub.add_parser("charging-stations", help="Search nearby charging stations")
     p_cs.add_argument("--lat", type=float, default=31.2304)
@@ -1053,6 +1255,25 @@ def main() -> int:
             "haohan-config": lambda: HaohanClient.from_env().app_config(),
             "charging-map-config": lambda: TocClient.from_env().charging_map_config(),
             "active-charge-order": lambda: TocClient.from_env().active_charge_order(),
+            "power-mode": lambda: GricClient.from_env().power_mode(),
+            "qrvs": lambda: GricClient.from_env().qrvs_status(),
+            "vtm": lambda: GricClient.from_env().vtm_status(),
+            "fridge": lambda: GricClient.from_env().fridge_status(),
+            "widget": lambda: GricClient.from_env().widget_status(),
+            "charging-plan": lambda: GricClient.from_env().charging_plan(),
+            "discharge-soc": lambda: GricClient.from_env().latest_discharge_soc(),
+            "travel-plan-latest": lambda: GricClient.from_env().latest_travel_plan(),
+            "booking-vtm": lambda: GricClient.from_env().booking_vtm(),
+            "travel-plan": lambda: GricClient.from_env().travel_plan(),
+            "ai-climate": lambda: GricClient.from_env().ai_climate_status(),
+            "smart-temp": lambda: GricClient.from_env().smart_temp(),
+            "fridge-data": lambda: GricClient.from_env().fridge_data(),
+            "trip-journal": lambda: GricClient.from_env().trip_journal(args.page, args.size),
+            "car-msg-count": lambda: GricClient.from_env().car_message_count(),
+            "iot-products": lambda: GricClient.from_env().iot_products(),
+            "fences": lambda: GricClient.from_env().fence_page(args.page, args.size),
+            "sentinel-photos": lambda: GricClient.from_env().sentinel_photo_list(),
+            "key-slots": lambda: GricClient.from_env().digital_key_slots(),
             "charging-bubbles": lambda: TocClient.from_env().charging_bubbles(latitude=args.lat, longitude=args.lng),
             "station-detail": lambda: HaohanClient.from_env().station_detail(args.station_id),
             "station-dynamic": lambda: HaohanClient.from_env().station_dynamic(args.station_id),

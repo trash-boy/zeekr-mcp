@@ -102,6 +102,45 @@ x-vehicle-series (Base64 车型平台代号，如 DC1E-A3 -> REMxRS1BMw==)
 
 ---
 
+### 2.2b 2026-12-03 新增实测通过的 19 条只读路由
+
+这 19 条来自公开仓库（`RexzeLu/zeekr_ha`、`Fryyyyy/zeekr_ev_api`、`shovelshit/LynkCoHelper`）的路由清单，
+再用本仓库账号逐条探活确认，全部返回 `HTTP 200 / code=0`。复现脚本：`scripts/probe_endpoints.py`。
+
+| Method | Path（Host: `gric-z-api.geely.com`） | 响应 `data` 实测形态 |
+|---|---|---|
+| `GET` | `/ms-vehicle-status/api/v1.0/vehicle/status/powerMode` | `{"powerMode":"0"}` |
+| `GET` | `/ms-vehicle-status/api/v1.0/vehicle/status/qrvs` | `chargerState`, `chargeVoltage`, `chargeCurrent`, `chargeSpeed`, `chargePower`, `dcChargePowerLimitSts`, `updateTime` |
+| `GET` | `/ms-vehicle-status/api/v1.0/vehicle/status/vtm` | `activeStatus`, `currentTemperature`, `vtmTsActive`, `vtmModel.setting[]` |
+| `GET` | `/ms-vehicle-status/api/v1.0/vehicle/status/carFridge` | `activeStatus`, `currentTemperature`, `fridgeModel.setting[]` |
+| `GET` | `/ms-vehicle-status/api/v2.0/vehicle/status/widget` | 精简版 `electricVehicleStatus` 等（桌面微件同源） |
+| `GET` | `/ms-charge-manage/api/v1.0/charge/getChargingPlanNew` | `timerId`, `target`, `startTime`, `endTime`, `command`, `setting` |
+| `GET` | `/ms-charge-manage/api/v1.0/charge/getLatestDischargeSoc` | `{"soc":"200","socTime":"...","vin":"..."}` |
+| `GET` | `/ms-charge-manage/api/v1.0/charge/getLatestTravelPlanNew` | `timerId`, `scheduleList[]` |
+| `GET` | `/ms-charge-manage/api/v1.0/charge/getBookingVtm` | 常为 `null`（未预约时） |
+| `POST` | `/ms-charge-manage/api/v2.0/charge/getTravelPlan` | `[{"btId","name","sts","bookingType","cycleTimes":[...]}]`（GET 会返回 `method not allowed`） |
+| `GET` | `/ms-remote-control/api/v1.0/remoteControl/queryAiClimate` | `"stop"`（字符串） |
+| `GET` | `/ms-app-bff/api/v1.0/remoteControl/getSmartTemp` | 未设置时为 `null` |
+| `GET` | `/ms-app-bff/api/v1.0/remoteControl/queryFridgeData` | 未开启时为 `null` |
+| `POST` | `/ms-vehicle-trail/api/v1.0/journalLog/trip/listForPage` | `{"current","pageSize","total","pages","lastId","data"}`，body `{"current":1,"pageSize":10}` |
+| `GET` | `/ms-app-message-center/api/v1.0/car/message/messageCount` | `{"alarmsTotal":0}` |
+| `GET` | `/ms-iot-device/api/v1.0/iot/product/modelProductList` | `[{"productId","productName"}]`（灵动贴/安全舱/机械臂…） |
+| `POST` | `/ms-vehicle-defence/api/v1.0/fence/page` | 围栏数组，body `{"pageNo":1,"pageSize":10}` |
+| `POST` | `/ms-vehicle-guard/api/v1.0/sentinel/queryPhotoList` | `{"displayTime","photos":[],"reqId","vin"}` |
+| `POST` | `/ms-tsp-dkbs-geely/api/v1.0/app/digital-key-center/get-remaining-slot-quantity` | `{"remainingSlotQuantity":8}`，body `{"deviceId":"..."}` |
+
+同批探测到的「存在但当前账号无权限 / 需额外参数」路由（保留备查，不要反复试）：
+
+| Method | Path | 实测返回 |
+|---|---|---|
+| `GET` | `/ms-vehicle-account/api/v2.0/model/series/getAllModelYearStyle` | `HTTP 401 / 079001 此接口未被授权` |
+| `GET` | `/ms-app-bff/api/1.0/permissions` | `HTTP 400 / 00A06 签名或参数校验失败`（需 `tspPlatform` 等参数） |
+| `POST` | `/ms-app-bff/api/v1.0/certificate-center/getVehicleCertificate` | `HTTP 200 / code=1067B002`（需证书参数） |
+| `GET` | `/sentinel-monitoring-service/api/v2.0/alarm/event/query` | `HTTP 400 / 56A02`（要求 GET 但需合法查询条件） |
+| `POST` | `/ms-tsp-dkbs-geely/api/v1.0/app/digital-key-center/key-status` | `HTTP 400 / 1000P001`（需 keyId 等参数） |
+
+> 令牌过期时 `GricClient.request()` 会自动调用 `refresh/token` 换新并重试一次，成功后把新 token 写回 `.env`（`ZEEKR_ENV_FILE` 可覆盖路径）。
+
 ### 2.3 `GET /ms-vehicle-status/api/v2.0/vehicle/status/latest` 完整响应字段表（125+ 字段）
 
 | 区块 | 字段数 | 全部实测字段名 |

@@ -355,6 +355,49 @@ TOOLS: list[dict[str, Any]] = [
         "inputSchema": _EMPTY_SCHEMA,
     },
 
+    # --- Deep status / plans / defence (19 tools, all verified live 2026-12-03) ---
+    {"name": "zeekr_get_power_mode", "description": "[GRIC Deep] Query power mode (0=off/standby, 1=on, 2=ready).", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_qrvs", "description": "[GRIC Deep] Quick-refresh charge state: chargerState, chargeVoltage/Current/Speed/Power, dcChargePowerLimitSts.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_vtm", "description": "[GRIC Deep] Query VTM thermal-management / pre-climate state and its setting list.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_fridge", "description": "[GRIC Deep] Query in-car fridge state (activeStatus, temperature, per-compartment settings).", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_widget_status", "description": "[GRIC Deep] Query the compact home-screen widget status payload.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_charging_plan", "description": "[GRIC Deep] Query the scheduled charging plan (timerId, target SOC, startTime/endTime).", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_discharge_soc", "description": "[GRIC Deep] Query the latest V2L/discharge SOC snapshot.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_latest_travel_plan", "description": "[GRIC Deep] Query the most recent departure/travel plan snapshot.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_booking_vtm", "description": "[GRIC Deep] Query the booking VTM (pre-conditioning booking) record.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_travel_plan_list", "description": "[GRIC Deep] Query the v2 departure-plan list (BookTravel / cycle times per weekday).", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_ai_climate", "description": "[GRIC Deep] Query AI climate state (returns the current AI climate command, e.g. stop).", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_smart_temp", "description": "[GRIC Deep] Query the smart-temperature remote-control setting.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_fridge_data", "description": "[GRIC Deep] Query fridge data from the app BFF remote-control service.", "inputSchema": _EMPTY_SCHEMA},
+    {
+        "name": "zeekr_get_trip_journal",
+        "description": "[GRIC Deep] Query the paged trip journal (行车日志) list.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 10},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {"name": "zeekr_get_car_message_count", "description": "[GRIC Deep] Query unread in-car alarm message count.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_list_iot_products", "description": "[GRIC Deep] List IoT accessory catalog (灵动贴, 安全舱, 机械臂, ...).", "inputSchema": _EMPTY_SCHEMA},
+    {
+        "name": "zeekr_list_fences",
+        "description": "[GRIC Deep] List geofences (电子围栏) configured for the vehicle.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 10},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {"name": "zeekr_get_sentinel_photos", "description": "[GRIC Deep] Query sentry photo list from the vehicle-guard service (CN exclusive).", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_digital_key_slots", "description": "[GRIC Deep] Query remaining digital-key slots for this device.", "inputSchema": _EMPTY_SCHEMA},
+
     # --- Universal Signed Passthrough (1 tool covering ALL remaining 96+ & 302 static endpoints) ---
     {
         "name": "zeekr_raw_request",
@@ -425,6 +468,50 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
             code, data = GricClient.from_env().trip_mileage_base(str(args["vin"]), str(args["account_id"]))
         elif name == "zeekr_get_charge_log_monthly":
             code, data = GricClient.from_env().charge_log_monthly(args.get("payload") or {})
+
+        # GRIC deep status / plans / defence
+        elif name == "zeekr_get_power_mode":
+            code, data = GricClient.from_env().power_mode()
+        elif name == "zeekr_get_qrvs":
+            code, data = GricClient.from_env().qrvs_status()
+        elif name == "zeekr_get_vtm":
+            code, data = GricClient.from_env().vtm_status()
+        elif name == "zeekr_get_fridge":
+            code, data = GricClient.from_env().fridge_status()
+        elif name == "zeekr_get_widget_status":
+            code, data = GricClient.from_env().widget_status()
+        elif name == "zeekr_get_charging_plan":
+            code, data = GricClient.from_env().charging_plan()
+        elif name == "zeekr_get_discharge_soc":
+            code, data = GricClient.from_env().latest_discharge_soc()
+        elif name == "zeekr_get_latest_travel_plan":
+            code, data = GricClient.from_env().latest_travel_plan()
+        elif name == "zeekr_get_booking_vtm":
+            code, data = GricClient.from_env().booking_vtm()
+        elif name == "zeekr_get_travel_plan_list":
+            code, data = GricClient.from_env().travel_plan()
+        elif name == "zeekr_get_ai_climate":
+            code, data = GricClient.from_env().ai_climate_status()
+        elif name == "zeekr_get_smart_temp":
+            code, data = GricClient.from_env().smart_temp()
+        elif name == "zeekr_get_fridge_data":
+            code, data = GricClient.from_env().fridge_data()
+        elif name == "zeekr_get_trip_journal":
+            code, data = GricClient.from_env().trip_journal(
+                int(args.get("page_no", 1)), int(args.get("page_size", 10))
+            )
+        elif name == "zeekr_get_car_message_count":
+            code, data = GricClient.from_env().car_message_count()
+        elif name == "zeekr_list_iot_products":
+            code, data = GricClient.from_env().iot_products()
+        elif name == "zeekr_list_fences":
+            code, data = GricClient.from_env().fence_page(
+                int(args.get("page_no", 1)), int(args.get("page_size", 10))
+            )
+        elif name == "zeekr_get_sentinel_photos":
+            code, data = GricClient.from_env().sentinel_photo_list()
+        elif name == "zeekr_get_digital_key_slots":
+            code, data = GricClient.from_env().digital_key_slots()
 
         # Plane 2: ToC Public
         elif name == "zeekr_list_car_models":

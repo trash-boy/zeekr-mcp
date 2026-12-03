@@ -4,9 +4,9 @@
 
 > **免责声明**：本项目仅用于个人自有车辆与授权账号的互操作研究，不内置任何厂商密钥或个人凭据，不隶属于极氪、吉利或亿咖通。请勿高频滥用接口。
 
-## 功能概览（52 个 MCP 工具）
+## 功能概览（71 个 MCP 工具）
 
-覆盖国内极氪 **5 套 HTTP 后端平面** + 万能自动签名透传，其中 **45 个只读工具已实测线上 `HTTP 200` 跑通**：
+覆盖国内极氪 **5 套 HTTP 后端平面** + 万能自动签名透传，其中 **64 个只读工具已实测线上 `HTTP 200` 跑通**：
 
 - **车联网 GRIC v2.1（15 个）**：`zeekr_get_vehicle_status`（125+ 车况字段）、`zeekr_get_soc`（充电限值）、`zeekr_get_vehicles`、`zeekr_get_vehicle_detail`、`zeekr_get_capabilities`（72 项能力码）、`zeekr_get_vehicle_settings`、`zeekr_app_heartbeat`、`zeekr_get_booking_charge`、`zeekr_get_fragrance`、`zeekr_get_sentry_pics`、`zeekr_get_share_list`、`zeekr_get_antitheft_status`、`zeekr_get_digital_keys`、`zeekr_remote_control`、`zeekr_refresh_gric_token`
 - **行程与月度充电记录（2 个）**：`zeekr_get_trip_mileage`、`zeekr_get_charge_log_monthly`
@@ -14,6 +14,9 @@
 - **服务网点（1 个）**：`zeekr_search_service_shops`（极氪家/售后门店查询）
 - **社区、个人中心与 FOTA（25 个）**：`zeekr_list_car_models`、`zeekr_list_car_clubs`、`zeekr_list_activities`、`zeekr_get_app_version`、`zeekr_kbs_qa`、`zeekr_get_search_shading`、`zeekr_get_public_dict`、`zeekr_get_post_detail`、`zeekr_get_post_comments`、`zeekr_list_topics`、`zeekr_get_bbs_user`、`zeekr_get_user_home`、`zeekr_get_user_profile`、`zeekr_get_online_devices`、`zeekr_get_integral_page`、`zeekr_get_welfare_and_coupons`、`zeekr_get_owner_auth_status`、`zeekr_get_message_box`、`zeekr_get_vehicle_menu`、`zeekr_get_im_contacts`、`zeekr_get_zgreen_center`、`zeekr_get_zeekr_value_tasks`、`zeekr_get_fota_status`、`zeekr_publish_post`、`zeekr_delete_post`
 - **万能签名透传（1 个）**：`zeekr_raw_request`（自动签名调用任意路径）
+- **车况深挖与计划（19 个）**：`zeekr_get_power_mode`、`zeekr_get_qrvs`（快充实时电压/电流/功率）、`zeekr_get_vtm`（热管理/预空调）、`zeekr_get_fridge`、`zeekr_get_widget_status`、`zeekr_get_charging_plan`（预约充电计划）、`zeekr_get_discharge_soc`（对外放电 SOC）、`zeekr_get_latest_travel_plan`、`zeekr_get_booking_vtm`、`zeekr_get_travel_plan_list`（出发计划 v2）、`zeekr_get_ai_climate`、`zeekr_get_smart_temp`、`zeekr_get_fridge_data`、`zeekr_get_trip_journal`（行车日志分页）、`zeekr_get_car_message_count`、`zeekr_list_iot_products`（灵动贴/安全舱等）、`zeekr_list_fences`（电子围栏）、`zeekr_get_sentinel_photos`、`zeekr_get_digital_key_slots`
+
+GRIC 访问令牌过期时会自动用 refresh token 换新一次并写回 `.env`（可用 `ZEEKR_ENV_FILE` 指定其他文件），不需要手动重抓。
 
 完整协议与全量接口逆向文档见 [`docs/API_SPEC.md`](docs/API_SPEC.md)。
 

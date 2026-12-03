@@ -11,15 +11,45 @@ import unittest
 from pathlib import Path
 
 from zeekr_client import (
+    _is_auth_expired,
     aliyun_apigw_sign,
     format_charging_stations,
     format_vehicle_summary,
     gric_build_string_to_sign,
     gric_encode_body,
     gric_sign,
+    persist_tokens,
     toc_sign,
 )
 from zeekr_mcp import TOOLS
+
+
+class AuthRefreshTests(unittest.TestCase):
+    def test_auth_expired_detection(self) -> None:
+        self.assertTrue(_is_auth_expired(401, {"code": "00A03"}))
+        self.assertTrue(_is_auth_expired(200, {"code": "1000P002"}))
+        self.assertTrue(_is_auth_expired(401, {}))
+        # Endpoint-level authorization failures must not trigger a token refresh.
+        self.assertFalse(_is_auth_expired(401, {"code": "079001"}))
+        self.assertFalse(_is_auth_expired(200, {"code": "0"}))
+
+    def test_persist_tokens_roundtrip(self) -> None:
+        import os
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            env = Path(tmp) / ".env"
+            env.write_text("ZEEKR_GRIC_SIGN_KEY=abc\nZEEKR_GRIC_ACCESS_TOKEN=old\n", encoding="utf-8")
+            os.environ["ZEEKR_ENV_FILE"] = str(env)
+            try:
+                self.assertTrue(persist_tokens("new-access", "new-refresh"))
+            finally:
+                os.environ.pop("ZEEKR_ENV_FILE", None)
+            text = env.read_text(encoding="utf-8")
+            self.assertIn("ZEEKR_GRIC_ACCESS_TOKEN=new-access", text)
+            self.assertIn("ZEEKR_GRIC_REFRESH_TOKEN=new-refresh", text)
+            self.assertIn("ZEEKR_GRIC_SIGN_KEY=abc", text)
+            self.assertNotIn("ZEEKR_GRIC_ACCESS_TOKEN=old", text)
 
 
 class ZeekrSigningTests(unittest.TestCase):
@@ -120,11 +150,23 @@ class ZeekrSigningTests(unittest.TestCase):
     def test_all_mcp_tool_schemas_valid(self) -> None:
         names = [t["name"] for t in TOOLS]
         self.assertEqual(len(names), len(set(names)), "Duplicate MCP tool names detected")
-        self.assertEqual(len(names), 52)
+        self.assertEqual(len(names), 71)
         for t in TOOLS:
             self.assertTrue(t["name"].startswith("zeekr_"))
             self.assertTrue(t["description"])
             self.assertEqual(t["inputSchema"]["type"], "object")
+
+    def test_deep_status_tools_present(self) -> None:
+        names = {t["name"] for t in TOOLS}
+        for tool in (
+            "zeekr_get_qrvs",
+            "zeekr_get_charging_plan",
+            "zeekr_get_travel_plan_list",
+            "zeekr_list_fences",
+            "zeekr_get_sentinel_photos",
+            "zeekr_get_digital_key_slots",
+        ):
+            self.assertIn(tool, names)
 
     def test_mcp_stdio_initialize_and_list_tools(self) -> None:
         server = Path(__file__).resolve().parent / "zeekr_mcp.py"
@@ -154,7 +196,7 @@ class ZeekrSigningTests(unittest.TestCase):
 
         self.assertEqual(r1["result"]["serverInfo"]["name"], "zeekr-mcp")
         tool_names = [t["name"] for t in r2["result"]["tools"]]
-        self.assertEqual(len(tool_names), 52)
+        self.assertEqual(len(tool_names), 71)
         for must_have in ("zeekr_get_soc", "zeekr_search_charging_stations", "zeekr_get_station_connectors", "zeekr_search_service_shops", "zeekr_remote_control", "zeekr_publish_post", "zeekr_raw_request"):
             self.assertIn(must_have, tool_names)
 
