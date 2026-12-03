@@ -513,14 +513,13 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
         elif name == "zeekr_list_topics":
             code, data = TocClient.from_env().list_topics(int(args.get("page_no", 1)), int(args.get("page_size", 20)))
         elif name == "zeekr_get_bbs_user":
-            aid = args.get("account_id") or os.environ.get("ZEEKR_ACCOUNT_ID", "")
-            code, data = TocClient.from_env().bbs_user(str(aid))
+            code, data = TocClient.from_env().bbs_user(args.get("account_id"))
         elif name == "zeekr_get_zgreen_center":
             tc = TocClient.from_env()
             c1, r1 = tc.zgreen_center()
-            aid = args.get("account_id") or os.environ.get("ZEEKR_ACCOUNT_ID", "")
+            aid = tc.resolve_account_id(args.get("account_id"))
             if aid:
-                c2, r2 = tc.uncollected_energy_balls(str(aid))
+                c2, r2 = tc.uncollected_energy_balls(aid)
                 code, data = max(c1, c2), {"zgreen": r1, "energy_balls": r2}
             else:
                 code, data = c1, {"zgreen": r1}

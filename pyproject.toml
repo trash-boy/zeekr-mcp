@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeekr-mcp"
+version = "3.0.0"
+description = "Domestic Zeekr China 5-plane API client & 52-tool MCP server (zero third-party deps, BYOK)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+zeekr = "zeekr_client:main"
+zeekr-mcp = "zeekr_mcp:main"
+
+[tool.setuptools]
+py-modules = ["zeekr_client", "zeekr_mcp"]

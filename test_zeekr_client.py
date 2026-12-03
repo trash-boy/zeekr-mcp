@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""Offline unit tests for GRIC v2.1 and ToC SHA-1 request signing & response parsing."""
+"""Offline unit tests for GRIC v2.1, ToC SHA-1, Aliyun Mall signing, formatters, and MCP server."""
 
 import base64
 import hashlib
 import hmac
+import json
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 from zeekr_client import (
+    aliyun_apigw_sign,
+    format_charging_stations,
     format_vehicle_summary,
     gric_build_string_to_sign,
     gric_encode_body,
     gric_sign,
     toc_sign,
 )
+from zeekr_mcp import TOOLS
 
 
 class ZeekrSigningTests(unittest.TestCase):
@@ -26,14 +33,12 @@ class ZeekrSigningTests(unittest.TestCase):
             "x-api-signature-nonce": "NONCE-1",
             "x-tsp-platform": "5",
             "x-vehicle-identifier": "ENC_VIN==",
-            # Excluded headers should NOT affect signature
             "accept": "application/json",
             "content-type": "application/json",
             "user-agent": "ZeekrLife/5.1.1",
         }
         key = b"test-secret-key"
         sts, sig = gric_sign("GET", "/ms-vehicle-status/api/v2.0/vehicle/status/latest", headers, key)
-
         expected_sts = (
             "accept-language:zh_CN\n"
             "authorization:jwt.payload.sig\n"
@@ -75,34 +80,53 @@ class ZeekrSigningTests(unittest.TestCase):
         self.assertEqual(sig, expected)
         self.assertEqual(len(sig), 40)
 
+    def test_aliyun_apigw_sign(self) -> None:
+        hdrs = {"x-ca-key": "KEY1", "x-ca-nonce": "N1", "x-ca-timestamp": "1700000000000"}
+        sig = aliyun_apigw_sign("POST", "/pub/v2/index/getWaterFallPagingInfo", hdrs, ["x-ca-key", "x-ca-nonce", "x-ca-timestamp"], "SEC1", content_md5="MD5VAL")
+        self.assertEqual(len(base64.b64decode(sig)), 32)
+
     def test_format_vehicle_summary(self) -> None:
         sample = {
             "code": "0",
             "data": {
                 "updateTime": 1796267934000,
-                "electricVehicleStatus": {
-                    "chargeLevel": "84",
-                    "distanceToEmptyOnBatteryOnly": "437",
-                    "chargeSts": "0",
-                    "statusOfChargerConnection": "0",
-                },
+                "electricVehicleStatus": {"chargeLevel": "84", "distanceToEmptyOnBatteryOnly": "437", "chargeSts": "0", "statusOfChargerConnection": "0"},
                 "climateStatus": {"interiorTemp": "19.5"},
                 "pollutionStatus": {"interiorPM25": "1"},
-                "drivingSafetyStatus": {"centralLockingStatus": "1"},
-                "additionalMaintenanceStatus": {"odometer": "12345", "stateOfHealth": "100"},
+                "drivingSafetyStatus": {"centralLockingStatus": "1", "trunkOpenStatus": "0"},
+                "additionalMaintenanceStatus": {"odometer": "8111", "stateOfHealth": "100", "tyreStatusDriver": "250"},
             },
         }
         summary = format_vehicle_summary(sample)
         self.assertEqual(summary["soc_pct"], "84")
         self.assertEqual(summary["range_km"], "437")
-        self.assertEqual(summary["interior_temp_c"], "19.5")
+        self.assertEqual(summary["doors_open"]["trunk"], "0")
+        self.assertEqual(summary["tire_pressure"]["fl"], "250")
+
+    def test_format_charging_stations(self) -> None:
+        sample = {
+            "code": "000000",
+            "data": {
+                "records": [
+                    {"stationId": "123", "stationName": "极充站", "operatorName": "浩瀚能源", "distance": 494, "totalPrice": 1.05, "ableDcCount": 3, "dcCount": 4}
+                ]
+            },
+        }
+        rows = format_charging_stations(sample)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["station_id"], "123")
+        self.assertEqual(rows[0]["dc_free"], 3)
+
+    def test_all_mcp_tool_schemas_valid(self) -> None:
+        names = [t["name"] for t in TOOLS]
+        self.assertEqual(len(names), len(set(names)), "Duplicate MCP tool names detected")
+        self.assertEqual(len(names), 52)
+        for t in TOOLS:
+            self.assertTrue(t["name"].startswith("zeekr_"))
+            self.assertTrue(t["description"])
+            self.assertEqual(t["inputSchema"]["type"], "object")
 
     def test_mcp_stdio_initialize_and_list_tools(self) -> None:
-        import json
-        import subprocess
-        import sys
-        from pathlib import Path
-
         server = Path(__file__).resolve().parent / "zeekr_mcp.py"
         p = subprocess.Popen(
             [sys.executable, str(server)],
@@ -131,13 +155,8 @@ class ZeekrSigningTests(unittest.TestCase):
         self.assertEqual(r1["result"]["serverInfo"]["name"], "zeekr-mcp")
         tool_names = [t["name"] for t in r2["result"]["tools"]]
         self.assertEqual(len(tool_names), 52)
-        self.assertIn("zeekr_get_soc", tool_names)
-        self.assertIn("zeekr_search_charging_stations", tool_names)
-        self.assertIn("zeekr_get_station_connectors", tool_names)
-        self.assertIn("zeekr_search_service_shops", tool_names)
-        self.assertIn("zeekr_remote_control", tool_names)
-        self.assertIn("zeekr_publish_post", tool_names)
-        self.assertIn("zeekr_raw_request", tool_names)
+        for must_have in ("zeekr_get_soc", "zeekr_search_charging_stations", "zeekr_get_station_connectors", "zeekr_search_service_shops", "zeekr_remote_control", "zeekr_publish_post", "zeekr_raw_request"):
+            self.assertIn(must_have, tool_names)
 
 
 if __name__ == "__main__":

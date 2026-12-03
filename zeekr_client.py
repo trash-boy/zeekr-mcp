@@ -637,8 +637,24 @@ class TocClient:
     def list_topics(self, page_no: int = 1, page_size: int = 20) -> tuple[int, dict[str, Any]]:
         return self.request("GET", "/zeekrlife-bbs-theme/v1/topic/pub/list", query={"pageNo": page_no, "pageSize": page_size})
 
-    def bbs_user(self, account_id: str) -> tuple[int, dict[str, Any]]:
-        return self.request("GET", "/zeekrlife-bbs-theme/v1/bbsUser/pub/user", query={"accountId": account_id})
+    def resolve_account_id(self, explicit: str | None = None) -> str:
+        """Resolve the 19-digit ToC accountId from explicit arg, env, or user_profile()."""
+        if explicit and explicit.strip():
+            return explicit.strip()
+        env_id = os.environ.get("ZEEKR_TOC_ACCOUNT_ID", "").strip()
+        if env_id:
+            return env_id
+        code, resp = self.user_profile()
+        if code == 200:
+            dto = (resp.get("data") or {}).get("userInfoDTO") or {}
+            aid = dto.get("accountId") or dto.get("id")
+            if aid:
+                return str(aid)
+        return os.environ.get("ZEEKR_ACCOUNT_ID", "").strip()
+
+    def bbs_user(self, account_id: str | None = None) -> tuple[int, dict[str, Any]]:
+        aid = self.resolve_account_id(account_id)
+        return self.request("GET", "/zeekrlife-bbs-theme/v1/bbsUser/pub/user", query={"accountId": aid})
 
     # --- Mine Deep Read (Z-Green / Zeekr Value / Check-in Calendar) ---
     def zgreen_center(self) -> tuple[int, dict[str, Any]]:
@@ -811,6 +827,85 @@ class HaohanClient:
         )
 
 
+# ---------------- Plane 5: Zeekr Mall (zkmall-apigw.halvie.com, Aliyun API Gateway) ----------------
+
+
+def aliyun_apigw_sign(
+    method: str,
+    path_and_query: str,
+    headers: dict[str, str],
+    sign_header_names: list[str],
+    app_secret: str,
+    accept: str = "application/json",
+    content_md5: str = "",
+    content_type: str = "application/json",
+    date: str = "",
+) -> str:
+    """Standard Aliyun API Gateway HMAC-SHA256 signature (`x-ca-signature`)."""
+    lower = {k.lower(): v for k, v in headers.items()}
+    signed_block = "".join(f"{name}:{lower.get(name, '')}\n" for name in sorted(sign_header_names))
+    sts = f"{method.upper()}\n{accept}\n{content_md5}\n{content_type}\n{date}\n{signed_block}{path_and_query}"
+    return base64.b64encode(hmac.new(app_secret.encode("utf-8"), sts.encode("utf-8"), hashlib.sha256).digest()).decode("ascii")
+
+
+class ZeekrMallClient:
+    """Client for zkmall-apigw.halvie.com (BYOK Aliyun API Gateway key/secret)."""
+
+    HOST = "zkmall-apigw.halvie.com"
+
+    def __init__(self, app_key: str = "", app_secret: str = "", bearer_token: str = "", device_id: str = "") -> None:
+        self.app_key = app_key.strip()
+        self.app_secret = app_secret.strip()
+        self.bearer_token = bearer_token.strip()
+        self.device_id = device_id.strip() or uuid.uuid4().hex
+
+    @classmethod
+    def from_env(cls) -> "ZeekrMallClient":
+        return cls(
+            app_key=os.environ.get("ZEEKR_MALL_APP_KEY", ""),
+            app_secret=os.environ.get("ZEEKR_MALL_APP_SECRET", ""),
+            bearer_token=os.environ.get("ZEEKR_TOC_TOKEN", ""),
+            device_id=os.environ.get("ZEEKR_TOC_DEVICE_ID", ""),
+        )
+
+    def request(self, method: str, path: str, query: dict[str, Any] | None = None, payload: Any = None) -> tuple[int, dict[str, Any]]:
+        if not self.app_key or not self.app_secret:
+            raise RuntimeError("Missing ZEEKR_MALL_APP_KEY / ZEEKR_MALL_APP_SECRET in .env")
+        ts = str(int(time.time() * 1000))
+        nonce = str(uuid.uuid4())
+        sign_names = ["x-ca-key", "x-ca-nonce", "x-ca-timestamp"]
+        qs = urllib.parse.urlencode(sorted(query.items())) if query else ""
+        pq = f"{path}?{qs}" if qs else path
+        body = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8") if payload is not None else None
+        content_md5 = base64.b64encode(hashlib.md5(body).digest()).decode("ascii") if body else ""
+        headers: dict[str, str] = {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "accept-encoding": "gzip",
+            "app_type": "IOS",
+            "app_version": "5.1.1",
+            "device_id": self.device_id,
+            "x-ca-key": self.app_key,
+            "x-ca-nonce": nonce,
+            "x-ca-timestamp": ts,
+            "x-ca-signature-headers": ",".join(sign_names),
+        }
+        if content_md5:
+            headers["content-md5"] = content_md5
+        if self.bearer_token:
+            headers["authorization"] = f"Bearer {self.bearer_token}"
+        headers["x-ca-signature"] = aliyun_apigw_sign(
+            method, pq, headers, sign_names, self.app_secret, content_md5=content_md5
+        )
+        return _http_json(method, f"https://{self.HOST}{pq}", headers, body=body)
+
+    def waterfall_items(self, posi: str = "home_waterfallList_0", page_no: int = 1, page_size: int = 20) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/pub/v2/index/getWaterFallPagingInfo", payload={"pageNo": page_no, "pageSize": page_size, "query": {"posi": posi}})
+
+
+# ---------------- Formatters ----------------
+
+
 def format_vehicle_summary(resp: dict[str, Any]) -> dict[str, Any]:
     d = resp.get("data") or {}
     ev = d.get("electricVehicleStatus") or {}
@@ -828,27 +923,96 @@ def format_vehicle_summary(resp: dict[str, Any]) -> dict[str, Any]:
         "interior_temp_c": cl.get("interiorTemp"),
         "pm25": po.get("interiorPM25"),
         "central_locked": sa.get("centralLockingStatus"),
+        "doors_open": {
+            "fl": sa.get("doorOpenStatusDriver"),
+            "fr": sa.get("doorOpenStatusPassenger"),
+            "rl": sa.get("doorOpenStatusDriverRear"),
+            "rr": sa.get("doorOpenStatusPassengerRear"),
+            "trunk": sa.get("trunkOpenStatus"),
+            "hood": sa.get("engineHoodOpenStatus"),
+        },
+        "tire_pressure": {
+            "fl": ma.get("tyreStatusDriver"),
+            "fr": ma.get("tyreStatusPassenger"),
+            "rl": ma.get("tyreStatusDriverRear"),
+            "rr": ma.get("tyreStatusPassengerRear"),
+        },
         "odometer_km": ma.get("odometer"),
         "battery_soh": ma.get("stateOfHealth"),
         "update_time": d.get("updateTime"),
     }
 
 
+def format_charging_stations(resp: dict[str, Any]) -> list[dict[str, Any]]:
+    records = (resp.get("data") or {}).get("records") or []
+    out = []
+    for s in records:
+        out.append({
+            "station_id": s.get("stationId"),
+            "name": s.get("stationName"),
+            "operator": s.get("operatorName") or s.get("brandName"),
+            "distance_m": s.get("distance"),
+            "price": s.get("totalPrice") or s.get("price"),
+            "dc_free": s.get("ableDcCount"),
+            "dc_total": s.get("dcCount"),
+            "ac_free": s.get("ableAcCount"),
+            "ac_total": s.get("acCount"),
+        })
+    return out
+
+
 def main() -> int:
     load_dotenv(Path(__file__).resolve().parent / ".env")
-    parser = argparse.ArgumentParser(description="Domestic Zeekr 4-plane CLI (GRIC v2.1 + ToC SHA-1 + SNC v2.0 + Haohan)")
+    parser = argparse.ArgumentParser(description="Domestic Zeekr full CLI (GRIC v2.1 + ToC SHA-1 + Haohan + Mall)")
     sub = parser.add_subparsers(dest="cmd", required=True)
     for name in (
         "pub-models", "pub-clubs", "pub-version", "pub-kbs", "pub-activities", "pub-dict",
         "soc", "status", "status-raw", "vehicles", "vehicle-detail", "capabilities",
-        "fragrance", "booking-charge", "sentry-pics", "share-list", "antitheft",
+        "fragrance", "booking-charge", "sentry-pics", "share-list", "antitheft", "heartbeat",
+        "trip", "charge-log",
         "home", "profile", "messages", "integral", "online-devices", "vehicle-menu",
+        "im-contacts", "zgreen", "zeekr-value", "fota", "topics", "haohan-config",
+        "charging-map-config", "active-charge-order",
     ):
         sub.add_parser(name)
+
+    p_cs = sub.add_parser("charging-stations", help="Search nearby charging stations")
+    p_cs.add_argument("--lat", type=float, default=31.2304)
+    p_cs.add_argument("--lng", type=float, default=121.4737)
+    p_cs.add_argument("--size", type=int, default=10)
+    p_cs.add_argument("--raw", action="store_true")
+
+    p_cb = sub.add_parser("charging-bubbles", help="Fetch map charging station bubbles")
+    p_cb.add_argument("--lat", type=float, default=31.2304)
+    p_cb.add_argument("--lng", type=float, default=121.4737)
+
+    for sname in ("station-detail", "station-dynamic", "station-connectors"):
+        ps = sub.add_parser(sname)
+        ps.add_argument("station_id")
+
+    p_shops = sub.add_parser("service-shops", help="Search Zeekr service centers")
+    p_shops.add_argument("--city", default="上海市")
+    p_shops.add_argument("--lat", default="31.2304")
+    p_shops.add_argument("--lng", default="121.4737")
+
+    p_pd = sub.add_parser("post-detail")
+    p_pd.add_argument("invitation_id")
+    p_pc = sub.add_parser("post-comments")
+    p_pc.add_argument("invitation_id")
+    p_bu = sub.add_parser("bbs-user")
+    p_bu.add_argument("--account-id", default=None)
+
     p_post = sub.add_parser("post")
     p_post.add_argument("content")
     p_del = sub.add_parser("delete-post")
     p_del.add_argument("invitation_id")
+
+    p_raw = sub.add_parser("raw", help="Send signed raw request to any plane")
+    p_raw.add_argument("plane", choices=["gric", "gric-core", "toc-app", "toc-h5", "haohan"])
+    p_raw.add_argument("method", choices=["GET", "POST", "PUT", "DELETE"])
+    p_raw.add_argument("path")
+    p_raw.add_argument("--query", default=None, help="JSON object")
+    p_raw.add_argument("--body", default=None, help="JSON object")
 
     args = parser.parse_args()
     try:
@@ -869,18 +1033,55 @@ def main() -> int:
             "sentry-pics": lambda: GricClient.from_env().sentry_pics(),
             "share-list": lambda: GricClient.from_env().share_list(),
             "antitheft": lambda: GricClient.from_env().overseas_antitheft_status(),
+            "heartbeat": lambda: GricClient.from_env().app_heartbeat(),
+            "trip": lambda: GricClient.from_env().trip_mileage_base(os.environ.get("ZEEKR_VIN", ""), os.environ.get("ZEEKR_ACCOUNT_ID", "")),
+            "charge-log": lambda: GricClient.from_env().charge_log_monthly(),
             "home": lambda: TocClient.from_env().user_home(),
             "profile": lambda: TocClient.from_env().user_profile(),
             "messages": lambda: TocClient.from_env().message_box_list(),
             "integral": lambda: TocClient.from_env().integral_user_page(),
             "online-devices": lambda: TocClient.from_env().online_devices(),
             "vehicle-menu": lambda: TocClient.from_env().vehicle_menu(),
+            "im-contacts": lambda: TocClient.from_env().im_address_book(),
+            "zgreen": lambda: TocClient.from_env().zgreen_center(),
+            "zeekr-value": lambda: TocClient.from_env().zeekr_value_tasks(),
+            "fota": lambda: TocClient.from_env().fota_query(
+                os.environ.get("ZEEKR_FOTA_ENCRYPTED_VIN") or os.environ.get("ZEEKR_VEHICLE_IDENTIFIER", ""),
+                os.environ.get("ZEEKR_MODEL_CODE", ""),
+            ),
+            "topics": lambda: TocClient.from_env().list_topics(),
+            "haohan-config": lambda: HaohanClient.from_env().app_config(),
+            "charging-map-config": lambda: TocClient.from_env().charging_map_config(),
+            "active-charge-order": lambda: TocClient.from_env().active_charge_order(),
+            "charging-bubbles": lambda: TocClient.from_env().charging_bubbles(latitude=args.lat, longitude=args.lng),
+            "station-detail": lambda: HaohanClient.from_env().station_detail(args.station_id),
+            "station-dynamic": lambda: HaohanClient.from_env().station_dynamic(args.station_id),
+            "station-connectors": lambda: HaohanClient.from_env().station_connectors(args.station_id),
+            "service-shops": lambda: TocClient.from_env().search_service_shops(city=args.city, latitude=args.lat, longitude=args.lng),
+            "post-detail": lambda: TocClient.from_env().post_detail(args.invitation_id),
+            "post-comments": lambda: TocClient.from_env().post_comments(args.invitation_id),
+            "bbs-user": lambda: TocClient.from_env().bbs_user(args.account_id),
             "post": lambda: TocClient.from_env().publish_post(args.content),
             "delete-post": lambda: TocClient.from_env().delete_post(args.invitation_id),
         }
         if args.cmd == "status":
             code, raw = GricClient.from_env().vehicle_status()
             data = format_vehicle_summary(raw) if str(raw.get("code")) == "0" else raw
+        elif args.cmd == "charging-stations":
+            code, raw = TocClient.from_env().search_charging_stations(latitude=args.lat, longitude=args.lng, size=args.size)
+            data = raw if args.raw else format_charging_stations(raw)
+        elif args.cmd == "raw":
+            q = json.loads(args.query) if args.query else None
+            b = json.loads(args.body) if args.body else None
+            if args.plane == "gric":
+                code, data = GricClient.from_env().request(args.method, args.path, query=q, payload=b)
+            elif args.plane == "gric-core":
+                gc = GricClient.from_env()
+                code, data = gc.request(args.method, args.path, host=gc.core_host, query=q, payload=b, with_identifier=False)
+            elif args.plane in ("toc-app", "toc-h5"):
+                code, data = TocClient.from_env().request(args.method, args.path, query=q, payload=b, mode="h5" if args.plane == "toc-h5" else "app")
+            else:
+                code, data = HaohanClient.from_env().request(args.method, args.path, payload=b)
         else:
             code, data = dispatch[args.cmd]()
     except RuntimeError as e:
