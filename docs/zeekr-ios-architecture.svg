@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1090" viewBox="0 0 1500 1090"><rect width="1500" height="1090" fill="#ffffff"/>
+<text x="36" y="46" font-family="PingFang SC,Helvetica Neue,Arial" font-size="26" font-weight="600" fill="#12161c" text-anchor="start">极氪 iOS 5.1.1 分层架构</text>
+<text x="36" y="72" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="400" fill="#5b6675" text-anchor="start">com.zeekrlife.mobile · 788 MB · 62 bundles · 140 动态库 · 34 微服务</text>
+<rect x="36" y="96" width="980" height="218" rx="8" fill="#eef4ff" stroke="#c9dcff"/>
+<text x="52" y="122" font-family="PingFang SC,Helvetica Neue,Arial" font-size="16" font-weight="600" fill="#12161c" text-anchor="start">入口与路由层</text>
+<rect x="52" y="130" width="468" height="76" rx="6" fill="#ffffff" stroke="#c9dcff"/>
+<text x="64.0" y="154" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">ZeekrLife 主壳</text>
+<text x="64.0" y="174" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">Swift + ObjC · 119 MB</text>
+<rect x="532" y="130" width="468" height="76" rx="6" fill="#ffffff" stroke="#c9dcff"/>
+<text x="544.0" y="154" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">ZLRouter / ZLSVRouter</text>
+<text x="544.0" y="174" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">14 张路由表 · ~200 页面</text>
+<rect x="52" y="218" width="468" height="76" rx="6" fill="#ffffff" stroke="#c9dcff"/>
+<text x="64.0" y="242" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">ZUMediator / dsBridge</text>
+<text x="64.0" y="262" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">模块解耦 + JS 桥</text>
+<rect x="532" y="218" width="468" height="76" rx="6" fill="#ffffff" stroke="#c9dcff"/>
+<text x="544.0" y="242" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">App Group ×3</text>
+<text x="544.0" y="262" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">主壳 / 分享 / 小组件</text>
+<path d="M526.0 314 L526.0 336" stroke="#d3dae3" stroke-width="2"/>
+<path d="M521.0 330 L526.0 337 L531.0 330" fill="none" stroke="#d3dae3" stroke-width="2"/>
+<rect x="36" y="336" width="980" height="218" rx="8" fill="#f2f8ef" stroke="#cfe6c4"/>
+<text x="52" y="362" font-family="PingFang SC,Helvetica Neue,Arial" font-size="16" font-weight="600" fill="#12161c" text-anchor="start">业务层</text>
+<rect x="52" y="370" width="308" height="76" rx="6" fill="#ffffff" stroke="#cfe6c4"/>
+<text x="64.0" y="394" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">车控 ZLVehicle / ZLSV*</text>
+<text x="64.0" y="414" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">车况 · 钥匙 · 灯光秀 · RPA</text>
+<rect x="372" y="370" width="308" height="76" rx="6" fill="#ffffff" stroke="#cfe6c4"/>
+<text x="384.0" y="394" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">社区 ZLCommunity</text>
+<text x="384.0" y="414" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">帖子 · 话题 · 门店</text>
+<rect x="692" y="370" width="308" height="76" rx="6" fill="#ffffff" stroke="#cfe6c4"/>
+<text x="704.0" y="394" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">商城 ZLMall / ZLOrder</text>
+<text x="704.0" y="414" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">极物 · 服务 · 订单</text>
+<rect x="52" y="458" width="308" height="76" rx="6" fill="#ffffff" stroke="#cfe6c4"/>
+<text x="64.0" y="482" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">我的 ZLMine / 消息</text>
+<text x="64.0" y="502" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">积分 · 权益 · 消息中心</text>
+<rect x="372" y="458" width="308" height="76" rx="6" fill="#ffffff" stroke="#cfe6c4"/>
+<text x="384.0" y="482" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">卖车 ZLCarSale / ZUUsedCar</text>
+<text x="384.0" y="502" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">估值 · 预约 · 订阅</text>
+<rect x="692" y="458" width="308" height="76" rx="6" fill="#ffffff" stroke="#cfe6c4"/>
+<text x="704.0" y="482" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">FOTA / 功能管理</text>
+<text x="704.0" y="502" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">OTA · 功能激活</text>
+<path d="M526.0 554 L526.0 576" stroke="#d3dae3" stroke-width="2"/>
+<path d="M521.0 570 L526.0 577 L531.0 570" fill="none" stroke="#d3dae3" stroke-width="2"/>
+<rect x="36" y="576" width="980" height="218" rx="8" fill="#fff6ea" stroke="#f2d9b0"/>
+<text x="52" y="602" font-family="PingFang SC,Helvetica Neue,Arial" font-size="16" font-weight="600" fill="#12161c" text-anchor="start">能力层</text>
+<rect x="52" y="610" width="308" height="76" rx="6" fill="#ffffff" stroke="#f2d9b0"/>
+<text x="64.0" y="634" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">GRIRemoteIOV 3.0.0</text>
+<text x="64.0" y="654" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">车控协议</text>
+<rect x="372" y="610" width="308" height="76" rx="6" fill="#ffffff" stroke="#f2d9b0"/>
+<text x="384.0" y="634" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">GRICarKeySDK + iWall</text>
+<text x="384.0" y="654" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">CarKey / BLE 钥匙</text>
+<rect x="692" y="610" width="308" height="76" rx="6" fill="#ffffff" stroke="#f2d9b0"/>
+<text x="704.0" y="634" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">VolcEngineRTC 3.57</text>
+<text x="704.0" y="654" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">哨兵实时画面</text>
+<rect x="52" y="698" width="308" height="76" rx="6" fill="#ffffff" stroke="#f2d9b0"/>
+<text x="64.0" y="722" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">NIMSDK 8.9</text>
+<text x="64.0" y="742" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">IM / 管家</text>
+<rect x="372" y="698" width="308" height="76" rx="6" fill="#ffffff" stroke="#f2d9b0"/>
+<text x="384.0" y="722" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">CocoaMQTT / WS</text>
+<text x="384.0" y="742" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">车况长连接</text>
+<rect x="692" y="698" width="308" height="76" rx="6" fill="#ffffff" stroke="#f2d9b0"/>
+<text x="704.0" y="722" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">AMap 3D + Laya3D</text>
+<text x="704.0" y="742" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">地图 / 3D 车模</text>
+<path d="M526.0 794 L526.0 816" stroke="#d3dae3" stroke-width="2"/>
+<path d="M521.0 810 L526.0 817 L531.0 810" fill="none" stroke="#d3dae3" stroke-width="2"/>
+<rect x="36" y="816" width="980" height="218" rx="8" fill="#f6f1fa" stroke="#dccde8"/>
+<text x="52" y="842" font-family="PingFang SC,Helvetica Neue,Arial" font-size="16" font-weight="600" fill="#12161c" text-anchor="start">基础层</text>
+<rect x="52" y="850" width="308" height="76" rx="6" fill="#ffffff" stroke="#dccde8"/>
+<text x="64.0" y="874" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">ZLNetwork + mPaaS RPC</text>
+<text x="64.0" y="894" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">1074 条映射</text>
+<rect x="372" y="850" width="308" height="76" rx="6" fill="#ffffff" stroke="#dccde8"/>
+<text x="384.0" y="874" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">Alamofire / Moya / AFN</text>
+<text x="384.0" y="894" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">HTTP 双栈</text>
+<rect x="692" y="850" width="308" height="76" rx="6" fill="#ffffff" stroke="#dccde8"/>
+<text x="704.0" y="874" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">WCDB + sqlcipher</text>
+<text x="704.0" y="894" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">加密存储</text>
+<rect x="52" y="938" width="308" height="76" rx="6" fill="#ffffff" stroke="#dccde8"/>
+<text x="64.0" y="962" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">FMDB / MMKV / YYCache</text>
+<text x="64.0" y="982" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">KV 与缓存</text>
+<rect x="372" y="938" width="308" height="76" rx="6" fill="#ffffff" stroke="#dccde8"/>
+<text x="384.0" y="962" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">神策 / SLS / GLEpicLog</text>
+<text x="384.0" y="982" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">埋点与日志</text>
+<rect x="692" y="938" width="308" height="76" rx="6" fill="#ffffff" stroke="#dccde8"/>
+<text x="704.0" y="962" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">TspEdgeSecurity / Crypto</text>
+<text x="704.0" y="982" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">风控与加解密</text>
+<rect x="1044" y="96" width="420" height="420" rx="8" fill="#f4f7fa" stroke="#d3dae3"/>
+<text x="1060" y="122" font-family="PingFang SC,Helvetica Neue,Arial" font-size="16" font-weight="600" fill="#12161c" text-anchor="start">后端平面</text>
+<rect x="1058" y="140" width="392" height="68" rx="6" fill="#ffffff" stroke="#d3dae3"/>
+<text x="1070" y="162" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">GRIC v2.1</text>
+<text x="1070" y="180" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">gric-z-api.geely.com</text>
+<text x="1070" y="196" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">车况 · 控车 · 钥匙</text>
+<text x="1070" y="208" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">HMAC-SHA256</text>
+<rect x="1058" y="216" width="392" height="68" rx="6" fill="#ffffff" stroke="#d3dae3"/>
+<text x="1070" y="238" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">ToC 网关</text>
+<text x="1070" y="256" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">api-gw-toc.zeekrlife.com</text>
+<text x="1070" y="272" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">34 微服务 · 1074 RPC</text>
+<text x="1070" y="284" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">x_ca_sign</text>
+<rect x="1058" y="292" width="392" height="68" rx="6" fill="#ffffff" stroke="#d3dae3"/>
+<text x="1070" y="314" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">浩瀚能源</text>
+<text x="1070" y="332" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">*.haohanpower.tech</text>
+<text x="1070" y="348" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">充电站 · 枪况 · 私桩</text>
+<text x="1070" y="360" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">Bearer</text>
+<rect x="1058" y="368" width="392" height="68" rx="6" fill="#ffffff" stroke="#d3dae3"/>
+<text x="1070" y="390" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">静态资源</text>
+<text x="1070" y="408" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">snc-static / oss.zeekrlife.com</text>
+<text x="1070" y="424" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">行程 H5 · 车模 · 离线包</text>
+<text x="1070" y="436" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">v2.0</text>
+<rect x="1058" y="444" width="392" height="68" rx="6" fill="#ffffff" stroke="#d3dae3"/>
+<text x="1070" y="466" font-family="PingFang SC,Helvetica Neue,Arial" font-size="14" font-weight="500" fill="#12161c" text-anchor="start">推送</text>
+<text x="1070" y="484" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">APNs</text>
+<text x="1070" y="500" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">aps-environment</text>
+<text x="1070" y="512" font-family="PingFang SC,Helvetica Neue,Arial" font-size="10" font-weight="400" fill="#5b6675" text-anchor="start">production</text>
+<rect x="1044" y="540" width="420" height="176" rx="8" fill="#fdf6f0" stroke="#f0d8c2"/>
+<text x="1060" y="566" font-family="PingFang SC,Helvetica Neue,Arial" font-size="16" font-weight="600" fill="#12161c" text-anchor="start">系统扩展</text>
+<text x="1062" y="594" font-family="PingFang SC,Helvetica Neue,Arial" font-size="13" font-weight="500" fill="#12161c" text-anchor="start">ZeekrWidgetExtension</text>
+<text x="1062" y="609" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">5.8 MB · WidgetKit</text>
+<text x="1062" y="628" font-family="PingFang SC,Helvetica Neue,Arial" font-size="13" font-weight="500" fill="#12161c" text-anchor="start">ZeekrWidgetIntent</text>
+<text x="1062" y="643" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">152 KB · Intents</text>
+<text x="1062" y="662" font-family="PingFang SC,Helvetica Neue,Arial" font-size="13" font-weight="500" fill="#12161c" text-anchor="start">ZeekrShare</text>
+<text x="1062" y="677" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">516 KB · Share</text>
+<text x="1062" y="696" font-family="PingFang SC,Helvetica Neue,Arial" font-size="13" font-weight="500" fill="#12161c" text-anchor="start">Watch 极氪.app</text>
+<text x="1062" y="711" font-family="PingFang SC,Helvetica Neue,Arial" font-size="11" font-weight="400" fill="#5b6675" text-anchor="start">23 MB · GRIWatchControlSDK</text>
+<text x="36" y="1072" font-family="PingFang SC,Helvetica Neue,Arial" font-size="12" font-weight="400" fill="#5b6675" text-anchor="start">仅基于包内未加密资源与元数据；全部 Mach-O 为 FairPlay 加密，未做代码级逆向。</text>
+</svg>

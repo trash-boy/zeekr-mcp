@@ -150,11 +150,19 @@ class ZeekrSigningTests(unittest.TestCase):
     def test_all_mcp_tool_schemas_valid(self) -> None:
         names = [t["name"] for t in TOOLS]
         self.assertEqual(len(names), len(set(names)), "Duplicate MCP tool names detected")
-        self.assertEqual(len(names), 71)
+        self.assertEqual(len(names), 80)
         for t in TOOLS:
             self.assertTrue(t["name"].startswith("zeekr_"))
             self.assertTrue(t["description"])
             self.assertEqual(t["inputSchema"]["type"], "object")
+
+    def test_search_api_catalog_tool(self) -> None:
+        from zeekr_mcp import dispatch_tool
+
+        is_err, payload = dispatch_tool("zeekr_search_api_catalog", {"query": "hotword", "only_verified": True, "limit": 5})
+        self.assertFalse(is_err)
+        matches = payload["result"]["matches"]
+        self.assertTrue(any("hotword" in m["path"] for m in matches))
 
     def test_deep_status_tools_present(self) -> None:
         names = {t["name"] for t in TOOLS}
@@ -165,6 +173,11 @@ class ZeekrSigningTests(unittest.TestCase):
             "zeekr_list_fences",
             "zeekr_get_sentinel_photos",
             "zeekr_get_digital_key_slots",
+            "zeekr_get_signin_status",
+            "zeekr_get_messages",
+            "zeekr_get_orders",
+            "zeekr_global_search",
+            "zeekr_search_api_catalog",
         ):
             self.assertIn(tool, names)
 
@@ -196,7 +209,7 @@ class ZeekrSigningTests(unittest.TestCase):
 
         self.assertEqual(r1["result"]["serverInfo"]["name"], "zeekr-mcp")
         tool_names = [t["name"] for t in r2["result"]["tools"]]
-        self.assertEqual(len(tool_names), 71)
+        self.assertEqual(len(tool_names), 80)
         for must_have in ("zeekr_get_soc", "zeekr_search_charging_stations", "zeekr_get_station_connectors", "zeekr_search_service_shops", "zeekr_remote_control", "zeekr_publish_post", "zeekr_raw_request"):
             self.assertIn(must_have, tool_names)
 

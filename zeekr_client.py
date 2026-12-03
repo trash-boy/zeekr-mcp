@@ -891,6 +891,48 @@ class TocClient:
     def message_box_list(self) -> tuple[int, dict[str, Any]]:
         return self.request("POST", "/zeekrlife-mp-mps/v4/user/msg/upgrade/boxList", payload={})
 
+    def message_page(self, box_id: int | str, page_no: int = 1, page_size: int = 10) -> tuple[int, dict[str, Any]]:
+        aid = self.resolve_account_id()
+        return self.request(
+            "POST",
+            "/zeekrlife-mp-mps/v1/user/msg/page",
+            payload={"userId": aid, "accountId": aid, "boxId": box_id, "msgBoxId": box_id, "pageNo": page_no, "pageSize": page_size},
+        )
+
+    def signin_status(self) -> tuple[int, dict[str, Any]]:
+        c1, r1 = self.request("GET", "/zeekrlife-app-user/v1/sign/status")
+        c2, r2 = self.request("POST", "/zeekrlife-app-user/v4/sign/centre", payload={})
+        return max(c1, c2), {"signed_today": r1, "sign_centre": r2}
+
+    def medals(self, page_no: int = 1, page_size: int = 20) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-mp-mkt/v1/medalTemplate/page", payload={"pageNo": page_no, "pageSize": page_size})
+
+    def collections(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-mp-achieve/v1/collection/list", payload={})
+
+    def track_rank(self) -> tuple[int, dict[str, Any]]:
+        return self.request("POST", "/zeekrlife-bbs-theme/v1/zeekr/track/rank", payload={})
+
+    def fmall_functions(self) -> tuple[int, dict[str, Any]]:
+        c1, r1 = self.request("POST", "/zeekrlife-mp-fmall/v1/func/taskFuncTree", payload={})
+        c2, r2 = self.request("POST", "/zeekrlife-mp-fmall/v1/order/price/query", payload={})
+        return max(c1, c2), {"func_tree": r1, "order_price": r2}
+
+    def orders_summary(self, page_no: int = 1, page_size: int = 10) -> tuple[int, dict[str, Any]]:
+        c1, r1 = self.request("POST", "/zeekrlife-mp-order/v1/retail/order/list", payload={"pageNo": page_no, "pageSize": page_size})
+        c2, r2 = self.request("GET", "/zeekrlife-mp-order/v1/vehicle/sublistV2")
+        c3, r3 = self.request("POST", "/zeekrlife-mp-cmall/v1/app/order/orderList", payload={"pageNo": page_no, "pageSize": page_size})
+        return max(c1, c2, c3), {"retail_orders": r1, "vehicle_sublist": r2, "mall_orders": r3}
+
+    def global_search(self, keyword: str = "", page_no: int = 1, page_size: int = 10) -> tuple[int, dict[str, Any]]:
+        if not keyword.strip():
+            return self.request("GET", "/zeekrlife-dod-search/v1/open/search/hotword", require_auth=False)
+        return self.request(
+            "GET",
+            "/zeekrlife-search-api/search/open/api/new/commonSearch",
+            query={"keyword": keyword, "pageNo": page_no, "pageSize": page_size},
+        )
+
     def vehicle_menu(self) -> tuple[int, dict[str, Any]]:
         return self.request("POST", "/zeekrlife-mp-bnr/open/toc/v2/menu/get/vehicle", payload={})
 

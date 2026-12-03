@@ -29,7 +29,7 @@ from zeekr_client import (
     load_dotenv,
 )
 
-SERVER_INFO = {"name": "zeekr-mcp", "version": "3.0.0"}
+SERVER_INFO = {"name": "zeekr-mcp", "version": "4.0.0"}
 PROTOCOL_VERSION = "2024-11-05"
 
 _EMPTY_SCHEMA = {"type": "object", "properties": {}, "additionalProperties": False}
@@ -398,6 +398,64 @@ TOOLS: list[dict[str, Any]] = [
     {"name": "zeekr_get_sentinel_photos", "description": "[GRIC Deep] Query sentry photo list from the vehicle-guard service (CN exclusive).", "inputSchema": _EMPTY_SCHEMA},
     {"name": "zeekr_get_digital_key_slots", "description": "[GRIC Deep] Query remaining digital-key slots for this device.", "inputSchema": _EMPTY_SCHEMA},
 
+    # --- ToC Catalog Expanded Verified Read-Only Tools (8 tools) ---
+    {"name": "zeekr_get_signin_status", "description": "[ToC Auth] Check today's daily sign-in status and sign-in centre progress.", "inputSchema": _EMPTY_SCHEMA},
+    {
+        "name": "zeekr_get_messages",
+        "description": "[ToC Auth] Fetch paginated messages inside a message box (e.g. box_id=8 for 爱车提醒, 1=系统消息, 9991=互动消息).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "box_id": {"type": "integer", "description": "Message box ID from zeekr_get_message_box", "default": 8},
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 10},
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "zeekr_get_medals",
+        "description": "[ToC Auth] List Zeekr medal templates and progress.",
+        "inputSchema": {"type": "object", "properties": {"page_no": {"type": "integer", "default": 1}, "page_size": {"type": "integer", "default": 20}}, "additionalProperties": False},
+    },
+    {"name": "zeekr_get_collections", "description": "[ToC Auth] List Zeekr digital collectibles / achievement gallery items.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_track_rank", "description": "[ToC Auth] Query Zeekr track lap-time leaderboard.", "inputSchema": _EMPTY_SCHEMA},
+    {"name": "zeekr_get_fmall_functions", "description": "[ToC Auth] Query OTA feature mall (功能商城) subscribable function tree and pricing.", "inputSchema": _EMPTY_SCHEMA},
+    {
+        "name": "zeekr_get_orders",
+        "description": "[ToC Auth] Query combined vehicle/retail orders, vehicle sublist, and mall orders.",
+        "inputSchema": {"type": "object", "properties": {"page_no": {"type": "integer", "default": 1}, "page_size": {"type": "integer", "default": 10}}, "additionalProperties": False},
+    },
+    {
+        "name": "zeekr_global_search",
+        "description": "[ToC] Search across Zeekr community/content by keyword, or omit keyword to list hot search words.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "keyword": {"type": "string", "default": ""},
+                "page_no": {"type": "integer", "default": 1},
+                "page_size": {"type": "integer", "default": 10},
+            },
+            "additionalProperties": False,
+        },
+    },
+
+    # --- Local 1,073-Endpoint Catalog Search (pairs with zeekr_raw_request to unlock all 354+ verified APIs) ---
+    {
+        "name": "zeekr_search_api_catalog",
+        "description": "[Local Catalog] Search the bundled 1,073-endpoint ToC RPC catalog (docs/zeekr-toc-rpc-catalog.csv) by keyword, service, or verified status, returning exact Method, Path, and parameter hints for zeekr_raw_request.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Keyword matching path, service, biz, or param_hint", "default": ""},
+                "service": {"type": "string", "description": "Optional microservice filter e.g. zeekrlife-bbs-theme", "default": ""},
+                "only_verified": {"type": "boolean", "description": "Only return live-verified read-only endpoints (default true)", "default": True},
+                "limit": {"type": "integer", "default": 20},
+            },
+            "additionalProperties": False,
+        },
+    },
+
     # --- Universal Signed Passthrough (1 tool covering ALL remaining 96+ & 302 static endpoints) ---
     {
         "name": "zeekr_raw_request",
@@ -672,6 +730,66 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
             c1, r1 = hc.app_config()
             c2, r2 = hc.charge_params()
             code, data = max(c1, c2), {"app_config": r1, "charge_params": r2}
+
+        # ToC Expanded Verified Tools
+        elif name == "zeekr_get_signin_status":
+            code, data = TocClient.from_env().signin_status()
+        elif name == "zeekr_get_messages":
+            code, data = TocClient.from_env().message_page(
+                box_id=args.get("box_id", 8),
+                page_no=int(args.get("page_no", 1)),
+                page_size=int(args.get("page_size", 10)),
+            )
+        elif name == "zeekr_get_medals":
+            code, data = TocClient.from_env().medals(int(args.get("page_no", 1)), int(args.get("page_size", 20)))
+        elif name == "zeekr_get_collections":
+            code, data = TocClient.from_env().collections()
+        elif name == "zeekr_get_track_rank":
+            code, data = TocClient.from_env().track_rank()
+        elif name == "zeekr_get_fmall_functions":
+            code, data = TocClient.from_env().fmall_functions()
+        elif name == "zeekr_get_orders":
+            code, data = TocClient.from_env().orders_summary(int(args.get("page_no", 1)), int(args.get("page_size", 10)))
+        elif name == "zeekr_global_search":
+            code, data = TocClient.from_env().global_search(
+                keyword=str(args.get("keyword", "")),
+                page_no=int(args.get("page_no", 1)),
+                page_size=int(args.get("page_size", 10)),
+            )
+
+        # Local 1,073-endpoint catalog search
+        elif name == "zeekr_search_api_catalog":
+            import csv as _csv
+
+            cat_path = Path(__file__).resolve().parent / "docs" / "zeekr-toc-rpc-catalog.csv"
+            if not cat_path.is_file():
+                return True, {"error": f"Catalog CSV not found at {cat_path}"}
+            q = str(args.get("query", "")).strip().lower()
+            svc_f = str(args.get("service", "")).strip().lower()
+            only_v = bool(args.get("only_verified", True))
+            limit = max(1, min(int(args.get("limit", 20)), 100))
+            matches = []
+            with cat_path.open(encoding="utf-8-sig") as fh:
+                for row in _csv.DictReader(fh):
+                    if only_v and (row.get("live") != "成功" or row.get("kind", "").startswith("写")):
+                        continue
+                    if svc_f and svc_f not in row.get("service", "").lower():
+                        continue
+                    hay = " ".join(row.get(k, "") for k in ("service", "biz", "path", "param_hint", "rpc")).lower()
+                    if q and q not in hay:
+                        continue
+                    matches.append({
+                        "service": row.get("service"),
+                        "biz": row.get("biz"),
+                        "method": row.get("method"),
+                        "path": row.get("path"),
+                        "kind": row.get("kind"),
+                        "live": row.get("live"),
+                        "param_hint": row.get("param_hint"),
+                    })
+                    if len(matches) >= limit:
+                        break
+            return False, {"http_status": 200, "result": {"count": len(matches), "matches": matches}}
 
         # Universal passthrough
         elif name == "zeekr_raw_request":

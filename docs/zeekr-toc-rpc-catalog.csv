@@ -1,0 +1,1074 @@
+﻿service,biz,method,kind,live,param_hint,path,rpc
+zeekr-ud-ota,整车 OTA,POST,写,未测,,/zeekr-ud-ota/fota/v1/fota/cancelInstall,com.zeekrlife.micro.callapi.v1.fota.install.cancel
+zeekr-ud-ota,整车 OTA,POST,读(可能),未测,,/zeekr-ud-ota/fota/v1/fota/install,com.zeekrlife.micro.callapi.v1.fota.install
+zeekr-ud-ota,整车 OTA,POST,读(可能),未测,,/zeekr-ud-ota/fota/v1/fota/scheduleInstall,com.zeekrlife.micro.callapi.v1.fota.install.schedule
+zeekr-ud-ota,整车 OTA,GET,读,未测,,/zeekr-ud-ota/ota/open/test,com.zeekrlife.micro.call.ota.open.test
+zeekr-ud-ota,整车 OTA,POST,写,未测,,/zeekr-ud-ota/ota/v1/fota/cancelInstall,com.zeekrlife.micro.call.ota.v1.fota.cancelInstall
+zeekr-ud-ota,整车 OTA,POST,读(可能),未测,,/zeekr-ud-ota/ota/v1/fota/download,com.zeekrlife.micro.call.ota.v1.fota.download
+zeekr-ud-ota,整车 OTA,POST,读(可能),成功,,/zeekr-ud-ota/ota/v1/fota/info,com.zeekrlife.micro.call.ota.v1.fota.query
+zeekr-ud-ota,整车 OTA,POST,读(可能),未测,,/zeekr-ud-ota/ota/v1/fota/install,com.zeekrlife.micro.call.ota.v1.fota.install
+zeekr-ud-ota,整车 OTA,POST,读(可能),未测,,/zeekr-ud-ota/ota/v1/fota/scheduleInstall,com.zeekrlife.micro.call.ota.v1.fota.scheduleInstall
+zeekr-ud-ota,整车 OTA,POST,读(可能),404,,/zeekr-ud-ota/ota/v1/fota/status,com.zeekrlife.micro.call.ota.v1.fota.status
+zeekr-ud-ota,整车 OTA,POST,读(可能),未测,,/zeekr-ud-ota/ota/v1/fota/task,com.zeekrlife.micro.call.ota.v1.fota.task
+zeekr-ud-ota,整车 OTA,POST,写,未测,,/zeekr-ud-ota/popup/confirm/,com.zeekrlife.micro.callapi.v1.popup.confirm
+zeekr-ud-ota,整车 OTA,POST,读(可能),服务异常,,/zeekr-ud-ota/v1/fota/config/nightInstall/get,com.zeekrlife.micro.callapi.v1.fota.config.nightInstall.get
+zeekr-ud-ota,整车 OTA,POST,写,未测,,/zeekr-ud-ota/v1/fota/config/nightInstall/set,com.zeekrlife.micro.callapi.v1.fota.config.nightInstall.set
+zeekr-ud-ota,整车 OTA,POST,读(可能),服务异常,,/zeekr-ud-ota/v2/fota/status,com.zeekrlife.micro.call.ota.v2.fota.status
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user//v1/user/privacyClause/acceptZeekrForestAgreement,com.zeekrlife.micro.appuser.v1.user.privacyClause.acceptZeekrForestAgreement
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user//v1/user/privacyClause/isAcceptZeekrForestNewestAgreement,com.zeekrlife.micro.appuser.v1.user.privacyClause.isAcceptZeekrForestNewestAgreement
+zeekrlife-app-user,用户中心,POST,读(可能),404,,/zeekrlife-app-user/anniversary/2022/getReportPeriodInfo,com.zeekrlife.micro.appuser.anniversary.2022.getReportPeriodInfo
+zeekrlife-app-user,用户中心,POST,读(可能),404,,/zeekrlife-app-user/anniversary/2022/open/getAppOneYearInfo,com.zeekrlife.micro.appuser.anniversary.2022.open.getAppOneYearInfo
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/anniversary/2022/open/getBrandCare415Info,com.zeekrlife.micro.appuser.anniversary.getBrandCare415Info
+zeekrlife-app-user,用户中心,POST,读(可能),404,,/zeekrlife-app-user/anniversary/2022/open/getReportSummaryInfo,com.zeekrlife.micro.appuser.anniversary.2022.getReportSummaryInfo
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/haochejishi/pub/apply,com.zeekrlife.micro.appuser.v1.haochejishi.apply
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v1/haochejishi/pub/decrypt,com.zeekrlife.micro.appuser.v1.haochejishi.decrypt
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/kocTalent/checkApplyCondition,com.zeekrlife.micro.appuser.v1.kocTalent.checkApplyCondition
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/kocTalent/createTalent,com.zeekrlife.micro.appuser.v1.kocTalent.createTalent
+zeekrlife-app-user,用户中心,POST,读(可能),需参数,,/zeekrlife-app-user/v1/kocTalent/kocTalentInfo,com.zeekrlife.micro.appuser.v1.kocTalent.kocTalentInfo
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v1/kocTalent/kocTypes,com.zeekrlife.micro.appuser.v1.kocTalent.kocTypes
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/kocTalent/queryTalentByAccountId,com.zeekrlife.micro.appuser.v1.kocTalent.queryByAccountId
+zeekrlife-app-user,用户中心,POST,读(可能),404,,/zeekrlife-app-user/v1/marketing/open/queryUserMarketingInfo,com.zeekrlife.micro.appuser.v1.marketing.queryUserMarketingInfo
+zeekrlife-app-user,用户中心,POST,读(可能),404,,/zeekrlife-app-user/v1/marketing/open/queryUserYearSummary,com.zeekrlife.micro.appuser.v1.marketing.queryUserYearSummary
+zeekrlife-app-user,用户中心,POST,读(可能),异常403403,,/zeekrlife-app-user/v1/marketing/user2022FinalSummaryQuery,com.zeekrlife.micro.v1.marketing.user2022FinalSummaryQuery
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/osp/img/uploads,com.zeekrlife.micro.appuser.v1.osp.img.uploads
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,"授权code,授权平台不能为空",/zeekrlife-app-user/v1/platform/open/openId/query,com.zeekrlife.micro.appuser.v1.platform.open.openId.query
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,"授权code,授权平台不能为空",/zeekrlife-app-user/v1/platform/openId/query,com.zeekrlife.micro.appuser.v1.platform.openId.query
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,当前网页url不能为空,/zeekrlife-app-user/v1/platform/pub/wechatGZHJSSDKSign/query,com.zeekrlife.micro.appuser.v1.platform.pub.wechatGZHJSSDKSign.query
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/platform/wechat/bind,com.zeekrlife.micro.appuser.v1.platform.wechat.bind
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/platform/wechat/unbind,com.zeekrlife.micro.appuser.v1.platform.wechat.unbind
+zeekrlife-app-user,用户中心,GET,读,未测,,/zeekrlife-app-user/v1/pub/appLatestVersion,com.zeekrlife.micro.appuser.v1.pub.appLatestVersion
+zeekrlife-app-user,用户中心,GET,读,需参数,,/zeekrlife-app-user/v1/pub/appVersion,com.zeekrlife.micro.appuser.v1.pub.appVersion
+zeekrlife-app-user,用户中心,GET,读,需参数,,/zeekrlife-app-user/v1/pub/getGrayVersionInfo,com.zeekrlife.micro.appuser.v1.pub.getGrayVersionInfo
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v1/sign,com.zeekrlife.micro.appuser.v1.sign
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v1/sign/lucky,com.zeekrlife.micro.appuser.v1.sign.lucky
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/sign/status,com.zeekrlife.micro.appuser.v1.sign.status
+zeekrlife-app-user,用户中心,POST,读(可能),404,,/zeekrlife-app-user/v1/testDriveRel/userRel,com.zeekrlife.micro.appuser.v1.testDriveRel.userRel
+zeekrlife-app-user,用户中心,GET,写(伪装成GET),未测,,/zeekrlife-app-user/v1/user/check/logined,com.zeekrlife.micro.appuser.v1.user.check.logined
+zeekrlife-app-user,用户中心,GET,读,需参数,,/zeekrlife-app-user/v1/user/checkCarMachineCode,com.zeekrlife.micro.appuser.v1.user.checkCarMachineCode
+zeekrlife-app-user,用户中心,GET,读,需参数,,/zeekrlife-app-user/v1/user/config/get,com.zeekrlife.micro.appuser.v1.user.config.get
+zeekrlife-app-user,用户中心,GET,读,需参数,,/zeekrlife-app-user/v1/user/config/privacy/get,com.zeekrlife.micro.appuser.v1.user.config.privacy.get
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/config/privacy/set,com.zeekrlife.micro.appuser.v1.user.config.privacy.set
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/config/set,com.zeekrlife.micro.appuser.v1.user.config.set
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/consignAddress/add,com.zeekrlife.micro.appuser.v1.user.consignAddress.add
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,text不能为空,/zeekrlife-app-user/v1/user/consignAddress/analysis,com.zeekrlife.micro.appuser.v1.user.consignAddress.analysis
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/consignAddress/delete,com.zeekrlife.micro.appuser.v1.user.consignAddress.delete
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,收获地址id不能为空,/zeekrlife-app-user/v1/user/consignAddress/query,com.zeekrlife.micro.appuser.v1.user.consignAddress.query
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v1/user/consignAddress/search,com.zeekrlife.micro.appuser.v1.consignAddress.search
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v1/user/consignAddress/search,com.zeekrlife.micro.appuser.v1.user.consignAddress.search
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/consignAddress/update,com.zeekrlife.micro.appuser.v1.user.consignAddress.update
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/delete/apply,com.zeekrlife.micro.appuser.v1.user.delete.apply
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/user/info/QRCode,com.zeekrlife.micro.appuser.v1.user.info.QRCode
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/user/info/avatar/list,com.zeekrlife.micro.appuser.v1.user.info.avatar.list
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/user/info/home,com.zeekrlife.micro.appuser.v1.user.info.home
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,授权平台不能为空,/zeekrlife-app-user/v1/user/info/platform/query,com.zeekrlife.micro.appuser.v1.user.info.platform.query
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v1/user/info/platform/queryV2,com.zeekrlife.micro.appuser.v1.user.info.platform.queryV2
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/user/info/query,com.zeekrlife.micro.appuser.v1.user.info.query
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/user/info/queryAvatarInfo,com.zeekrlife.micro.appuser.v1.user.info.queryAvatarInfo
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/user/info/queryNicknameInfo,com.zeekrlife.micro.appuser.v1.user.info.queryNicknameInfo
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v1/user/info/recommendedAvatarList,com.zeekrlife.micro.appuser.v1.user.info.recommendedAvatarList
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/info/update,com.zeekrlife.micro.appuser.v1.user.info.update
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/logout,com.zeekrlife.micro.appuser.v1.user.logout
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/open/privacyClause/acceptVehicleAgreement,com.zeekrlife.micro.appuser.v1.user.agreement.vehicle.accept
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v1/user/open/privacyClause/getVehicleAgreement,com.zeekrlife.micro.appuser.v1.user.agreement.vehicle.query
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/parseThirdAppContent,com.zeekrlife.micro.appuser.parseThirdAppContent
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/privacyClause/acceptPrivacyClause,com.zeekrlife.micro.appuser.v1.user.privacyClause.acceptPrivacyClause
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/privacyClause/acceptZeekrForestWalkAgreement,com.zeekrlife.micro.appuser.v1.user.privacyClause.acceptZeekrForestWalkAgreement
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/privacyClause/isAccept,com.zeekrlife.micro.appuser.v1.user.privacyClause.isAccept
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,不能为null,/zeekrlife-app-user/v1/user/pub/agreement/query,com.zeekrlife.micro.appuser.v1.user.pub.agreement.query
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,,/zeekrlife-app-user/v1/user/pub/agreement/queryByTypeVersion,com.zeekrlife.micro.appuser.v1.user.pub.agreement.queryByTypeVersion
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v1/user/pub/login/mobile,com.zeekrlife.micro.appuser.v1.user.pub.login.mobile
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/pub/login/mobile/bind,com.zeekrlife.micro.appuser.v1.user.pub.login.mobile.bind
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v1/user/pub/login/mobile/oneClick,com.zeekrlife.micro.appuser.v1.user.pub.login.mobile.oneClick
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v1/user/pub/login/platform,com.zeekrlife.micro.appuser.v1.user.pub.login.platform
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/pub/sms/authCode,com.zeekrlife.micro.appuser.v1.user.pub.sms.authCode
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/pub/sms/authCodeWithCaptchaCheck,com.zeekrlife.micro.appuser.v1.user.pub.sms.getWithCaptchaCheck
+zeekrlife-app-user,用户中心,GET,读,成功,,/zeekrlife-app-user/v1/user/queryEnterpriseWechat,com.zeekrlife.micro.appuser.v1.user.queryEnterpriseWechat
+zeekrlife-app-user,用户中心,POST,写,未测,,/zeekrlife-app-user/v1/user/sendLocToCar,com.zeekrlife.micro.appuser.v1.user.sendLocToCar
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v1/user/toc/getCarBrandSeries,com.zeekrlife.micro.appuser.v1.toc.getCarBrandSeries
+zeekrlife-app-user,用户中心,POST,读(可能),异常000005,,/zeekrlife-app-user/v1/user/toc/interestModel,com.zeekrlife.micro.appuser.v1.toc.registerInterestModel
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v1/user/toc/interestModelPageSwitch,com.zeekrlife.micro.appuser.v1.toc.interestModelPageSwitch
+zeekrlife-app-user,用户中心,GET,读,未测,,/zeekrlife-app-user/v2/pub/appLatestVersion,com.zeekrlife.micro.appuser.v2.pub.appLatestVersion
+zeekrlife-app-user,用户中心,POST,读(可能),404,,/zeekrlife-app-user/v2/sign/detail,com.zeekrlife.micro.appuser.v2.sign.detail
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v2/sign/month/log,com.zeekrlife.micro.appuser.v2.sign.month.log
+zeekrlife-app-user,用户中心,POST,读(可能),需参数,,/zeekrlife-app-user/v3/sign/continuedays,com.zeekrlife.micro.appuser.v3.sign.continuedays
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v3/sign/omission,com.zeekrlife.micro.appuser.v3.sign.omission
+zeekrlife-app-user,用户中心,POST,读(可能),需参数,,/zeekrlife-app-user/v4/sign/calendar,com.zeekrlife.micro.appuser.v4.sign.calendar
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v4/sign/centre,com.zeekrlife.micro.appuser.v4.sign.centre
+zeekrlife-app-user,用户中心,POST,读(可能),成功,,/zeekrlife-app-user/v4/sign/omission/page,com.zeekrlife.micro.appuser.v4.sign.omission.page
+zeekrlife-app-user,用户中心,POST,读(可能),未测,,/zeekrlife-app-user/v4/sign/poster,com.zeekrlife.micro.appuser.v4.sign.poster
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,404,,/zeekrlife-bbs-theme/actuator/health,com.zeekrlife.micro.bbstheme.actuator.health
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/toc/v1/activity/cancel,com.zeekrlife.micro.bbstheme.v1.activity.cancel
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/toc/v1/activity/carClub/autoCreateChatGroupSet,com.zeekrlife.micro.bbstheme.v1.activity.carClub.autoCreateChatGroupSet
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/toc/v1/appEvaluate/paySuccessNotify,com.zeekrlife.micro.bbstheme.v1.appEvaluate.paySuccessNotify
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,评价点击类型不能为空,/zeekrlife-bbs-theme/toc/v1/appEvaluate/record,com.zeekrlife.micro.bbstheme.v1.appEvaluate.record
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/toc/v1/appLinkCheck/pub/jumpCheck,com.zeekrlife.micro.bbstheme.toc.v1.appLinkCheck.pub.jumpCheck
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/toc/v1/discovery/pub/card/getShopListV2,com.zeekrlife.micro.bbstheme.v1.discovery.pub.card.getShopListV2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,写(伪装成GET),未测,,/zeekrlife-bbs-theme/toc/v1/userVideo/getUploadUrl,com.zeekrlife.micro.bbstheme.toc.v1.userVideo.getUploadUrl
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/toc/v1/userVideo/pub/getConfig,com.zeekrlife.micro.bbstheme.toc.v1.userVideo.pub.getConfig
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),服务异常,,/zeekrlife-bbs-theme/toc/v1/userVideo/pub/getPlayUrl,com.zeekrlife.micro.bbstheme.toc.v1.userVideo.pub.getPlayUrl
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/toc/v2/im/team/addFriend,com.zeekrlife.micro.bbstheme.toc.v2.im.team.addFriend
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/toc/v2/im/team/friendListWithJoinStatus,com.zeekrlife.micro.bbstheme.toc.v2.im.team.friendListWithJoinStatus
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/toc/v2/im/team/leaveGroup,com.zeekrlife.micro.bbstheme.toc.v2.im.team.leaveGroup
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/toc/v2/im/team/removeFriend,com.zeekrlife.micro.bbstheme.toc.v2.im.team.removeFriend
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/toc/v2/im/team/userList,com.zeekrlife.micro.bbstheme.toc.v2.im.team.userList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/activity/carClub/auditDetail,com.zeekrlife.micro.bbstheme.v1.activity.carClub.auditDetail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/activity/carClub/img/getList,com.zeekrlife.micro.bbstheme.v1.activity.carClub.img.getList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/carClub/offlineSignIn,com.zeekrlife.micro.bbstheme.v1.activity.carClub.offlineSignIn
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,用户昵称不能为空,/zeekrlife-bbs-theme/v1/activity/carClub/organizeUserList,com.zeekrlife.micro.bbstheme.v1.activity.carClub.organizeUserList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"用户列表查询类型不能为空,活动id不能为空",/zeekrlife-bbs-theme/v1/activity/carClub/pub/accountUserRelationList,com.zeekrlife.micro.bbstheme.v1.activity.carClub.pub.accountUserRelationList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/activity/carClub/pub/classifyList,com.zeekrlife.micro.bbstheme.v1.activity.carClub.pub.classifyList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/carClub/save,com.zeekrlife.micro.bbstheme.v1.activity.carClub.save
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/carClub/setAppShow,com.zeekrlife.micro.bbstheme.v1.activity.carClub.setAppShow
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/activity/carClub/signUserList,com.zeekrlife.micro.bbstheme.v1.activity.carClub.signUserList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/activity/carClub/userWriteList,com.zeekrlife.micro.bbstheme.v1.activity.carClub.userWriteList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/confirmStatus,com.zeekrlife.micro.bbstheme.v1.activity.confirmStatus
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/offlineSignIn,com.zeekrlife.micro.bbstheme.v1.activity.offlineSignIn
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/activity/pub/choiceList,com.zeekrlife.micro.bbstheme.v1.activity.pub.choiceList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"活动id不能为空,链接不能为空!",/zeekrlife-bbs-theme/v1/activity/pub/getSignCodeList,com.zeekrlife.micro.bbstheme.v1.activity.pub.getSignCodeList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/activity/pub/list,com.zeekrlife.micro.bbstheme.v1.activity.pub.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常500404,,/zeekrlife-bbs-theme/v1/activity/pub/queryActivityDetail,com.zeekrlife.micro.bbstheme.v1.activity.pub.queryActivityDetail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常500404,,/zeekrlife-bbs-theme/v1/activity/pub/queryActivityDetail2,com.zeekrlife.micro.bbstheme.v1.activity.pub.queryActivityDetail2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/activity/pub/queryRegActivityList,com.zeekrlife.micro.bbstheme.v1.activity.pub.queryRegActivityList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常500404,,/zeekrlife-bbs-theme/v1/activity/pub/querySignUserInfos,com.zeekrlife.micro.bbstheme.v1.activity.pub.querySignUserInfos
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/pub/queryVoteActivityDetail,com.zeekrlife.micro.bbstheme.v1.activity.queryVoteActivityDetail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,写(伪装成GET),未测,,/zeekrlife-bbs-theme/v1/activity/queryActivitySignInDetail,com.zeekrlife.micro.bbstheme.v1.activity.queryActivitySignInDetail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/queryActivitySignInDetail2,com.zeekrlife.micro.bbstheme.v1.activity.queryActivitySignInDetail2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/activity/queryMyActivityList,com.zeekrlife.micro.bbstheme.v1.activity.queryMyActivityList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/activity/queryMyActivityListV2,com.zeekrlife.micro.bbstheme.v1.activity.queryMyActivityListV2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/activity/sign,com.zeekrlife.micro.bbstheme.v1.activity.sign
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/signCancel,com.zeekrlife.micro.bbstheme.v1.activity.signCancel
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/activity/voteActivity,com.zeekrlife.micro.bbstheme.v1.activity.voteActivity
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),404,,/zeekrlife-bbs-theme/v1/anniversary/booth/invitation,com.zeekrlife.micro.bbstheme.v1.anniversary.booth.invitation
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),404,,/zeekrlife-bbs-theme/v1/anniversary/booth/special,com.zeekrlife.micro.bbstheme.v1.anniversary.booth.special
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),服务异常,,/zeekrlife-bbs-theme/v1/anniversary/pub/booth/invitation,com.zeekrlife.micro.bbstheme.v1.anniversary.pub.booth.invitation
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/anniversary/pub/booth/list,com.zeekrlife.micro.bbstheme.v1.anniversary.pub.booth.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/anniversary/pub/booth/special,com.zeekrlife.micro.bbstheme.v1.anniversary.pub.booth.special
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/area/pub/areaList,com.zeekrlife.micro.bbstheme.v1.area.pub.areaList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/area/pub/cityListGroup,com.zeekrlife.micro.bbstheme.v1.area.pub.cityListGroup
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/area/pub/hotCity,com.zeekrlife.micro.bbstheme.v1.area.pub.hotCity
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/banner/pub/bannerList,com.zeekrlife.micro.bbstheme.v1.banner.pub.bannerList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/bbsUser/blockUser,com.zeekrlife.micro.bbstheme.v1.bbsUser.blockUser
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/bbsUser/follow,com.zeekrlife.micro.bbstheme.v1.bbsUser.follow
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/bbsUser/friend/pageList,com.zeekrlife.micro.bbstheme.v1.bbsUser.friend.pageList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/bbsUser/pub/follow,com.zeekrlife.micro.bbstheme.v1.bbsUser.pub.follow
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,404,,/zeekrlife-bbs-theme/v1/bbsUser/pub/follow/list,com.zeekrlife.micro.bbstheme.v1.bbsUser.pub.follow.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/bbsUser/pub/follow/pagelist,com.zeekrlife.micro.bbstheme.v1.bbsUser.pub.follow.pagelist
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常000005,搜索类型不能为空,/zeekrlife-bbs-theme/v1/bbsUser/pub/globalSearch,com.zeekrlife.micro.bbstheme.v1.bbsUser.pub.globalSearch
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/bbsUser/pub/user,com.zeekrlife.micro.bbstheme.v1.bbsUser.pub.user
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,写(伪装成GET),未测,,/zeekrlife-bbs-theme/v1/bbsUser/recommendFollow,com.zeekrlife.micro.bbstheme.v1.bbsUser.recommendFollow
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/clicks/fabulous,com.zeekrlife.micro.bbstheme.v1.clicks.fabulous
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/clicks/fabulousWithRes,com.zeekrlife.micro.bbstheme.v1.clicks.fabulousWithRes
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/clicks/pub/fabulous,com.zeekrlife.micro.bbstheme.v1.clicks.pub.fabulous
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/clicks/pub/report,com.zeekrlife.micro.bbstheme.v1.clicks.pub.report
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/clicks/pub/share,com.zeekrlife.micro.bbstheme.v1.clicks.pub.share
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/clicks/report,com.zeekrlife.micro.bbstheme.v1.clicks.report
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/collection/collect,com.zeekrlife.micro.bbstheme.v1.collection.collect
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/collection/collectList,com.zeekrlife.micro.bbstheme.v1.collection.collectList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/collection/isCollection,com.zeekrlife.micro.bbstheme.v1.collection.isCollection
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/comment/delete,com.zeekrlife.micro.bbstheme.v1.comment.delete
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/comment/pub/delete,com.zeekrlife.micro.bbstheme.v1.comment.pub.delete
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常000005,"模块资源id不能为空,模块类型不能为空",/zeekrlife-bbs-theme/v1/comment/pub/list,com.zeekrlife.micro.bbstheme.v1.comment.pub.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/comment/pub/reply/delete,com.zeekrlife.micro.bbstheme.v1.comment.pub.reply.delete
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常000005,不能为null,/zeekrlife-bbs-theme/v1/comment/pub/reply/list,com.zeekrlife.micro.bbstheme.v1.comment.pub.reply.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/comment/pub/reply/submit,com.zeekrlife.micro.bbstheme.v1.comment.pub.reply.submit
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/comment/pub/submit,com.zeekrlife.micro.bbstheme.v1.comment.pub.submit
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/comment/reply/delete,com.zeekrlife.micro.bbstheme.v1.comment.reply.delete
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/comment/reply/submit,com.zeekrlife.micro.bbstheme.v1.comment.reply.submit
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/comment/submit,com.zeekrlife.micro.bbstheme.v1.comment.submit
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/charge/zeekr/banner,com.zeekrlife.micro.bbstheme.v1.discovery.charge.zeekr.banner
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,支付方式不能为空,/zeekrlife-bbs-theme/v1/discovery/chargeMap/setting/autoPay/auth/query,com.zeekrlife.micro.bbstheme.v1.discovery.chargeMap.setting.autoPay.auth.query
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/discovery/chargeMap/setting/autoPay/close,com.zeekrlife.micro.bbstheme.v1.discovery.chargeMap.setting.autoPay.close
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/discovery/chargeMap/setting/autoPay/openAuth,com.zeekrlife.micro.bbstheme.v1.discovery.chargeMap.setting.autoPay.openAuth
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/discovery/chargeMap/setting/customPayOrder/modify,com.zeekrlife.micro.bbstheme.v1.discovery.chargeMap.setting.customPayOrder.modify
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/discovery/chargeMap/setting/openAndClose,com.zeekrlife.micro.bbstheme.v1.discovery.chargeMap.setting.openAndClose
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/discovery/chargeMap/setting/plugCharge/openAndClose,com.zeekrlife.micro.bbstheme.v1.discovery.chargeMap.setting.plugCharge.openAndClose
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/chargeMap/setting/query,com.zeekrlife.micro.bbstheme.v1.discovery.chargeMap.setting.query
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/order/charge/orderDetail,com.zeekrlife.micro.bbstheme.v1.discovery.order.charge.orderDetail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"右上纬度不能为空,经度不能为空,地图比例尺不能为空,路面半径不能为空,右上经度不能为空,纬度不能为空",/zeekrlife-bbs-theme/v1/discovery/pub/bubble/charge/getList,com.zeekrlife.micro.bbstheme.v1.discovery.bubble.charge.getList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"地图中心点位置经度不能为空,地图中心点位置纬度为空,右上经度不能为空,用户当前位置经度为空,右上纬度不能为空,地图比例尺不能为空,用户当前位置纬度为空",/zeekrlife-bbs-theme/v1/discovery/pub/bubble/charge/getListV2,com.zeekrlife.micro.bbstheme.v1.discovery.pub.bubble.charge.getListV2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"用户定位点经度,中心纬度不能为空,城市编码不能为空,中心经度不能为空,比例尺不能为空,屏幕右上角纬度不能为空,屏幕右上角经度不能为空,气泡类型不能为空,用户定位点纬度",/zeekrlife-bbs-theme/v1/discovery/pub/bubble/getList,com.zeekrlife.micro.bbstheme.v1.discovery.bubble.getList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"中心纬度不能为空,屏幕右上角经度不能为空,用户定位点纬度不能为空,屏幕右上角纬度不能为空,用户定位点经度不能为空,中心经度不能为空,城市编码不能为空,比例尺不能为空",/zeekrlife-bbs-theme/v1/discovery/pub/bubble/getListForHomepage,com.zeekrlife.micro.bbstheme.v1.discovery.pub.bubble.getListForHomepage
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"中心经度不能为空,中心纬度不能为空,屏幕右上角经度不能为空,用户定位点经度不能为空,城市编码不能为空,屏幕右上角纬度不能为空,用户定位点纬度不能为空,比例尺不能为空",/zeekrlife-bbs-theme/v1/discovery/pub/bubble/getListForHomepageV3,com.zeekrlife.micro.bbstheme.v1.discovery.pub.bubble.getListForHomepageV3
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"纬度不能为空,经度不能为空,城市不能为空",/zeekrlife-bbs-theme/v1/discovery/pub/card/activitySessionList,com.zeekrlife.micro.bbstheme.v1.discovery.pub.card.activitySessionList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,场站id不能为空,/zeekrlife-bbs-theme/v1/discovery/pub/card/charge/getDetail,com.zeekrlife.micro.bbstheme.v1.discovery.pub.card.charge.getDetail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,"地图点纬度不能为空,左下纬度不能为空,右上纬度不能为空,左下经度不能为空,右上经度不能为空,地图点经度不能为空",/zeekrlife-bbs-theme/v1/discovery/pub/card/charge/getList,com.zeekrlife.micro.bbstheme.v1.discovery.card.charge.getList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/card/getList,com.zeekrlife.micro.bbstheme.v1.discovery.card.getList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/charge/getChargeReportInfo,com.zeekrlife.micro.bbstheme.v1.discovery.pub.charge.getChargeReportInfo
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/charge/getMonthCardJumpUrl,com.zeekrlife.micro.bbstheme.v1.discovery.charge.getMonthCardJumpUrl
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常1002,入参不能为空,/zeekrlife-bbs-theme/v1/discovery/pub/charge/station/search,com.zeekrlife.micro.bbstheme.v1.discovery.pub.charge.station.search
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/V2/station/list,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.V2.station.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/V2/user/features,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.V2.user.features
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/V4/user/features,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.V3.user.features
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/activity/getStationMarketingPosition,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.activity.getStationMarketingPosition
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/charge/getVersionSwitch,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.charge.getVersionSwitch
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/discoveryJumpToCharge,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.discoveryJumpToCharge
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,资源坑位编码不能为空,/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/getPopup,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.getPopup
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/discovery/pub/chargeMap/popup/close,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.popup.close
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/discovery/pub/list/activitySessionListWithRecommendations,com.zeekrlife.micro.bbstheme.v1.discovery.pub.list.activitySessionListWithRecommendations
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/discovery/pub/list/leagueListWithRecommendations,com.zeekrlife.micro.bbstheme.v1.discovery.pub.list.leagueListWithRecommendations
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),异常000005,场站id不能为空,/zeekrlife-bbs-theme/v1/discovery/pub/station/charge/detail,com.zeekrlife.micro.bbstheme.v1.discovery.station.charge.detail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/station/charge/features,com.zeekrlife.micro.bbstheme.v1.discovery.station.charge.features
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),服务异常,,/zeekrlife-bbs-theme/v1/discovery/pub/station/charge/getList,com.zeekrlife.micro.bbstheme.v1.discovery.station.charge.getList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/discovery/pub/subscribe/jumpInfo,com.zeekrlife.micro.bbstheme.v1.discovery.pub.subscribe.jumpInfo
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/discovery/v2/pub/chargeMap/functionSetting,com.zeekrlife.micro.bbstheme.v1.discovery.pub.chargeMap.functionSetting
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/everestPray/barrageList,com.zeekrlife.micro.bbstheme.v1.everestPray.barrageList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/everestPray/getCurrentDataByUser,com.zeekrlife.micro.bbstheme.v1.everestPray.getCurrentDataByUser
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/everestPray/submit,com.zeekrlife.micro.bbstheme.v1.everestPray.submit
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/externalLink/linkList,com.zeekrlife.micro.bbstheme.v1.externalLink.linkList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,服务异常,,/zeekrlife-bbs-theme/v1/externalLink/linkList2,com.zeekrlife.micro.bbstheme.v1.externalLink.linkList2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/externalLink/pub/page,com.zeekrlife.micro.bbstheme.v1.externalLink.pub.page
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,服务异常,,/zeekrlife-bbs-theme/v1/externalLink/pub/page2,com.zeekrlife.micro.bbstheme.v1.externalLink.pub.page2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/externalLink/submit,com.zeekrlife.micro.bbstheme.v1.externalLink.submit
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/feedback/feedbackAnswers,com.zeekrlife.micro.bbstheme.v1.feedback.feedbackAnswers
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/feedback/feedbackDescp,com.zeekrlife.micro.bbstheme.v1.feedback.feedbackDescp
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/feedback/feedbackHistoryList,com.zeekrlife.micro.bbstheme.v1.feedback.feedbackHistoryList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/feedback/feedbackSubmit,com.zeekrlife.micro.bbstheme.v1.feedback.feedbackSubmit
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/feedback/getFeedBackCarModelLabelList,com.zeekrlife.micro.bbstheme.v1.feedback.getFeedBackCarModelLabelList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/feedback/queryFeedbackClassify,com.zeekrlife.micro.bbstheme.v1.feedback.queryFeedbackClassify
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/hotList/pub/index,com.zeekrlife.micro.bbstheme.v1.hotList.pub.index
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/addressBook/list,com.zeekrlife.micro.bbstheme.v1.im.addressBook.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/addressBook/listNoGrouping,com.zeekrlife.micro.bbstheme.v1.im.addressBook.listNoGrouping
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/block/block,com.zeekrlife.micro.bbstheme.v1.im.block.block
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/block/blockCancel,com.zeekrlife.micro.bbstheme.v1.im.block.blockCancel
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/block/blockList,com.zeekrlife.micro.bbstheme.v1.im.block.blockList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/chatList/hxChatList,com.zeekrlife.micro.bbstheme.v1.im.chatList.hxChatList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/friend/friendApply,com.zeekrlife.micro.bbstheme.v1.im.friend.friendApply
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/friend/friendApplyAgree,com.zeekrlife.micro.bbstheme.v1.im.friend.friendApplyAgree
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/friend/friendApplyDelete,com.zeekrlife.micro.bbstheme.v1.im.friend.friendApplyDelete
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/friend/friendApplyList,com.zeekrlife.micro.bbstheme.v1.im.friend.friendApplyList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/friend/friendApplyRefuse,com.zeekrlife.micro.bbstheme.v1.im.friend.friendApplyRefuse
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/friend/friendDelete,com.zeekrlife.micro.bbstheme.v1.im.friend.friendDelete
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/friend/friendList,com.zeekrlife.micro.bbstheme.v1.im.friend.friendList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/login,com.zeekrlife.micro.bbstheme.v1.im.login
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/login2,com.zeekrlife.micro.bbstheme.v1.im.login2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/logout,com.zeekrlife.micro.bbstheme.v1.im.logout
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/team/addFriend,com.zeekrlife.micro.bbstheme.v1.im.team.addFriend
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/im/team/apiV3/appUserId/zeekrlife/serviceEvaluationCallbackV3,com.zeekrlife.micro.bbstheme.v1.im.team.api.serviceEvaluationCallbackV2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/team/friendListWithJoinStatus,com.zeekrlife.micro.bbstheme.v1.im.team.friendListWithJoinStatus
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),404,,/zeekrlife-bbs-theme/v1/im/team/getGroupMembersByTid,com.zeekrlife.micro.bbstheme.v1.im.team.getGroupMembersByTid
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),服务异常,,/zeekrlife-bbs-theme/v1/im/team/groupAnnouncement,com.zeekrlife.micro.bbstheme.v1.im.team.groupAnnouncement
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/im/team/leaveGroup,com.zeekrlife.micro.bbstheme.v1.im.team.leaveGroup
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/im/team/openChatWindow,com.zeekrlife.micro.bbstheme.v1.im.team.openChatWindow
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/team/rejoinGroup,com.zeekrlife.micro.bbstheme.v1.im.team.rejoinGroup
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/team/removeFriend,com.zeekrlife.micro.bbstheme.v1.im.team.removeFriend
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/im/team/serviceEvaluationCallback,com.zeekrlife.micro.bbstheme.v1.im.team.serviceEvaluationCallback
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/im/team/toc/customizeGroupEvents,com.zeekrlife.micro.bbstheme.v1.im.team.customizeGroupEvents
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/im/team/updateTopFlag,com.zeekrlife.micro.bbstheme.v1.im.team.updateTopFlag
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/team/userList,com.zeekrlife.micro.bbstheme.v1.im.team.userList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/user/getUserInfo,com.zeekrlife.micro.bbstheme.v1.im.user.getUserInfo
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),服务异常,,/zeekrlife-bbs-theme/v1/im/user/getUserInfoBatch,com.zeekrlife.micro.bbstheme.v1.im.user.getUserInfoBatch
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/user/getUserInfoBoth,com.zeekrlife.micro.bbstheme.v1.im.user.getUserInfoBoth
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/user/userSearch,com.zeekrlife.micro.bbstheme.v1.im.user.userSearch
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/video/getAgoraToken,com.zeekrlife.micro.bbstheme.v1.im.video.getAgoraToken
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/zeekrButler/pub/queryCard,com.zeekrlife.micro.bbstheme.v1.im.zeekrButler.pub.queryCard
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),服务异常,,/zeekrlife-bbs-theme/v1/im/zeekrButler/pub/queryCardList,com.zeekrlife.micro.bbstheme.v1.im.zeekrButler.pub.queryCardList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/im/zeekrButler/queryChat,com.zeekrlife.micro.bbstheme.v1.im.zeekrButler.queryChat
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常000005,搜索类型不能为空,/zeekrlife-bbs-theme/v1/integral/pub/searchRedPacket,com.zeekrlife.micro.bbstheme.v1.integral.pub.searchRedPacket
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/integral/total,com.zeekrlife.micro.bbstheme.v1.integral.total
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,写(伪装成GET),未测,,/zeekrlife-bbs-theme/v1/invitation/cancelOrNonInterestTopic,com.zeekrlife.micro.bbstheme.v1.invitation.cancel.nonTopic
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/invitation/deleteInvitation,com.zeekrlife.micro.bbstheme.v1.invitation.deleteInvitation
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常000005,帖子id不能为空,/zeekrlife-bbs-theme/v1/invitation/feedback,com.zeekrlife.micro.bbstheme.v1.invitation.feedback
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/nonInterestTopic,com.zeekrlife.micro.bbstheme.v1.invitation.nonInterestTopic
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,需参数,,/zeekrlife-bbs-theme/v1/invitation/pub/choiceness/list,com.zeekrlife.micro.bbstheme.v1.invitation.pub.choiceness.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/pub/choiceness/listWithPage,com.zeekrlife.micro.bbstheme.v1.invitation.pub.choiceness.listWithPage
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/pub/choiceness/pageList,com.zeekrlife.micro.bbstheme.v1.invitation.pub.choiceness.pageList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/invitation/pub/deleteInvitation,com.zeekrlife.micro.bbstheme.v1.invitation.pub.deleteInvitation
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常000005,帖子ID不能为空,/zeekrlife-bbs-theme/v1/invitation/pub/detail,com.zeekrlife.micro.bbstheme.v1.invitation.pub.detail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/pub/emotionLabel,com.zeekrlife.micro.bbstheme.v1.invitation.emotionLabel
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/invitation/pub/homepage/invitationList,com.zeekrlife.micro.bbstheme.v1.invitation.pub.personalRecommendList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/pub/list,com.zeekrlife.micro.bbstheme.v1.invitation.pub.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/invitation/pub/recommend,com.zeekrlife.micro.bbstheme.v1.invitation.pub.recommend
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/pub/squareList,com.zeekrlife.micro.bbstheme.v1.invitation.squareList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/invitation/pub/submitInvitation,com.zeekrlife.micro.bbstheme.v1.invitation.pub.submitInvitation
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/pub/videoCarGuideIdList,com.zeekrlife.micro.bbstheme.v1.invitation.pub.videoCarGuideIdList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常500006,帖子id不能为空,/zeekrlife-bbs-theme/v1/invitation/pub/videoDetail,com.zeekrlife.micro.bbstheme.v1.invitation.pub.videoDetail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,异常500006,帖子id不能为空,/zeekrlife-bbs-theme/v1/invitation/pub/videoFeedback,com.zeekrlife.micro.bbstheme.v1.invitation.pub.videoFeedback
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/pub/videoList,com.zeekrlife.micro.bbstheme.v1.invitation.pub.videoList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/invitation/pub/videoSpecialAndUserList,com.zeekrlife.micro.bbstheme.v1.invitation.pub.videoSpecialAndUserList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/pub/videoType,com.zeekrlife.micro.bbstheme.v1.invitation.pub.videoType
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/invitation/shieldInvitation,com.zeekrlife.micro.bbstheme.v1.invitation.shieldInvitation
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/invitation/submitInvitation,com.zeekrlife.micro.bbstheme.v1.invitation.submitInvitation
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/invitation/submitInvitationReturnData,com.zeekrlife.micro.bbstheme.v1.invitation.submitInvitationReturnData
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/invitation/submitInvitationVoting,com.zeekrlife.micro.bbstheme.v1.invitation.submitInvitationVoting
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/userLabel,com.zeekrlife.micro.bbstheme.v1.invitation.userLabel
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/invitation/userSelectLabel,com.zeekrlife.micro.bbstheme.v1.invitation.userSelectLabel
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/invitationBasicInfo/pub/list,com.zeekrlife.micro.bbstheme.v1.invitationBasicInfo.pub.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/parkingVoting/commonVote/3,com.zeekrlife.micro.bbstheme.v1.parkingVoting.commonVote
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/parkingVoting/pub/commonWorksList/3,com.zeekrlife.micro.bbstheme.v1.parkingVoting.commonWorksList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/parkingVoting/pub/worksList,com.zeekrlife.micro.bbstheme.v1.parkingVoting.worksList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/parkingVoting/vote,com.zeekrlife.micro.bbstheme.v1.parkingVoting.vote
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),服务异常,,/zeekrlife-bbs-theme/v1/question/assignedList,com.zeekrlife.micro.bbstheme.v1.question.assignedList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/question/deleteQuestion,com.zeekrlife.micro.bbstheme.v1.question.deleteQuestion
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/question/deleteReply,com.zeekrlife.micro.bbstheme.v1.question.deleteReply
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/question/editQuestion,com.zeekrlife.micro.bbstheme.v1.question.editQuestion
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/question/editReply,com.zeekrlife.micro.bbstheme.v1.question.editReply
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/question/getOfficialList,com.zeekrlife.micro.bbstheme.v1.question.getOfficialList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/question/getQuestionMsg,com.zeekrlife.micro.bbstheme.v1.question.getQuestionMsg
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/question/isOfficial,com.zeekrlife.micro.bbstheme.v1.question.isOfficial
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/question/list,com.zeekrlife.micro.bbstheme.v1.question.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,服务异常,,/zeekrlife-bbs-theme/v1/question/pub/detail,com.zeekrlife.micro.bbstheme.v1.question.detail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/question/pub/getQuesAndAnsList,com.zeekrlife.micro.bbstheme.v1.question.getQuesAndAnsList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/question/pub/type,com.zeekrlife.micro.bbstheme.v1.question.type
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/question/pub/typeTree,com.zeekrlife.micro.bbstheme.v1.question.pub.typeTree
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),未测,,/zeekrlife-bbs-theme/v1/question/reply,com.zeekrlife.micro.bbstheme.v1.question.reply
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/question/submitQuestion,com.zeekrlife.micro.bbstheme.v1.question.submitQuestion
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/carbuying/list,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.carbuying.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/choiceTopic,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.choiceTopic
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/gallery/list,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.gallery.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/highlight1,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.highlight1
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/highlights,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.highlights
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/list,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,服务异常,,/zeekrlife-bbs-theme/v1/specialproject/pub/material/list,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.material.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/picBase/modelList,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.picBase.modelList
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/produceZone/list,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.produceZone.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/recommend/list,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.recommend.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/specialproject/pub/sudoku,com.zeekrlife.micro.bbstheme.v1.specialproject.pub.sudoku
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),404,,/zeekrlife-bbs-theme/v1/store/pub/storeNearest,com.zeekrlife.micro.bbstheme.v1.store.pub.storeNearest
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/store/pub/storeNearest2,com.zeekrlife.micro.bbstheme.v1.store.pub.storeNearest2
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,服务异常,,/zeekrlife-bbs-theme/v1/topic/pub/detail,com.zeekrlife.micro.bbstheme.v1.topic.pub.detail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,服务异常,,/zeekrlife-bbs-theme/v1/topic/pub/getTopicByType,com.zeekrlife.micro.bbstheme.v1.topic.pub.getTopicByType
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/topic/pub/list,com.zeekrlife.micro.bbstheme.v1.topic.pub.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,GET,读,成功,,/zeekrlife-bbs-theme/v1/video/pub/type,com.zeekrlife.micro.bbstheme.v1.video.type
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/weather/pub/detail,com.zeekrlife.micro.bbstheme.v1.weather.pub.detail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/zeekr/track/delete/history,com.zeekrlife.micro.bbstheme.v1.zeekr.track.delete.history
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/zeekr/track/delete/vedio,com.zeekrlife.micro.bbstheme.v1.zeekr.track.delete.vedio
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/zeekr/track/history/search,com.zeekrlife.micro.bbstheme.v1.zeekr.track.history.search
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/zeekr/track/race/list,com.zeekrlife.micro.bbstheme.v1.zeekr.track.race.list
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/zeekr/track/rank,com.zeekrlife.micro.bbstheme.v1.zeekr.track.rank
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,写,未测,,/zeekrlife-bbs-theme/v1/zeekr/track/rank/like,com.zeekrlife.micro.bbstheme.v1.zeekr.track.rank.like
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/zeekr/track/vedio/detail,com.zeekrlife.micro.bbstheme.v1.zeekr.track.vedio.detail
+zeekrlife-bbs-theme,社区 / 门店 / 充电地图 / IM,POST,读(可能),成功,,/zeekrlife-bbs-theme/v1/zeekr/track/vedio/list,com.zeekrlife.micro.bbstheme.v1.zeekr.track.vedio.list
+zeekrlife-config-order,车型配置与下单,POST,读(可能),异常987001,,/zeekrlife-config-order/v1/depositWriting/open/toc/queryDepositImage,com.zeekrlife.micro.mporder.v1.depositWriting.queryDepositImage
+zeekrlife-config-order,车型配置与下单,POST,读(可能),异常000005,"车型不能为空,版本不能为空",/zeekrlife-config-order/v1/model/pub/toc/all/modelItem/list,com.zeekrlife.micro.mporder.v1.model.pub.all.modelItem.list
+zeekrlife-config-order,车型配置与下单,GET,读,成功,,/zeekrlife-config-order/v1/model/pub/toc/modelInfoGroup/list,com.zeekrlife.micro.mporder.v1.model.pub.modelInfo.list
+zeekrlife-config-order,车型配置与下单,POST,读(可能),异常000005,"版本不能为空,车型不能为空",/zeekrlife-config-order/v1/model/pub/toc/modelItem/list,com.zeekrlife.micro.mporder.v1.model.pub.modelItem.list
+zeekrlife-config-order,车型配置与下单,POST,读(可能),异常998004,,/zeekrlife-config-order/v1/model/pub/toc/modelVersion/list,com.zeekrlife.micro.mporder.v1.model.pub.modelVersion.list
+zeekrlife-config-order,车型配置与下单,POST,读(可能),成功,,/zeekrlife-config-order/v1/model/pub/toc/queryCouponCompare,com.zeekrlife.micro.mporder.v1.model.pub.queryCouponCompare
+zeekrlife-config-order,车型配置与下单,GET,读,需参数,,/zeekrlife-config-order/v1/order/pub/toc/checkStock,com.zeekrlife.micro.mporder.v1.order.pub.checkStock
+zeekrlife-config-order,车型配置与下单,POST,读(可能),成功,,/zeekrlife-config-order/v1/order/pub/toc/getVersionCompareDetailPost,com.zeekrlife.micro.mporder.v1.order.pub.toc.getVersionCompareDetailPost
+zeekrlife-config-order,车型配置与下单,GET,读,成功,,/zeekrlife-config-order/v1/order/tips/open/toc/queryOrderTips,com.zeekrlife.micro.mporder.v1.order.tips.queryOrderTips
+zeekrlife-config-order,车型配置与下单,POST,写,未测,,/zeekrlife-config-order/v1/order/toc/createBefore,com.zeekrlife.micro.mporder.v1.order.create.before
+zeekrlife-config-order,车型配置与下单,GET,读,需参数,,/zeekrlife-config-order/v1/order/toc/ifShow,com.zeekrlife.micro.mporder.v1.order.ifShow
+zeekrlife-dod-dataservice,数据服务,POST,读(可能),异常9999,appCode不能为空,/zeekrlife-dod-dataservice/open/apply/car/toc/getCarBrandSeries,com.zeekrlife.dod.dataservice.controller.getCarBrandSeries
+zeekrlife-dod-dataservice,数据服务,POST,读(可能),异常9999,appCode不能为空,/zeekrlife-dod-dataservice/v1/open/common/shop,com.zeekrlife.dod.dataservice.v1.open.common.shop
+zeekrlife-dod-figure-marketing,用户画像营销,GET,写(伪装成GET),未测,,/zeekrlife-dod-figure-marketing/open/app/marketing/first/login,com.zeekrlife.dodfigure.marketing.v1.aurora.marketing.first.login
+zeekrlife-dod-figure-marketing,用户画像营销,GET,读,成功,,/zeekrlife-dod-figure-marketing/open/app/marketing/label/list,com.zeekrlife.dodfigure.marketing.v1.aurora.marketing.label.list
+zeekrlife-dod-figure-marketing,用户画像营销,GET,读,异常500,,/zeekrlife-dod-figure-marketing/open/app/marketing/list,com.zeekrlife.dodfigure.marketing.v1.aurora.marketing.list
+zeekrlife-dod-figure-marketing,用户画像营销,GET,读,异常9999,不能为空,/zeekrlife-dod-figure-marketing/open/app/marketing/material/qrcode,com.zeekrlife.dodfigure.marketing.v1.aurora.marketing.material.qrcode
+zeekrlife-dod-figure-marketing,用户画像营销,POST,读(可能),异常1005,"不能为空,不能为null,不能为null,不能为null",/zeekrlife-dod-figure-marketing/open/app/marketing/operation/count,com.zeekrlife.dodfigure.marketing.v1.aurora.marketing.operation.count
+zeekrlife-dod-figure-marketing,用户画像营销,GET,读,成功,,/zeekrlife-dod-figure-marketing/open/app/marketing/share/info,com.zeekrlife.dodfigure.marketing.v1.aurora.marketing.index.info
+zeekrlife-dod-figure-marketing,用户画像营销,GET,写(伪装成GET),未测,,/zeekrlife-dod-figure-marketing/open/app/marketing/user/first/login,com.zeekrlife.dodfigure.marketing.v1.aurora.marketing.user.first.login
+zeekrlife-dod-kbs,知识库问答,GET,读,成功,,/zeekrlife-dod-kbs/open/kbs/classify/level,com.zeekrlife.dod.kbs.service.controller.OpenApiController.classifyList
+zeekrlife-dod-kbs,知识库问答,POST,读(可能),未测,,/zeekrlife-dod-kbs/open/kbs/complete,com.zeekrlife.dod.kbs.service.controller.OpenApiController.complete
+zeekrlife-dod-kbs,知识库问答,GET,读,异常9999,,/zeekrlife-dod-kbs/open/kbs/detail,com.zeekrlife.dod.kbs.service.controller.OpenApiController.detail
+zeekrlife-dod-kbs,知识库问答,GET,读,异常9999,,/zeekrlife-dod-kbs/open/kbs/guess/ask,com.zeekrlife.dod.kbs.service.controller.OpenApiController.getGuessAsk
+zeekrlife-dod-kbs,知识库问答,POST,读(可能),异常1005,"页码不能为空,分类id不能为空,页数不能为空",/zeekrlife-dod-kbs/open/kbs/list,com.zeekrlife.dod.kbs.service.controller.OpenApiController.getKnowledgeInfo
+zeekrlife-dod-kbs,知识库问答,POST,读(可能),异常1005,"数量不能为空,查询query不能为空,页数不能为空",/zeekrlife-dod-kbs/open/kbs/search,com.zeekrlife.dod.kbs.service.controller.OpenApiController.search
+zeekrlife-dod-search,搜索（DOD）,POST,读(可能),未测,,/zeekrlife-dod-search/v1/open/search/complete,com.zeekrlife.dod.search.service.controller.v1.open.search.complete
+zeekrlife-dod-search,搜索（DOD）,GET,读,成功,,/zeekrlife-dod-search/v1/open/search/find,com.zeekrlife.dod.search.service.controller.v1.open.search.find
+zeekrlife-dod-search,搜索（DOD）,GET,读,成功,,/zeekrlife-dod-search/v1/open/search/hottopic,com.zeekrlife.dod.search.service.controller.v1.open.search.hottopic
+zeekrlife-dod-search,搜索（DOD）,GET,读,成功,,/zeekrlife-dod-search/v1/open/search/hotword,com.zeekrlife.dod.search.service.controller.v1.open.search.hotword
+zeekrlife-dod-search,搜索（DOD）,GET,读,成功,,/zeekrlife-dod-search/v1/open/search/shading,com.zeekrlife.dod.search.service.controller.v1.open.search.shading
+zeekrlife-dod-search,搜索（DOD）,POST,读(可能),未测,,/zeekrlife-dod-search/v2/open/search/complete,com.zeekrlife.dod.search.service.controller.v2.open.search.complete
+zeekrlife-dod-search,搜索（DOD）,POST,读(可能),未测,,/zeekrlife-dod-search/v2/open/search/complete/log,com.zeekrlife.dod.search.service.controller.v2.open.search.complete.log
+zeekrlife-dod-startostarry,星愿活动,POST,读(可能),异常500,,/zeekrlife-dod-startostarry/open/v1/activity/qualify/get,com.zeekrlife.dod.startostarry.marketing.v1.activity.qualify.get
+zeekrlife-dod-startostarry,星愿活动,GET,读,异常500,,/zeekrlife-dod-startostarry/open/v1/miniprogram/qrcode/param,com.zeekrlife.dod.startostarry.marketing.v1.miniprogram.qrcode.param
+zeekrlife-dod-usm,USM 检索,GET,读,成功,,/zeekrlife-dod-usm/open/v1/usm/search,com.zeekrlife.micro.dod.usm.controller.open.v1.usm.search
+zeekrlife-duc,用户校验,GET,读,成功,,/zeekrlife-duc/toc/checkUserPhone,com.zeekrlife.usercenter.v1.check.user.phone
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),成功,,/zeekrlife-gm-racer/v1/integral/query,com.zeekrlife.micro.gmracer.v1.integral.query
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),未测,,/zeekrlife-gm-racer/v1/login/log,com.zeekrlife.micro.gmracer.v1.login.log
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),异常000005,ids不能为空,/zeekrlife-gm-racer/v1/prop/getProp,com.zeekrlife.micro.gmracer.v1.prop.getProp
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),成功,,/zeekrlife-gm-racer/v1/prop/queryProp,com.zeekrlife.micro.gmracer.v1.prop.queryProp
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),成功,,/zeekrlife-gm-racer/v1/rank/list,com.zeekrlife.micro.gmracer.v1.rank.list
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),未测,,/zeekrlife-gm-racer/v1/running/endSecurity,com.zeekrlife.micro.gmracer.v1.running.endSecurity
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/running/freeRevive,com.zeekrlife.micro.gmracer.v1.running.freeRevive
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/running/integralRevive,com.zeekrlife.micro.gmracer.v1.running.integralRevive
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),未测,,/zeekrlife-gm-racer/v1/running/log,com.zeekrlife.micro.gmracer.v1.running.log
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/running/queryIntegralAndReviveCoin,com.zeekrlife.micro.gmracer.v1.running.queryIntegralAndReviveCoin
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/running/queryRevive,com.zeekrlife.micro.gmracer.v1.running.queryRevive
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/running/revive,com.zeekrlife.micro.gmracer.v1.running.revive
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/running/reviveSec,com.zeekrlife.micro.gmracer.v1.running.reviveSec
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/running/startSecurity,com.zeekrlife.micro.gmracer.v1.running.startSecurity
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/setting/getSetting,com.zeekrlife.micro.gmracer.v1.setting.getSetting
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),成功,,/zeekrlife-gm-racer/v1/store/info,com.zeekrlife.micro.gmracer.v1.store.info
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),异常000005,装备类型不能为空,/zeekrlife-gm-racer/v1/store/list,com.zeekrlife.micro.gmracer.v1.store.list
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),未测,,/zeekrlife-gm-racer/v1/store/new,com.zeekrlife.micro.gmracer.v1.store.new
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/store/save,com.zeekrlife.micro.gmracer.v1.store.save
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/store/unlock,com.zeekrlife.micro.gmracer.v1.store.unlock
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/store/update,com.zeekrlife.micro.gmracer.v1.store.update
+zeekrlife-gm-racer,车友赛道玩法,POST,读(可能),成功,,/zeekrlife-gm-racer/v1/userConfig/query,com.zeekrlife.micro.gmracer.v1.userConfig.query
+zeekrlife-gm-racer,车友赛道玩法,POST,写,未测,,/zeekrlife-gm-racer/v1/userConfig/saveAndUpdate,com.zeekrlife.micro.gmracer.v1.userConfig.saveAndUpdate
+zeekrlife-mp-account,账号与验证码,POST,写,未测,,/zeekrlife-mp-account/v1/account/appScanSubmit,com.zeekrlife.micro.v1.appScanLogin.appScanSubmit
+zeekrlife-mp-account,账号与验证码,GET,读,成功,,/zeekrlife-mp-account/v1/account/isCarUser,com.zeekrlife.micro.mpaccount.v1.account.isCarUser
+zeekrlife-mp-account,账号与验证码,POST,写,未测,,/zeekrlife-mp-account/v1/account/open/addUser,com.zeekrlife.micro.mpaccount.v1.account.open.addUser
+zeekrlife-mp-account,账号与验证码,POST,读(可能),异常000005,,/zeekrlife-mp-account/v1/account/pub/appScanQrQuery,com.zeekrlife.micro.v1.appScanLogin.pub.appScanQrQuery
+zeekrlife-mp-account,账号与验证码,POST,写,未测,,/zeekrlife-mp-account/v1/account/pub/isBindedWechat,com.zeekrlife.micro.mpaccount.v1.account.isBindedWechat
+zeekrlife-mp-account,账号与验证码,GET,读,需参数,,/zeekrlife-mp-account/v1/account/pub/isRegister,com.zeekrlife.micro.mpaccount.v1.account.isRegister
+zeekrlife-mp-account,账号与验证码,POST,写,未测,,/zeekrlife-mp-account/v1/account/pub/loopForLoginSession,com.zeekrlife.micro.v1.appScanLogin.pub.loopForLoginSession
+zeekrlife-mp-account,账号与验证码,POST,读(可能),异常000005,,/zeekrlife-mp-account/v1/account/pub/loopForScanRes,com.zeekrlife.micro.v1.appScanLogin.pub.loopForScanRes
+zeekrlife-mp-account,账号与验证码,POST,读(可能),成功,,/zeekrlife-mp-account/v1/account/selectRegions,com.zeekrlife.micro.mpaccount.v1.selectRegions
+zeekrlife-mp-account,账号与验证码,POST,写,未测,,/zeekrlife-mp-account/v1/account/toc/deviceScLoginSucCallBack,com.zeekrlife.micro.v1.appScanLogin.pub.deviceScLoginSucCallBack
+zeekrlife-mp-account,账号与验证码,POST,读(可能),异常000005,,/zeekrlife-mp-account/v1/account/toc/pub/mobileLoopForDeviceStatus,com.zeekrlife.micro.v1.appScanLogin.pub.mobileLoopForDeviceStatus
+zeekrlife-mp-account,账号与验证码,POST,读(可能),异常000005,,/zeekrlife-mp-account/v1/account/toc/queryOnLineDevice,com.zeekrlife.micro.v1.appScanLogin.queryOnLineDevice
+zeekrlife-mp-account,账号与验证码,GET,读,需参数,,/zeekrlife-mp-account/v1/clew/getParam,com.zeekrlife.micro.mpaccount.v1.clew.getParam
+zeekrlife-mp-account,账号与验证码,GET,读,需参数,,/zeekrlife-mp-account/v1/clew/open/getParam,com.zeekrlife.micro.mpaccount.v1.clew.getParam.open
+zeekrlife-mp-account,账号与验证码,GET,读,成功,,/zeekrlife-mp-account/v1/common/open/captcha.jpg,com.zeekrlife.micro.common.v1.captchaJPGGet
+zeekrlife-mp-account,账号与验证码,POST,读(可能),异常000005,,/zeekrlife-mp-account/v1/common/open/checkCaptchaCode,com.zeekrlife.micro.common.v1.checkCaptchaCode
+zeekrlife-mp-account,账号与验证码,POST,读(可能),未测,,/zeekrlife-mp-account/v1/live/platform/open/volcengine/token,com.zeekrlife.micro.mpaccount.v1.live.platform.volcengine.token
+zeekrlife-mp-account,账号与验证码,POST,读(可能),服务异常,,/zeekrlife-mp-account/v1/platform/open/getPlatformOpenInfo,com.zeekrlife.micro.mpaccount.v1.open.getPlatformOpenInfo
+zeekrlife-mp-account,账号与验证码,POST,读(可能),服务异常,,/zeekrlife-mp-account/v1/platform/pub/getPhone,com.zeekrlife.micro.mpaccount.v1.platform.getPhone
+zeekrlife-mp-account,账号与验证码,GET,读,需参数,,/zeekrlife-mp-account/v1/platform/pub/getUrlscheme,com.zeekrlife.micro.mpaccount.v1.platform.getUrlscheme
+zeekrlife-mp-account,账号与验证码,POST,读(可能),服务异常,,/zeekrlife-mp-account/v1/platform/pub/wechatGetPhone,com.zeekrlife.micro.mpaccount.v1.platform.wechatGetPhone
+zeekrlife-mp-achieve,成就 / 图鉴,POST,写,未测,,/zeekrlife-mp-achieve/v1/collection/draw,com.zeekrlife.micro.mpachieve.v1.collection.draw
+zeekrlife-mp-achieve,成就 / 图鉴,POST,读(可能),服务异常,,/zeekrlife-mp-achieve/v1/collection/get,com.zeekrlife.micro.mpachieve.v1.collection.get
+zeekrlife-mp-achieve,成就 / 图鉴,POST,读(可能),成功,,/zeekrlife-mp-achieve/v1/collection/list,com.zeekrlife.micro.mpachieve.v1.collection.list
+zeekrlife-mp-alarm,日志与告警,POST,写,未测,,/zeekrlife-mp-alarm/open/v1/alarm/crash/add,com.zeekrlife.micro.mpalarm.v1.alarm.crash.add
+zeekrlife-mp-alarm,日志与告警,POST,读(可能),未测,,/zeekrlife-mp-alarm/open/v1/alarm/error/errorLog,com.zeekrlife.micro.mpalarm.v1.alarm.errorlog
+zeekrlife-mp-alarm,日志与告警,POST,读(可能),未测,,/zeekrlife-mp-alarm/open/v1/alarm/newAppLog,com.zeekrlife.micro.mpalarm.v1.alarm.newapplog
+zeekrlife-mp-alarm,日志与告警,POST,写,未测,,/zeekrlife-mp-alarm/open/v1/app/bizlog/add,com.zeekrlife.micro.mpalarm.v1.app.bizlog.add
+zeekrlife-mp-alarm,日志与告警,POST,写,未测,,/zeekrlife-mp-alarm/open/v1/app/bizlog/batchAdd,com.zeekrlife.micro.mpalarm.v1.app.bizlog.batchAdd
+zeekrlife-mp-alarm,日志与告警,POST,读(可能),成功,,/zeekrlife-mp-alarm/open/v1/app/getGlobalConfig,com.zeekrlife.micro.mpalarm.v1.app.getGlobalConfig
+zeekrlife-mp-alarm,日志与告警,POST,读(可能),成功,,/zeekrlife-mp-alarm/open/v1/app/getGreyScreenConfig,com.zeekrlife.micro.mpalarm.v1.app.getGreyScreenConfig
+zeekrlife-mp-alarm,日志与告警,POST,读(可能),成功,,/zeekrlife-mp-alarm/open/v1/app/getOaidCertificate,com.zeekrlife.micro.mpalarm.v1.app.getOaidCertificate
+zeekrlife-mp-alarm,日志与告警,GET,读,成功,,/zeekrlife-mp-alarm/open/v1/app/hotFix/getConfig,com.zeekrlife.micro.mpalarm.v1.app.getHotFixConfig.version
+zeekrlife-mp-alarm,日志与告警,POST,读(可能),成功,,/zeekrlife-mp-alarm/open/v1/app/ios/getConfig,com.zeekrlife.micro.mpalarm.v1.app.ios.getConfig
+zeekrlife-mp-alarm,日志与告警,POST,读(可能),服务异常,,/zeekrlife-mp-alarm/toc/open/v1/app/getAndroidUnityConfig,com.zeekrlife.micro.mpalarm.open.v1.app.getAndroidUnityConfig
+zeekrlife-mp-auth2,鉴权,GET,读,需参数,,/zeekrlife-mp-auth2/v1/auth/accessCode,com.zeekrlife.micro.mpauth.v1.auth.accessCode
+zeekrlife-mp-auth2,鉴权,GET,读,需参数,,/zeekrlife-mp-auth2/v1/auth/accessCodeEz,com.zeekrlife.micro.mpauth.v1.auth.accessCodeEz
+zeekrlife-mp-auth2,鉴权,GET,读,需参数,,/zeekrlife-mp-auth2/v1/auth/accessCodeList,com.zeekrlife.micro.mpauth.v1.auth.accessCodeList
+zeekrlife-mp-auth2,鉴权,GET,读,需参数,,/zeekrlife-mp-auth2/v1/pub/getEnvConfigs,com.zeekrlife.micro.mpauth.v1.pub.getEnvConfigs
+zeekrlife-mp-auth2,鉴权,POST,写,未测,,/zeekrlife-mp-auth2/v1/sms/pub/checkAuthCode,com.zeekrlife.micro.mpauth.v1.sms.pub.checkAuthCode
+zeekrlife-mp-auth2,鉴权,POST,写,未测,,/zeekrlife-mp-auth2/v1/sms/pub/getAuthCode,com.zeekrlife.micro.mpauth.v1.sms.pub.getAuthCode
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),服务异常,,/zeekrlife-mp-bnr/open/v1/container/get,com.zeekrlife.micro.mpbnr.v1.container.get
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),服务异常,,/zeekrlife-mp-bnr/open/v1/container/getAndPageOne,com.zeekrlife.micro.mpbnr.v1.container.getAndPageOne
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),成功,,/zeekrlife-mp-bnr/open/v1/container/page,com.zeekrlife.micro.mpbnr.v1.container.page
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),服务异常,,/zeekrlife-mp-bnr/open/v1/page/get,com.zeekrlife.micro.mpbnr.v1.page.get
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),服务异常,,/zeekrlife-mp-bnr/open/v1/page/getExt,com.zeekrlife.micro.mpbnr.v1.page.getext
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),成功,,/zeekrlife-mp-bnr/toc/open/v1/displace/entrance,com.zeekrlife.micro.mpbnr.v1.displace.entrance
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),成功,,/zeekrlife-mp-bnr/toc/open/v1/displace/order/query,com.zeekrlife.micro.mpbnr.v1.displace.order.query
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),未测,,/zeekrlife-mp-bnr/toc/v1/add/entrance,com.zeekrlife.micro.mpbnr.v1.add.entrance
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),成功,,/zeekrlife-mp-bnr/toc/v1/add/order/query,com.zeekrlife.micro.mpbnr.v1.add.order.query
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,写,未测,,/zeekrlife-mp-bnr/v1/gather/create,com.zeekrlife.micro.mpbnr.v1.gather.create
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),服务异常,,/zeekrlife-mp-bnr/v1/gather/list,com.zeekrlife.micro.mpbnr.v1.gather.list
+zeekrlife-mp-bnr,运营位 / 页面容器,POST,读(可能),服务异常,,/zeekrlife-mp-bnr/v1/gather/list,com.zeekrlife.micro.mpbnr.v1.gather.get
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),异常errcode_sys_param_err,参数错误,/zeekrlife-mp-car/toc/crm/configboss/openapi/dict/getByTypeId,com.zeekrlife.micro.mpcar.toc.crm.configboss.openapi.dict.getByTypeId
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),未测,,/zeekrlife-mp-car/toc/crm/courierboss/openapi/sms/captcha/acquire,com.zeekrlife.micro.mpcar.toc.crm.courierboss.openapi.sms.captcha.acquire
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),未测,,/zeekrlife-mp-car/toc/crm/courierboss/openapi/sms/captcha/verify,com.zeekrlife.micro.mpcar.toc.crm.courierboss.openapi.sms.captcha.verify
+zeekrlife-mp-car,车辆 CRM,POST,写,未测,,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/app/add,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.app.add
+zeekrlife-mp-car,车辆 CRM,POST,写,未测,,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/app/cancel,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.app.cancel
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),未测,,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/app/check/times,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.app.check.times
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),异常errcode_sys_param_miss,参数缺失,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/app/detail,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.app.detail
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),异常errcode_sys_param_miss,参数缺失,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/app/list,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.app.list
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),异常errcode_sys_param_miss,参数缺失,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/app/log/list,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.app.log.list
+zeekrlife-mp-car,车辆 CRM,POST,写,未测,,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/app/owner/confirm,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.app.owner.confirm
+zeekrlife-mp-car,车辆 CRM,POST,写,未测,,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/app/retry,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.app.retry
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),异常errcode_sys_param_miss,参数缺失,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/check/process,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.check.process
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),异常errcode_sys_param_miss,参数缺失,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/draft/list,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.draft.list
+zeekrlife-mp-car,车辆 CRM,POST,写,未测,,/zeekrlife-mp-car/toc/crm/crmboss/openapi/change/order/draft/save,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.change.order.draft.save
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),未测,,/zeekrlife-mp-car/toc/crm/crmboss/openapi/user/regisit,com.zeekrlife.micro.mpcar.toc.crm.crmboss.openapi.user.regisit
+zeekrlife-mp-car,车辆 CRM,POST,写,未测,,/zeekrlife-mp-car/toc/crm/openapi/change/order/app/retry,com.zeekrlife.micro.mpcar.toc.crm.openapi.change.order.app.retry
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),未测,,/zeekrlife-mp-car/toc/crm/resourceboss/openapi/resource/download/url,com.zeekrlife.micro.mpcar.toc.crm.resourceboss.openapi.resource.download.url
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),未测,,/zeekrlife-mp-car/toc/crm/resourceboss/openapi/resource/sts/token,com.zeekrlife.micro.mpcar.toc.crm.resourceboss.openapi.resource.sts.token
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),未测,,/zeekrlife-mp-car/toc/v1/car/roadAssistance/protocol,com.zeekrlife.micro.mpcar.v1.car.roadAssistance.protocol
+zeekrlife-mp-car,车辆 CRM,POST,读(可能),成功,,/zeekrlife-mp-car/toc/v1/relation/pageNew,com.zeekrlife.micro.mpcar.toc.v1.relation.pageNew
+zeekrlife-mp-cmall,内容商城,POST,写,未测,,/zeekrlife-mp-cmall/v1/app/order/orderCancel,com.zeekrlife.micro.mpcmall.v1.app.order.orderCancel
+zeekrlife-mp-cmall,内容商城,POST,写,未测,,/zeekrlife-mp-cmall/v1/app/order/orderCreate,com.zeekrlife.micro.mpcmall.v1.app.order.orderCreate
+zeekrlife-mp-cmall,内容商城,POST,写,未测,,/zeekrlife-mp-cmall/v1/app/order/orderDelete,com.zeekrlife.micro.mpcmall.v1.app.order.orderDelete
+zeekrlife-mp-cmall,内容商城,POST,读(可能),异常000005,订单id不能为空,/zeekrlife-mp-cmall/v1/app/order/orderDetail,com.zeekrlife.micro.mpcmall.v1.app.order.orderDetail
+zeekrlife-mp-cmall,内容商城,POST,读(可能),成功,,/zeekrlife-mp-cmall/v1/app/order/orderList,com.zeekrlife.micro.mpcmall.v1.app.order.orderList
+zeekrlife-mp-cmall,内容商城,POST,读(可能),未测,,/zeekrlife-mp-cmall/v1/app/order/pub/yibao/customerService,com.zeekrlife.micro.mpcmall.v1.app.order.yibao.customerService
+zeekrlife-mp-cmall,内容商城,POST,读(可能),成功,,/zeekrlife-mp-cmall/v1/app/order/receiptInfo,com.zeekrlife.micro.mpcmall.v1.app.order.receiptInfo
+zeekrlife-mp-cmall,内容商城,GET,写(伪装成GET),未测,,/zeekrlife-mp-cmall/v1/app/product/getConfirmOrder,com.zeekrlife.micro.mpcmall.v1.app.product.getConfirmOrder
+zeekrlife-mp-cmall,内容商城,GET,读,服务异常,,/zeekrlife-mp-cmall/v1/app/product/pub/getProductDeatil,com.zeekrlife.micro.mpcmall.v1.app.product.getProductDeatil
+zeekrlife-mp-cmall,内容商城,GET,读,服务异常,,/zeekrlife-mp-cmall/v1/app/product/pub/getProductList,com.zeekrlife.micro.mpcmall.v1.app.product.getProductList
+zeekrlife-mp-fmall,金融商城,POST,写,未测,,/zeekrlife-mp-fmall//v1/app/invoice/cancel,com.zeekrlife.micro.mpfmall.v1.invoice.cancel
+zeekrlife-mp-fmall,金融商城,GET,读,未测,,/zeekrlife-mp-fmall/v1/agreement/latest,com.zeekrlife.micro.mpfmall.v1.agreement.latest
+zeekrlife-mp-fmall,金融商城,POST,读(可能),成功,,/zeekrlife-mp-fmall/v1/app/home/queryCarouselList,com.zeekrlife.micro.mpfmall.v1.app.home.queryCarouselList
+zeekrlife-mp-fmall,金融商城,POST,写,未测,,/zeekrlife-mp-fmall/v1/app/invoice/confirm,com.zeekrlife.micro.mpfmall.v1.invoice.notarize
+zeekrlife-mp-fmall,金融商城,POST,读(可能),异常000005,"业务服务不能为空,订单号不能为空",/zeekrlife-mp-fmall/v1/app/invoice/detail,com.zeekrlife.micro.mpfmall.v1.invoice.details
+zeekrlife-mp-fmall,金融商城,POST,读(可能),未测,,/zeekrlife-mp-fmall/v1/func/active,com.zeekrlife.micro.mpfmall.v1.func.active
+zeekrlife-mp-fmall,金融商城,POST,读(可能),服务异常,,/zeekrlife-mp-fmall/v1/func/listTaskFunc,com.zeekrlife.micro.mpfmall.v1.func.listTaskFunc
+zeekrlife-mp-fmall,金融商城,POST,读(可能),未测,,/zeekrlife-mp-fmall/v1/func/reactive,com.zeekrlife.micro.mpfmall.v1.func.reactive
+zeekrlife-mp-fmall,金融商城,POST,读(可能),未测,,/zeekrlife-mp-fmall/v1/func/taskBytastNo,com.zeekrlife.micro.mpfmall.v1.func.taskBytastNo
+zeekrlife-mp-fmall,金融商城,POST,读(可能),成功,,/zeekrlife-mp-fmall/v1/func/taskFuncTree,com.zeekrlife.micro.mpfmall.v1.func.taskFuncTree
+zeekrlife-mp-fmall,金融商城,POST,写,未测,,/zeekrlife-mp-fmall/v1/order/add,com.zeekrlife.micro.mpfmall.v1.order.add
+zeekrlife-mp-fmall,金融商城,POST,写,未测,,/zeekrlife-mp-fmall/v1/order/cancel,com.zeekrlife.micro.mpfmall.v1.order.cancel
+zeekrlife-mp-fmall,金融商城,POST,读(可能),未测,,/zeekrlife-mp-fmall/v1/order/channels,com.zeekrlife.micro.mpfmall.v1.order.channels
+zeekrlife-mp-fmall,金融商城,POST,读(可能),异常000005,订单号不能为空,/zeekrlife-mp-fmall/v1/order/check,com.zeekrlife.micro.mpfmall.v1.order.check
+zeekrlife-mp-fmall,金融商城,POST,读(可能),成功,,/zeekrlife-mp-fmall/v1/order/coupon/query,com.zeekrlife.micro.mpfmall.v1.order.coupon.query
+zeekrlife-mp-fmall,金融商城,POST,写,未测,,/zeekrlife-mp-fmall/v1/order/delete,com.zeekrlife.micro.mpfmall.v1.order.delete
+zeekrlife-mp-fmall,金融商城,POST,读(可能),异常000005,订单id不能为空,/zeekrlife-mp-fmall/v1/order/detail,com.zeekrlife.micro.mpfmall.v1.order.detail
+zeekrlife-mp-fmall,金融商城,GET,读,服务异常,,/zeekrlife-mp-fmall/v1/order/invoicing,com.zeekrlife.micro.mpfmall.v1.order.invoicing.detail
+zeekrlife-mp-fmall,金融商城,POST,读(可能),异常000005,用户id不能为空,/zeekrlife-mp-fmall/v1/order/list,com.zeekrlife.micro.mpfmall.v1.order.list
+zeekrlife-mp-fmall,金融商城,POST,读(可能),成功,,/zeekrlife-mp-fmall/v1/order/price/query,com.zeekrlife.micro.mpfmall.v1.order.price.query
+zeekrlife-mp-fmall,金融商城,POST,读(可能),成功,,/zeekrlife-mp-fmall/v1/order/query,com.zeekrlife.micro.mpfmall.v1.order.query
+zeekrlife-mp-fmall,金融商城,POST,读(可能),未测,,/zeekrlife-mp-fmall/v1/order/refund,com.zeekrlife.micro.mpfmall.v1.order.refund
+zeekrlife-mp-fmall,金融商城,POST,读(可能),异常000005,订单id不能为空,/zeekrlife-mp-fmall/v1/order/refund/detail,com.zeekrlife.micro.mpfmall.v1.order.refund.detail
+zeekrlife-mp-fmall,金融商城,POST,读(可能),需参数,,/zeekrlife-mp-fmall/v1/product/detail,com.zeekrlife.micro.mpfmall.v1.product.detail
+zeekrlife-mp-fmall,金融商城,POST,读(可能),异常000005,车辆vin码不能为空,/zeekrlife-mp-fmall/v1/product/list,com.zeekrlife.micro.mpfmall.v1.product.list
+zeekrlife-mp-fmall,金融商城,POST,读(可能),未测,,/zeekrlife-mp-fmall/v1/product/sku,com.zeekrlife.micro.mpfmall.v1.product.sku
+zeekrlife-mp-fmall,金融商城,POST,读(可能),成功,,/zeekrlife-mp-fmall/v2/product/list,com.zeekrlife.micro.mpfmall.v2.product.list
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral//v1/welfare/receiptOpenSwitch,com.zeekrlife.micro.mpintegral.v1.welfare.receiptOpenSwitch
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/toc/v1/welfareAudit/commit,com.zeekrlife.micro.mpintegral.toc.v1.welfareAudit.commit
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/toc/v1/welfareAudit/get,com.zeekrlife.micro.mpintegral.toc.v1.welfareAudit.get
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/toc/v1/welfareAudit/page,com.zeekrlife.micro.mpintegral.toc.v1.welfareAudit.page
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/activity/charging/charge,com.zeekrlife.micro.mpintegral.v1.activity.charging.charge
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),服务异常,,/zeekrlife-mp-integral/v1/activity/charging/index,com.zeekrlife.micro.mpintegral.v1.activity.charging.index
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/activity/charging/rank,com.zeekrlife.micro.mpintegral.v1.activity.charging.rank
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/afterSale/common/post,com.zeekrlife.micro.mpintegral.v1.afterSale.common.post
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/app/year/activity/all/team,com.zeekrlife.micro.mpintegral.v1.app.year.activity.all.team
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/app/year/activity/assist/personal/info,com.zeekrlife.micro.mpintegral.v1.app.year.activity.assist.personal.info
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/app/year/activity/attack,com.zeekrlife.micro.mpintegral.v1.app.year.activity.attack
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/app/year/activity/bullet/chat,com.zeekrlife.micro.mpintegral.v1.app.year.activity.bullet.chat
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/app/year/activity/index,com.zeekrlife.micro.mpintegral.v1.app.year.activity.index
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/app/year/activity/join/team,com.zeekrlife.micro.mpintegral.v1.app.year.activity.join.team
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/app/year/activity/obtain/bullet/chat,com.zeekrlife.micro.mpintegral.v1.app.year.activity.obtain.bullet.chat
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/app/year/activity/once,com.zeekrlife.micro.mpintegral.v1.app.year.activity.once
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/app/year/activity/submit/bullet/chat,com.zeekrlife.micro.mpintegral.v1.app.year.activity.submit.bullet.chat
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常630998,战队ID不能为空,/zeekrlife-mp-integral/v1/app/year/activity/team/detail,com.zeekrlife.micro.mpintegral.v1.app.year.activity.team.detail
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常630996,,/zeekrlife-mp-integral/v1/app/year/activity/team/inner/rank,com.zeekrlife.micro.mpintegral.v1.app.year.activity.team.inner.rank
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/app/year/activity/team/rank,com.zeekrlife.micro.mpintegral.v1.app.year.activity.team.rank
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/arredpackage/createArRedPackage,com.zeekrlife.micro.mpintegral.v1.arredpackage.createArRedPackage
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"手机号码不能为空,用户ID不能为空",/zeekrlife-mp-integral/v1/arredpackage/getAvailableIntegral,com.zeekrlife.micro.mpintegral.v1.arredpackage.getAvailableIntegral
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"红包ID不能为空,用户ID不能为空,经度不能为空,纬度不能为空",/zeekrlife-mp-integral/v1/arredpackage/getRedPackage,com.zeekrlife.micro.mpintegral.v1.arredpackage.getRedPackage
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"用户ID不能为空,纬度不能为空,经度不能为空",/zeekrlife-mp-integral/v1/arredpackage/withinPackageRange,com.zeekrlife.micro.mpintegral.v1.arredpackage.withinPackageRange
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"纬度不能为空,经度不能为空,用户ID不能为空",/zeekrlife-mp-integral/v1/arredpackage/withinStoreRange,com.zeekrlife.micro.mpintegral.v1.arredpackage.withinStoreRange
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),服务异常,,/zeekrlife-mp-integral/v1/bigCustomer/info,com.zeekrlife.micro.v1.bigCustomer.info
+zeekrlife-mp-integral,积分与权益中台,GET,读,异常100399,,/zeekrlife-mp-integral/v1/carshow/826/getPossessInfo,com.zeekrlife.micro.mpintegral.v1.carshow.826.getPossessInfo
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/carshow/826/submitPossessInfo,com.zeekrlife.micro.mpintegral.v1.carshow.826.submitPossessInfo
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/charging/test,com.zeekrlife.micro.mpintegral.v1.charging.test
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/coupon/take/msg,com.zeekrlife.micro.mpintegral.v1.coupon.take.msg
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/coupon/take/take,com.zeekrlife.micro.mpintegral.v1.coupon.take.take
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/couponDoc/doc,com.zeekrlife.micro.mpintegral.v1.couponDoc.doc
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/couponRecord/isUnRead,com.zeekrlife.micro.mpintegral.v1.couponRecord.isUnRead
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/couponRecord/pageInvalidView,com.zeekrlife.micro.mpintegral.v1.couponRecord.pageInvalidView
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/couponRecord/pageView,com.zeekrlife.micro.mpintegral.v1.couponRecord.pageView
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/game/preheat/charge,com.zeekrlife.micro.mpintegral.v1.game.preheat.charge
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/game/preheat/index,com.zeekrlife.micro.mpintegral.v1.game.preheat.index
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/game/preheat/rank,com.zeekrlife.micro.mpintegral.v1.game.preheat.rank
+zeekrlife-mp-integral,积分与权益中台,GET,读,未测,,/zeekrlife-mp-integral/v1/insurance/open/queryInsuranceBook,com.zeekrlife.micro.mpintegral.v1.insurance.queryInsuranceBook
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/insurance/order/detail,com.zeekrlife.micro.mpintegral.v1.insurance.order.detail
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/insurance/order/list,com.zeekrlife.micro.mpintegral.v1.insurance.order.list
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/integral/account,com.zeekrlife.micro.mpintegral.v1.integral.account
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/integral/detail,com.zeekrlife.micro.mpintegral.v1.integral.detail
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/integral/open/earnIntegral,com.zeekrlife.micro.mpintegral.v1.integral.open.earnIntegral
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/integral/open/finishIntegralTask,com.zeekrlife.micro.mpintegral.v1.integral.open.finishIntegralTask
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/integral/open/rewardBackConsume,com.zeekrlife.micro.mpintegral.client.provide.IntegralProvide.rewardBadckConsumeValue
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/integral/open/ruleText,com.zeekrlife.micro.mpintegral.v1.integral.open.ruleText
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),服务异常,,/zeekrlife-mp-integral/v1/medal/medalDetail,com.zeekrlife.micro.mpintegral.v1.medal.medalDetail
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/medal/medalList,com.zeekrlife.micro.mpintegral.v1.medal.medalList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/medal/myMedalList,com.zeekrlife.micro.mpintegral.v1.medal.myMedalList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/medal/myMedalListAll,com.zeekrlife.micro.mpintegral.v1.medal.myMedalListAll
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/medal/obtainedStatusApp,com.zeekrlife.micro.mpintegral.v1.medal.obtainedStatusApp
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/medal/provideApp,com.zeekrlife.micro.mpintegral.v1.medal.provideApp
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/medal/pub/medalListAll,com.zeekrlife.micro.mpintegral.v1.medal.pub.medalListAll
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/medal/pub/newMedalList,com.zeekrlife.micro.mpintegral.v1.medal.pub.newMedalList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/medal/wearMedal,com.zeekrlife.micro.mpintegral.v1.medal.wearMedal
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/newWelfare/activateCoupon,com.zeekrlife.micro.mpintegral.v1.newWelfare.activateCoupon
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常99999,卡券展示类型不能为空,/zeekrlife-mp-integral/v1/newWelfare/queryCouponList,com.zeekrlife.micro.mpintegral.v1.newWelfare.queryCouponList
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/newWelfare/queryCouponShowType,com.zeekrlife.micro.mpintegral.v1.newWelfare.queryCouponShowType
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常99999,权益ID不能为空,/zeekrlife-mp-integral/v1/newWelfare/queryOneWelfare,com.zeekrlife.micro.mpintegral.v1.newWelfare.queryOneWelfare
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/newWelfare/queryOverdueCouponList,com.zeekrlife.micro.mpintegral.v1.newWelfare.queryOverdueCouponList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常99999,展示类型不能为空,/zeekrlife-mp-integral/v1/newWelfare/queryOverdueWelfareList,com.zeekrlife.micro.mpintegral.v1.newWelfare.queryOverdueWelfareList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/newWelfare/querySignCoupon,com.zeekrlife.micro.mpintegral.v1.newWelfare.querySignCoupon
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常99999,展示类型不能为空,/zeekrlife-mp-integral/v1/newWelfare/queryWelfareList,com.zeekrlife.micro.mpintegral.v1.newWelfare.queryWelfareList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常请到极分任务列表查看,,/zeekrlife-mp-integral/v1/newbie/task/list,com.zeekrlife.micro.mpintegral.v1.newbie.task.list
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/newbie/task/open/list,com.zeekrlife.micro.mpintegral.v1.newbie.task.empty.list
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/popup/get,com.zeekrlife.micro.mpintegral.v1.popup.get
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/recommend/base64,com.zeekrlife.micro.mpintegral.v1.recommend.base64
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,订单号不能为空,/zeekrlife-mp-integral/v1/recommend/chooseInfo,com.zeekrlife.micro.mpintegral.v1.recommend.chooseInfo
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),需参数,,/zeekrlife-mp-integral/v1/recommend/code,com.zeekrlife.micro.mpintegral.v1.recommend.code
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/recommend/exist,com.zeekrlife.micro.mpintegral.v1.recommend.exist
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,渠道不能为空,/zeekrlife-mp-integral/v1/recommend/mini/qrcode,com.zeekrlife.micro.mpintegral.v1.recommend.mini.qrcode
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/recommend/myRecommendPage,com.zeekrlife.micro.mpintegral.v1.recommend.myRecommendPage
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/recommend/open/poster/view,com.zeekrlife.micro.mpintegral.v1.recommend.open.poster.view
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),需参数,,/zeekrlife-mp-integral/v1/recommend/personalInfo,com.zeekrlife.micro.mpintegral.v1.recommend.personalInfo
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/recommend/phone,com.zeekrlife.micro.mpintegral.v1.recommend.phone
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/recommend/pic,com.zeekrlife.micro.mpintegral.v1.recommend.pic
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/recommend/poster,com.zeekrlife.micro.mpintegral.v1.recommend.poster
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/recommend/poster/share,com.zeekrlife.micro.mpintegral.v1.recommend.poster.share
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),404,,/zeekrlife-mp-integral/v1/recommend/poster/view,com.zeekrlife.micro.mpintegral.v1.recommend.poster.view
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,渠道不能为空,/zeekrlife-mp-integral/v1/recommend/qrcode,com.zeekrlife.micro.mpintegral.v1.recommend.qrcode
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"用户ID不能为空,手机号码不能为空",/zeekrlife-mp-integral/v1/recommend/recommendCode,com.zeekrlife.micro.mpintegral.v1.recommend.recommendCode
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/recommend/recommendPageList,com.zeekrlife.micro.mpintegral.v1.recommend.recommendPageList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/recommend/record,com.zeekrlife.micro.mpintegral.v1.recommend.record
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/recommend/submit,com.zeekrlife.micro.mpintegral.v1.recommend.submit
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/recommend/submitChoose,com.zeekrlife.micro.mpintegral.v1.recommend.submitChoose
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/recommend/window,com.zeekrlife.micro.mpintegral.v1.recommend.window
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/click,com.zeekrlife.micro.mpintegral.v1.redenvelope.click
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/delivery/click,com.zeekrlife.micro.mpintegral.v1.redenvelope.delivery.click
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/redenvelope/delivery/grant,com.zeekrlife.micro.mpintegral.v1.redenvelope.delivery.grant
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/delivery/integral,com.zeekrlife.micro.mpintegral.v1.redenvelope.delivery.integral
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"用户ID不能为空,手机号码不能为空",/zeekrlife-mp-integral/v1/redenvelope/delivery/whitelist,com.zeekrlife.micro.mpintegral.v1.redenvelope.delivery.whitelist
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,红包ID不能为空,/zeekrlife-mp-integral/v1/redenvelope/detail,com.zeekrlife.micro.mpintegral.v1.redenvelope.detail
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/redenvelope/grant,com.zeekrlife.micro.mpintegral.v1.redenvelope.grant
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"接收用户ID不能为空,红包封面文案不能为空,红包金额必须是正整数",/zeekrlife-mp-integral/v1/redenvelope/im/check,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.check
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/im/click,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.click
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/im/code/verify,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.code.verify
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,红包ID不能为空,/zeekrlife-mp-integral/v1/redenvelope/im/detail,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.detail
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/im/integral,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.integral
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/redenvelope/im/offer,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.offer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/im/open,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.open
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/im/own/qualifications,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.own.qualifications
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/im/reason,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.reason
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/redenvelope/im/receive,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.receive
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/im/send/code,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.send.code
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/redenvelope/im/whitelist,com.zeekrlife.micro.mpintegral.v1.redenvelope.im.whitelist
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/integral,com.zeekrlife.micro.mpintegral.v1.redenvelope.integral
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"手机号码不能为空,页码不能为空,用户ID不能为空,页面数据大小不能为空",/zeekrlife-mp-integral/v1/redenvelope/offer,com.zeekrlife.micro.mpintegral.v1.redenvelope.offer
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/redenvelope/receive,com.zeekrlife.micro.mpintegral.v1.redenvelope.receive
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"手机号码不能为空,用户ID不能为空",/zeekrlife-mp-integral/v1/redenvelope/whitelist,com.zeekrlife.micro.mpintegral.v1.redenvelope.whitelist
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/zeekrHome/click,com.zeekrlife.micro.mpintegral.v1.redenvelope.zeekrHome.click
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/redenvelope/zeekrHome/grant,com.zeekrlife.micro.mpintegral.v1.redenvelope.zeekrHome.grant
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/redenvelope/zeekrHome/integral,com.zeekrlife.micro.mpintegral.v1.redenvelope.zeekrHome.integral
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/redenvelope/zeekrHome/whitelist,com.zeekrlife.micro.mpintegral.v1.redenvelope.zeekrHome.whitelist
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/rescue/cancelReasonList,com.zeekrlife.micro.mpintegral.v1.rescue.cancelReasonList
+zeekrlife-mp-integral,积分与权益中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-integral/v1/rescue/cancelRescueServer,com.zeekrlife.micro.mpintegral.v1.rescue.cancelRescueServer
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/rescue/createRescueServer,com.zeekrlife.micro.mpintegral.v1.rescue.createRescueServer
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/rescue/newQueryOneRescueServer,com.zeekrlife.micro.mpintegral.v1.rescue.newQueryOneRescueServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,,/zeekrlife-mp-integral/v1/rescue/queryInRescueServer,com.zeekrlife.micro.mpintegral.v1.rescue.queryInRescueServer
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/rescue/queryOneRescueServer,com.zeekrlife.micro.mpintegral.v1.rescue.queryOneRescueServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/rescue/queryRescueServer,com.zeekrlife.micro.mpintegral.v1.rescue.queryRescueServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/rescue/selectGirdByCoordinates,com.zeekrlife.micro.mpintegral.v1.rescue.selectGirdByCoordinates
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,,/zeekrlife-mp-integral/v1/rescue/selectThirdOrderPosition,com.zeekrlife.micro.mpintegral.v1.rescue.selectThirdOrderPosition
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/serverProduct/getServerProductOrderBeforeIvew,com.zeekrlife.micro.mpintegral.v1.serverProduct.getServerProductOrderBeforeIvew
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"服务商城skuId不能为空,vin不能为空",/zeekrlife-mp-integral/v1/serverProduct/getYoocarUrl,com.zeekrlife.micro.mpintegral.v1.serverProduct.getYoocarUrl
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/serverProduct/order/createServerProductOrder,com.zeekrlife.micro.mpintegral.v1.serverProduct.order.createServerProductOrder
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/serverProduct/order/getServerProductOrderDetail,com.zeekrlife.micro.mpintegral.v1.serverProduct.order.getServerProductOrderDetail
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/serverProduct/order/getServerProductOrders,com.zeekrlife.micro.mpintegral.v1.serverProduct.order.getServerProductOrders
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/serverProduct/pub/getServerPackageProductDeatil,com.zeekrlife.micro.mpintegral.v1.serverProduct.getServerPackageProductDeatil
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/serverProduct/pub/getServerPackageProducts,com.zeekrlife.micro.mpintegral.v1.serverProduct.getServerPackageProducts
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/serverProduct/pub/getServerPackageProductsVTwo,com.zeekrlife.micro.mpintegral.v1.serverProduct.getServerPackageProductsVTwo
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/serverProduct/pub/listServerHypermarketImageUrls,com.zeekrlife.micro.mpintegral.v1.serverProduct.listServerHypermarketImageUrls
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,服务商品skuId不能为空,/zeekrlife-mp-integral/v1/serverProduct/queryCoupons,com.zeekrlife.micro.mpintegral.v1.serverProduct.queryCoupons
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/shops/pub/queryCities,com.zeekrlife.micro.mpintegral.v1.shops.queryCities
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/shops/pub/queryProvincesAndCities,com.zeekrlife.micro.mpintegral.v1.shops.queryProvincesAndCities
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),服务异常,,/zeekrlife-mp-integral/v1/shops/pub/queryShops,com.zeekrlife.micro.mpintegral.v1.shops.queryShops
+zeekrlife-mp-integral,积分与权益中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-integral/v1/subscribe/cancelSubscribeServer,com.zeekrlife.micro.mpintegral.v1.subscribe.cancelSubscribeServer
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/subscribe/chooseSubscribeTime,com.zeekrlife.micro.mpintegral.v1.subscribe.chooseSubscribeTime
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/subscribe/queryOneSubscribeServer,com.zeekrlife.micro.mpintegral.v1.subscribe.queryOneSubscribeServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常submit mobile not self,,/zeekrlife-mp-integral/v1/subscribe/querySubscribeServer,com.zeekrlife.micro.mpintegral.v1.subscribe.querySubscribeServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/subscribe/subscribeServer,com.zeekrlife.micro.mpintegral.v1.subscribe.subscribeServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),服务异常,,/zeekrlife-mp-integral/v1/substitute/open/info,com.zeekrlife.micro.mpintegral.v1.substitute.info
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/substitute/open/order/info,com.zeekrlife.micro.mpintegral.v1.substitute.order.info
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/substituteDriver/queryOneSubstituteDriverServer,com.zeekrlife.micro.mpintegral.v1.substituteDriver.queryOneSubstituteDriverServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/substituteDriver/substituteDriverServer,com.zeekrlife.micro.mpintegral.v1.substituteDriver.substituteDriverServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/uniform/onNotifyAirMaticBatterSign,com.zeekrlife.micro.mpaccount.v1.uniform.onNotifyAirMaticBatterSign
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/uniform/queryAirMaticBatterySignInfo,com.zeekrlife.micro.mpaccount.v1.uniform.queryAirMaticBatterySignInfo
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/user/care/popup/confirm,com.zeekrlife.micro.mpintegral.v1.user.care.popup.confirm
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/user/care/popup/query,com.zeekrlife.micro.mpintegral.v1.user.care.popup.query
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/user/care/popup/total/query,com.zeekrlife.micro.mpintegral.v1.user.care.popup.total.query
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/welfareShare/confirmShare,com.zeekrlife.micro.mpintegral.v1.welfareShare.confirmShare
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/welfareShare/confirmShareToast,com.zeekrlife.micro.mpintegral.v1.welfareShare.confirmShareToast
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/welfareShare/queryConfirmShareToast,com.zeekrlife.micro.mpintegral.v1.welfareShare.queryConfirmShareToast
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/welfareShare/sendMsg,com.zeekrlife.micro.mpintegral.v1.welfareShare.sendMsg
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/welfareStatus/queryBindedCars,com.zeekrlife.micro.mpintegral.v1.welfareStatus.queryBindedCars
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/welfareStatus/queryBindedCarsV2,com.zeekrlife.micro.mpintegral.v1.welfareStatus.queryBindedCarsV2
+zeekrlife-mp-integral,积分与权益中台,GET,读,需参数,,/zeekrlife-mp-integral/v1/welfareStatus/queryCouponById,com.zeekrlife.micro.mpintegral.v1.welfareStatus.queryCouponById
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),服务异常,,/zeekrlife-mp-integral/v1/welfareStatus/queryCouponDetail,com.zeekrlife.micro.mpintegral.v1.welfareStatus.queryCouponDetail
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),服务异常,,/zeekrlife-mp-integral/v1/welfareStatus/queryCouponList,com.zeekrlife.micro.mpintegral.v1.welfareStatus.queryCouponList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),服务异常,,/zeekrlife-mp-integral/v1/welfareStatus/queryShops,com.zeekrlife.micro.mpintegral.v1.welfareStatus.queryShops
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常30013,ID和卡券内容不能为空,/zeekrlife-mp-integral/v1/welfareStatus/queryWelfareList,com.zeekrlife.micro.mpintegral.v1.welfareStatus.queryWelfareList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/welfareStatus/welfareListForAPP,com.zeekrlife.micro.mpintegral.v1.welfareStatus.welfareListForAPP
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/year/activity/charge,com.zeekrlife.micro.mpintegral.v1.year.activity.charge
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/year/activity/index,com.zeekrlife.micro.mpintegral.v1.year.activity.index
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/year/activity/rank,com.zeekrlife.micro.mpintegral.v1.year.activity.rank
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/zeekr/account/task,com.zeekrlife.micro.mpintegral.v1.zeekr.account.task
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),需参数,,/zeekrlife-mp-integral/v1/zeekr/account/welfare/directions,com.zeekrlife.micro.mpintegral.v1.zeekr.account.welfare.directions
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/zeekr/account/zeekr/details,com.zeekrlife.micro.mpintegral.v1.zeekr.account.zeekr.details
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v1/zeekr/account/zeekr/directions,com.zeekrlife.micro.mpintegral.v1.zeekr.account.zeekr.directions
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/zeekr/account/zeekrlevel,com.zeekrlife.micro.mpintegral.v1.zeekr.account.zeekrlevel
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v1/zeekr/account/zeekrvalue,com.zeekrlife.micro.mpintegral.v1.zeekr.account.zeekrvalue
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000404,,/zeekrlife-mp-integral/v1/zeekr/page,com.zeekrlife.micro.mpintegral.v1.zeekr.page
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v1/zeekrHome/arredpackage/createArRedPackage,com.zeekrlife.micro.mpintegral.v1.zeekrHome.arredpackage.createArRedPackage
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"用户ID不能为空,手机号码不能为空",/zeekrlife-mp-integral/v1/zeekrHome/arredpackage/getAvailableIntegral,com.zeekrlife.micro.mpintegral.v1.zeekrHome.arredpackage.getAvailableIntegral
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v1/zeekrSub/pub/querySwitch,com.zeekrlife.micro.mpintegral.v1.zeekrSub.querySwitch
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v2/integral/detail,com.zeekrlife.micro.mpintegral.v2.integral.detail
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v2/integral/open/earnIntegral,com.zeekrlife.micro.mpintegral.v2.integral.open.earnIntegral
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v2/integral/userPage,com.zeekrlife.micro.mpintegral.v2.integral.userIntegralPage
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,售后工单号不能为空,/zeekrlife-mp-integral/v2/subscribe/appointmentDetail,com.zeekrlife.micro.mpintegral.v2.subscribe.appointmentDetail
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v2/subscribe/cancelAppointment,com.zeekrlife.micro.mpintegral.v2.subscribe.cancelAppointment
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v2/subscribe/cancelPickUpCarAppointment,com.zeekrlife.micro.mpintegral.v2.subscribe.cancelPickUpCarAppointment
+zeekrlife-mp-integral,积分与权益中台,POST,写,未测,,/zeekrlife-mp-integral/v2/subscribe/createPickUpCar,com.zeekrlife.micro.mpintegral.v2.subscribe.createPickUpCar
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常1005,,/zeekrlife-mp-integral/v2/subscribe/queryCouldPickUpTime,com.zeekrlife.micro.mpintegral.v2.subscribe.queryCouldPickUpTime
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常500,,/zeekrlife-mp-integral/v2/subscribe/queryDriveDetail,com.zeekrlife.micro.mpintegral.v2.subscribe.queryDriveDetail
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v2/subscribe/queryServerPackageList,com.zeekrlife.micro.mpintegral.v2.subscribe.queryServerPackageList
+zeekrlife-mp-integral,积分与权益中台,GET,读,成功,,/zeekrlife-mp-integral/v2/subscribe/repairType,com.zeekrlife.micro.mpintegral.v2.subscribe.repairType
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v2/subscribe/selectAppointmentDealers,com.zeekrlife.micro.mpintegral.v2.subscribe.selectAppointmentDealers
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),需参数,,/zeekrlife-mp-integral/v2/subscribe/selectAppointmentList,com.zeekrlife.micro.mpintegral.v2.subscribe.selectAppointmentList
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,"经销商代码不能为空,预约日期不能为空",/zeekrlife-mp-integral/v2/subscribe/selectCepAppointmentTimeInterval,com.zeekrlife.micro.mpintegral.v2.subscribe.selectCepAppointmentTimeInterval
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),成功,,/zeekrlife-mp-integral/v2/subscribe/selectDealerAppointmentCalendar,com.zeekrlife.micro.mpintegral.v2.subscribe.selectDealerAppointmentCalendar
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),异常000005,经销商编码集合不能为空,/zeekrlife-mp-integral/v2/subscribe/selectOneDealerAppointmentCalendar,com.zeekrlife.micro.mpintegral.v2.subscribe.selectOneDealerAppointmentCalendar
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v2/subscribe/subscribeServer,com.zeekrlife.micro.mpintegral.v2.subscribe.subscribeServer
+zeekrlife-mp-integral,积分与权益中台,POST,读(可能),未测,,/zeekrlife-mp-integral/v2/substituteDriver/substituteDriverServer,com.zeekrlife.micro.mpintegral.v2.substituteDriver.substituteDriverServer
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/open/v1/activity/get,com.zeekrlife.micro.mpmkt.v1.activity.get
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/open/v1/activity/page,com.zeekrlife.micro.mpmkt.v1.activity.page
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/open/v1/category/list,com.zeekrlife.micro.mpmkt.v1.category.list
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/open/v1/identity/get,com.zeekrlife.micro.mpmkt.v1.identity.get
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/open/v1/schedule/recommend,com.zeekrlife.micro.mpmkt.v1.schedule.recommend
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/open/v1/schedule/show,com.zeekrlife.micro.mpmkt.v1.schedule.show
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/open/v1/system/now,com.zeekrlife.micro.mpmkt.v1.system.now
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/open/v1/taskProgress/getTaskTake,com.zeekrlife.micro.mpmkt.v1.taskProgress.getTaskTake
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/open/v1/taskProgress/taskMsg,com.zeekrlife.micro.mpmkt.v1.taskProgress.taskMsg
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/apply/apply,com.zeekrlife.micro.mpmkt.v1.apply.apply
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/apply/assist,com.zeekrlife.micro.mpmkt.v1.apply.assist
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/apply/enPower,com.zeekrlife.micro.mpmkt.v1.apply.enPower
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/apply/fetch,com.zeekrlife.micro.mpmkt.v1.apply.fetch
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/v1/apply/listMsg,com.zeekrlife.micro.mpmkt.v1.apply.listMsg
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/apply/msg,com.zeekrlife.micro.mpmkt.v1.apply.msg
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/apply/permit,com.zeekrlife.micro.mpmkt.v1.apply.permit
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/apply/process,com.zeekrlife.micro.mpmkt.v1.apply.process
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/booking/cancel,com.zeekrlife.micro.mpmkt.v1.booking.cancel
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/booking/create,com.zeekrlife.micro.mpmkt.v1.booking.create
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/cardPassword/apply,com.zeekrlife.micro.mpmkt.v1.cardPassword.apply
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/guess/modify,com.zeekrlife.micro.mpmkt.v1.guess.modify
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/guide/create,com.zeekrlife.micro.mpmkt.v1.guide.create
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/v1/guide/get,com.zeekrlife.micro.mpmkt.v1.guide.get
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/v1/guide/page,com.zeekrlife.micro.mpmkt.v1.guide.page
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/v1/invoice/get,com.zeekrlife.micro.mpmkt.v1.invoice.get
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/invoice/giveUp,com.zeekrlife.micro.mpmkt.v1.invoice.giveUp
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/invoice/modify,com.zeekrlife.micro.mpmkt.v1.invoice.modify
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/v1/invoice/page,com.zeekrlife.micro.mpmkt.v1.invoice.page
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/invoice/pay,com.zeekrlife.micro.mpmkt.v1.invoice.pay
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/invoice/postProcessing,com.zeekrlife.micro.mpmkt.v1.invoice.postProcessing
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/medalFlow/give,com.zeekrlife.micro.mpmkt.v1.medalFlow.give
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/v1/medalFlow/page,com.zeekrlife.micro.mpmkt.v1.medalFlow.page
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/medalFlow/receive,com.zeekrlife.micro.mpmkt.v1.medalFlow.receive
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/v1/medalTemplate/page,com.zeekrlife.micro.mpmkt.v1.medalTemplate.page
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/v1/rank/getRankInfoList,com.zeekrlife.micro.mpmkt.v1.rank.getRankInfoList
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/v1/system/now,com.zeekrlife.micro.mpmkt.login.v1.system.now
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/v1/taskProgress/pageTaskTake,com.zeekrlife.micro.mpmkt.v1.taskProgress.pageTaskTake
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/taskProgress/reach,com.zeekrlife.micro.mpmkt.v1.taskProgress.reach
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/taskProgress/take,com.zeekrlife.micro.mpmkt.v1.taskProgress.take
+zeekrlife-mp-mkt,营销活动,POST,读(可能),未测,,/zeekrlife-mp-mkt/v1/team/break,com.zeekrlife.micro.mpmkt.v1.team.break
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/team/create,com.zeekrlife.micro.mpmkt.v1.team.create
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/v1/team/get,com.zeekrlife.micro.mpmkt.v1.team.get
+zeekrlife-mp-mkt,营销活动,POST,写,未测,,/zeekrlife-mp-mkt/v1/team/join,com.zeekrlife.micro.mpmkt.v1.team.join
+zeekrlife-mp-mkt,营销活动,POST,读(可能),成功,,/zeekrlife-mp-mkt/v1/team/page,com.zeekrlife.micro.mpmkt.v1.team.page
+zeekrlife-mp-mkt,营销活动,POST,读(可能),服务异常,,/zeekrlife-mp-mkt/v1/team/pkRecordsPage,com.zeekrlife.micro.mpmkt.v1.team.pkRecordsPage
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/device/bind,com.zeekrlife.micro.mpmps.v1.device.bind
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/device/unbind,com.zeekrlife.micro.mpmps.v1.device.unbind
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v1/msg/batch/push,com.zeekrlife.micro.mpmps.v1.msg.batch.push
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),未测,,/zeekrlife-mp-mps/v1/msg/event/report,com.zeekrlife.micro.mpmps.v1.msg.event.report
+zeekrlife-mp-mps,消息推送中台,GET,读,未测,,/zeekrlife-mp-mps/v1/msg/job/execute/{msgJobId},com.zeekrlife.micro.mpmps.v1.msg.job.execute
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/msg/push,com.zeekrlife.micro.mpmps.v1.msg.push
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/open/device/unBind,com.zeekrlife.micro.mpmps.v1.open.device.unBind
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),未测,,/zeekrlife-mp-mps/v1/open/mps/third/tmplIds,com.zeekrlife.micro.mpmps.v1.open.mps.third.tmplIds
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/open/msg/push,com.zeekrlife.micro.mpmps.controller.open.MsgPubOpenController.pushMsg
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v1/user/msg/box/read,com.zeekrlife.micro.mpmps.v1.user.msg.box.read
+zeekrlife-mp-mps,消息推送中台,GET,读,需参数,,/zeekrlife-mp-mps/v1/user/msg/boxList,com.zeekrlife.micro.mpmps.v1.user.msg.boxList
+zeekrlife-mp-mps,消息推送中台,GET,读,成功,,/zeekrlife-mp-mps/v1/user/msg/getAccountBoxConfig,com.zeekrlife.micro.mpmps.v1.user.msg.getAccountBoxConfig
+zeekrlife-mp-mps,消息推送中台,GET,读,需参数,,/zeekrlife-mp-mps/v1/user/msg/getMsgBoxDetailByUserId,com.zeekrlife.micro.mpmps.v1.user.msg.getMsgBoxDetailByUserId
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v1/user/msg/getUnreadNumber,com.zeekrlife.micro.mpmps.v1.user.msg.getUnreadNumber
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v1/user/msg/oneKeyRead,com.zeekrlife.micro.mpmps.v1.user.msg.box.oneKeyRead
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),异常000005,"消息盒子id不能为空,用户id不能为空",/zeekrlife-mp-mps/v1/user/msg/page,com.zeekrlife.micro.mpmps.v1.user.msg.page
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v1/user/msg/read,com.zeekrlife.micro.mpmps.v1.user.msg.read
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v1/user/msg/readFlag,com.zeekrlife.micro.mpmps.v1.user.msg.readFlag
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/msg/setAccountBoxConfig,com.zeekrlife.micro.mpmps.v1.user.msg.setAccountBoxConfig
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/msg/setAccountBoxConfigs,com.zeekrlife.micro.mpmps.v1.user.msg.setAccountBoxConfigs
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v1/user/upgrade/msg/box/read,com.zeekrlife.micro.mpmps.v1.user.upgrade.msg.box.read
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v1/user/upgrade/msg/boxDetail,com.zeekrlife.micro.mpmps.v1.user.msg.upgrade.boxDetail
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v1/user/upgrade/msg/boxList,com.zeekrlife.micro.mpmps.v1.user.msg.upgrade.boxList
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),需参数,,/zeekrlife-mp-mps/v1/user/upgrade/msg/config,com.zeekrlife.micro.mpmps.v1.user.msg.upgrade.config
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),服务异常,,/zeekrlife-mp-mps/v1/user/upgrade/msg/configSingle,com.zeekrlife.micro.mpmps.v1.user.msg.upgrade.configSingle
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v1/user/upgrade/msg/configStatus,com.zeekrlife.micro.mpmps.v1.user.msg.upgrade.configStatus
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),异常000005,"消息盒子id不能为空,用户id不能为空",/zeekrlife-mp-mps/v1/user/upgrade/msg/page,com.zeekrlife.micro.mpmps.v1.user.upgrade.msg.page
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/vehicle/msg/batchDelete,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.batchDelete
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/vehicle/msg/batchRead,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.batchRead
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/vehicle/msg/deleteAllMsgByBoxId,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.deleteAllMsgByBoxId
+zeekrlife-mp-mps,消息推送中台,GET,读,成功,,/zeekrlife-mp-mps/v1/user/vehicle/msg/getFunctionSwitch,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.getFunctionSwitch
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),需参数,,/zeekrlife-mp-mps/v1/user/vehicle/msg/getMsg,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.getMsg
+zeekrlife-mp-mps,消息推送中台,GET,读,需参数,,/zeekrlife-mp-mps/v1/user/vehicle/msg/getNewContent,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.getNewContent
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),异常000005,"消息盒子id不能为空,用户id不能为空",/zeekrlife-mp-mps/v1/user/vehicle/msg/page,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.page
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v1/user/vehicle/msg/querySubsets,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.querySubsets
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/vehicle/msg/readAllMsgByBoxId,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.readAllMsgByBoxId
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/vehicle/msg/setAppStatus,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.setAppStatus
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/vehicle/msg/upgrade/batchRead,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.upgrade.batchRead
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v1/user/vehicle/msg/upgrade/batchReadAndBoxList,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.upgrade.batchReadAndBoxList
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),异常000005,"用户id不能为空,消息盒子id不能为空",/zeekrlife-mp-mps/v1/user/vehicle/msg/upgrade/page,com.zeekrlife.micro.mpmps.v1.user.vehicle.msg.upgrade.page
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v3/user/msg/upgrade/batchDelete,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.batchDelete
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v3/user/msg/upgrade/batchRead,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.batchRead
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v3/user/msg/upgrade/box/read,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.box.read
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v3/user/msg/upgrade/boxDetail,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.boxDetail
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v3/user/msg/upgrade/boxList,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.boxList
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),服务异常,,/zeekrlife-mp-mps/v3/user/msg/upgrade/configSingle,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.configSingle
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v3/user/msg/upgrade/configStatus,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.configStatus
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v3/user/msg/upgrade/deleteAllMsgByBoxId,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.deleteAllMsgByBoxId
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v3/user/msg/upgrade/oneKeyRead,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.oneKeyRead
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),异常000005,消息盒子id不能为空,/zeekrlife-mp-mps/v3/user/msg/upgrade/page,com.zeekrlife.micro.mpmps.v3.user.msg.upgrade.page
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v4/user/msg/upgrade/batchDelete,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.batchDelete
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v4/user/msg/upgrade/batchRead,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.batchRead
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v4/user/msg/upgrade/box/read,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.box.read
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v4/user/msg/upgrade/boxDetail,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.boxDetail
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v4/user/msg/upgrade/boxList,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.boxList
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),服务异常,,/zeekrlife-mp-mps/v4/user/msg/upgrade/configSingle,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.configSingle
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),成功,,/zeekrlife-mp-mps/v4/user/msg/upgrade/configStatus,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.configStatus
+zeekrlife-mp-mps,消息推送中台,POST,写,未测,,/zeekrlife-mp-mps/v4/user/msg/upgrade/deleteAllMsgByBoxId,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.deleteAllMsgByBoxId
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),服务异常,,/zeekrlife-mp-mps/v4/user/msg/upgrade/getMsg,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.getMsg
+zeekrlife-mp-mps,消息推送中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-mps/v4/user/msg/upgrade/oneKeyRead,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.oneKeyRead
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),异常000005,消息盒子id不能为空,/zeekrlife-mp-mps/v4/user/msg/upgrade/page,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.page
+zeekrlife-mp-mps,消息推送中台,POST,读(可能),异常000005,消息盒子id不能为空,/zeekrlife-mp-mps/v4/user/msg/upgrade/pageByTemplate,com.zeekrlife.micro.mpmps.v4.user.msg.upgrade.pageByTemplate
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/applet/pub/order/images,com.zeekrlife.micro.mporder.v1.applet.pub.order.images
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/applet/pub/preSale/modelDetail,com.zeekrlife.micro.mporder.v1.applet.pub.preSale.modelDetail
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/applet/pub/preSale/modelList,com.zeekrlife.micro.mporder.v1.applet.pub.preSale.modelList
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/business/travel/airTicket/list,com.zeekrlife.micro.mporder.v1.business.travel.airTicket.list
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/business/travel/hotel/list,com.zeekrlife.micro.mporder.v1.business.travel.hotel.list
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/channel/channelList,com.zeekrlife.micro.mporder.v1.channel.channelList
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/delivery/center/list,com.zeekrlife.micro.mporder.v1.delivery.center.list
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/finance/detail,com.zeekrlife.micro.mporder.v1.finance.detail
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/finance/insert,com.zeekrlife.micro.mporder.v1.finance.insert
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/finance/one,com.zeekrlife.micro.mporder.v1.finance.one
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/finance/pub/activity,com.zeekrlife.micro.mporder.v1.finance.pub.activity
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/finance/pub/additionalLoanGroup,com.zeekrlife.micro.mporder.v1.finance.pub.additionalLoanGroup
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/finance/pub/commit/text,com.zeekrlife.micro.mporder.v1.finance.commit.text
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/finance/pub/financeProduct,com.zeekrlife.micro.mporder.v1.finance.pub.financeProduct
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常99999,,/zeekrlife-mp-order/v1/finance/pub/forward/info,com.zeekrlife.micro.mporder.v1.finance.pub.forward.info
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/finance/pub/share/card,com.zeekrlife.micro.mporder.v1.model.pub.share.card
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/finance/pub/stagesQualification,com.zeekrlife.micro.mporder.v1.finance.pub.stagesQualification
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,,/zeekrlife-mp-order/v1/finance/pub/supportInstitutionCode,com.zeekrlife.micro.mporder.v1.finance.supportInstitutionCode
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/finance/pub/year/rate/list,com.zeekrlife.micro.mporder.v1.finance.pub.year.rate.list
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/finance/save,com.zeekrlife.micro.mporder.v1.finance.save
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/finance/showDetail,com.zeekrlife.micro.mporder.v1.finance.showDetail
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/finance/stagesQualification,com.zeekrlife.micro.mporder.v1.finance.stagesQualification
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/finance/toc/pub/pageText,com.zeekrlife.micro.mporder.v1.finance.toc.pub.pageText
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/finance/update,com.zeekrlife.micro.mporder.v1.finance.update
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/finance/year/rate/list,com.zeekrlife.micro.mporder.v1.finance.year.rate.list
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/insurance/authorization,com.zeekrlife.micro.mporder.v1.insurance.authorization
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,总订单号不能为空,/zeekrlife-mp-order/v1/insurance/register/getInsuranceDetail,com.zeekrlife.micro.mporder.v1.insurance.register.getInsuranceDetail
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/insurance/register/insuranceCompany,com.zeekrlife.micro.mporder.v1.insurance.register.insuranceCompany
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/insurance/register/plan,com.zeekrlife.micro.mporder.v1.insurance.register.plan
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/insurance/register/saveInsurance,com.zeekrlife.micro.mporder.v1.insurance.register.saveInsurance
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/insurance/status,com.zeekrlife.micro.mporder.v1.insurance.status
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,bizOrderId不能为空,/zeekrlife-mp-order/v1/logistics/logisticList,com.zeekrlife.micro.mporder.v1.logistics.logisticList
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/model/car/textList,com.zeekrlife.micro.mporder.v1.model.car.textList
+zeekrlife-mp-order,购车订单中台,POST,读(可能),服务异常,,/zeekrlife-mp-order/v1/model/pub/anonymousModelConfig/queryConfig,com.zeekrlife.micro.mporder.v1.model.pub.anonymousModelConfig.queryConfig
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/model/pub/item/queryItemAndSku,com.zeekrlife.micro.mporder.v1.model.pub.item.queryItemAndSku
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/model/pub/modelInfo/finance/list,com.zeekrlife.micro.mporder.v1.model.pub.modelInfo.finance.list
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常998002,,/zeekrlife-mp-order/v1/model/pub/modelVersion/finance/list,com.zeekrlife.micro.mporder.v1.model.pub.modelVersion.finance.list
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/model/pub/sku/list,com.zeekrlife.micro.mporder.v1.model.pub.sku.list
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/model/pub/version/list,com.zeekrlife.micro.mporder.v1.model.pub.version.list
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/model/queryModelConfigList,com.zeekrlife.micro.mporder.v1.model.queryModelConfigList
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/model/queryModelDescById,com.zeekrlife.micro.mporder.v1.model.queryModelDescById
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/model/user/deleteConfig,com.zeekrlife.micro.mporder.v1.model.user.deleteConfig
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/model/user/saveConfig,com.zeekrlife.micro.mporder.v1.model.user.saveConfig
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/model/user/saveConfigV2,com.zeekrlife.micro.mporder.v1.model.user.saveConfigV2
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/model/user/updateConfig,com.zeekrlife.micro.mporder.v1.model.user.updateConfig
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/addConfirmPayInfo,com.zeekrlife.micro.mporder.v1.order.addConfirmPayInfo
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/addOrderChangeRecord,com.zeekrlife.micro.mporder.v1.order.addOrderChangeRecord
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/addPriority,com.zeekrlife.micro.mporder.v1.order.addPriority
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/addVehicleCode,com.zeekrlife.micro.mporder.v1.order.addVehicleCode
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/apply/refunding,com.zeekrlife.micro.mporder.v1.order.apply.refunding
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/bank/account,com.zeekrlife.micro.mporder.v1.order.bank.account
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/order/bank/list,com.zeekrlife.micro.mporder.v1.order.bank.list
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/order/bank/list/name,com.zeekrlife.micro.mporder.v1.order.bank.list.name
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/buyCarAgreement,com.zeekrlife.micro.mporder.v1.order.buyCarAgreement
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/cancel,com.zeekrlife.micro.mporder.v1.order.cancel
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/cancel/refunding,com.zeekrlife.micro.mporder.v1.order.cancel.refunding
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/changeVersionFor23,com.zeekrlife.micro.mporder.v1.order.changeVersionFor23
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/check/updateOrderOwner,com.zeekrlife.micro.mporder.v1.order.check.updateOrderOwner
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/checkBeforePay,com.zeekrlife.micro.mporder.v1.order.checkBeforePay
+zeekrlife-mp-order,购车订单中台,POST,读(可能),需参数,,/zeekrlife-mp-order/v1/order/checkCarInfo,com.zeekrlife.micro.mporder.v1.order.checkCarInfo
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,"验证码不能为空,姓名不能为空,手机号不能为空,证件号码不能为空,证件号码不能为空,订单号参数异常",/zeekrlife-mp-order/v1/order/checkSource,com.zeekrlife.micro.mporder.v1.order.checkSource
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/confirmCancelStart,com.zeekrlife.micro.mporder.v1.order.confirmCancelStart
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/order/confirmPayInfo,com.zeekrlife.micro.mporder.v1.order.confirmPayInfo
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/confirmPic,com.zeekrlife.micro.mporder.v1.order.confirmPic
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/confirmStart,com.zeekrlife.micro.mporder.v1.order.confirmStart
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/order/contract/check/version,com.zeekrlife.micro.mporder.v1.order.contract.check.version
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/contract/list,com.zeekrlife.micro.mporder.v1.order.contract.list
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/order/contract/name/query,com.zeekrlife.micro.mporder.v1.order.contract.name.query
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,contractType 不能为空,/zeekrlife-mp-order/v1/order/contract/orderNoList/get,com.zeekrlife.micro.mporder.v1.order.contract.orderNoList.get
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,"contractName 不能为空,contractType 不能为空,contractUrl 不能为空",/zeekrlife-mp-order/v1/order/contract/supplementalClauses/check,com.zeekrlife.micro.mporder.v1.order.contract.supplementalClauses.check
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/contract/supplementalClauses/signedCheck,com.zeekrlife.micro.mporder.v1.order.contract.supplementalClauses.signedCheck
+zeekrlife-mp-order,购车订单中台,GET,读,异常9999,参数错误,/zeekrlife-mp-order/v1/order/contract/version/swap,com.zeekrlife.micro.mporder.v1.order.contract.version.swap
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/create,com.zeekrlife.micro.mporder.v1.order.create
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/delete,com.zeekrlife.micro.mporder.v1.order.delete
+zeekrlife-mp-order,购车订单中台,GET,读,异常120005,,/zeekrlife-mp-order/v1/order/detail,com.zeekrlife.micro.mporder.v1.order.detail
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/get/button,com.zeekrlife.micro.mporder.v1.order.get.button
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/order/get/configAmt,com.zeekrlife.micro.mporder.v1.order.get.configAmt
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常120005,,/zeekrlife-mp-order/v1/order/get/configPaid,com.zeekrlife.micro.mporder.v1.order.get.configPaid
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/getCarAgreementBestSign,com.zeekrlife.micro.mporder.v1.order.getCarAgreementBestSign
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,,/zeekrlife-mp-order/v1/order/getConfigByVin,com.zeekrlife.micro.mporder.v1.order.getConfigByVin
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/getOrderByBizOrderNo,com.zeekrlife.micro.mporder.v1.insurance.register.getOrderByBizOrderNo
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/order/getUserProtocol,com.zeekrlife.micro.mporder.v1.order.getUserProtocol
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/getVehicleCode,com.zeekrlife.micro.mporder.v1.order.getVehicleCode
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,vin码不能为空,/zeekrlife-mp-order/v1/order/getVehiclePicUrlByVin,com.zeekrlife.micro.mporder.v1.order.getVehiclePicUrlByVin
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/order/integral/queryCoupons,com.zeekrlife.micro.mporder.v1.order.integral.queryCoupons
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/intentionButton,com.zeekrlife.micro.mporder.v1.order.intentionButton
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/order/list,com.zeekrlife.micro.mporder.v1.order.list
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/order/lock,com.zeekrlife.micro.mporder.v1.order.lock
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/matchCar,com.zeekrlife.micro.mporder.v1.order.matchCar
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/modifyYouChooseWelfare,com.zeekrlife.micro.mporder.v1.order.modifyYouChooseWelfare
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/order/open/orderStyleUpdate,com.zeekrlife.micro.mporder.v1.order.open.orderStyleUpdate
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/order/open/syncAllCarAgreementBestSign,com.zeekrlife.micro.mporder.v1.order.open.syncAllCarAgreementBestSign
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/order/open/syncCarAgreementBestSign,com.zeekrlife.micro.mporder.v1.order.open.syncCarAgreementBestSign
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/open/syncSplitOrder,com.zeekrlife.micro.mporder.v1.order.syncSplitOrder
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/order/orderChangeWarn,com.zeekrlife.micro.mporder.v1.order.orderChangeWarn
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/pay/standardPayOrder,com.zeekrlife.micro.mporder.v1.order.pay.standardPayOrder
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/pay/unfiyOrder,com.zeekrlife.micro.mporder.v1.order.pay.unfiyOrder
+zeekrlife-mp-order,购车订单中台,PUT,读(可能),未测,,/zeekrlife-mp-order/v1/order/pay/{bizOrderId},com.zeekrlife.micro.mporder.api.v1.order.pay.bizOrderId
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/payInfo,com.zeekrlife.micro.mporder.v1.order.payInfo
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/presentVehicleList,com.zeekrlife.micro.mporder.v1.order.presentVehicleList
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/pub/getVersionCompareDetail,com.zeekrlife.micro.mporder.v1.order.pub.getVersionCompareDetail
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/order/pub/querywxacodeinfo,com.zeekrlife.micro.mporder.v1.order.pub.querywxacodeinfo
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/order/pub/selectDeliverCity,com.zeekrlife.micro.mporder.v1.order.pub.selectDeliverCity
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/pub/vehicle/detail,com.zeekrlife.micro.mporder.v1.order.pub.vehicle.detail
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,车型版本id不能为空,/zeekrlife-mp-order/v1/order/pub/welfareList,com.zeekrlife.micro.mporder.v1.order.pub.welfareList
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/query/intentionPayWhitelisted,com.zeekrlife.micro.mporder.v1.order.query.intentionPayWhitelisted
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/order/query/list,com.zeekrlife.micro.mporder.v1.order.query.list
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/query/unifyOrder,com.zeekrlife.micro.mporder.v1.order.query.unifyOrder
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/order/queryOrderNoList,com.zeekrlife.micro.mporder.v1.order.queryOrderNoList
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/queryOwnerInfo,com.zeekrlife.micro.mporder.v1.order.queryOwnerInfo
+zeekrlife-mp-order,购车订单中台,POST,读(可能),404,,/zeekrlife-mp-order/v1/order/queryWxACodeParam,com.zeekrlife.micro.mporder.v1.order.queryWxACodeParam
+zeekrlife-mp-order,购车订单中台,POST,读(可能),404,,/zeekrlife-mp-order/v1/order/querywxacodeinfo,com.zeekrlife.micro.mporder.v1.order.querywxacodeinfo
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/realNameUrlPush,com.zeekrlife.micro.mporder.v1.order.realNameUrlPush
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,"订单号不能为空,姓名不能为空,验证码不能为空,手机号不能为空,证件号不能为空",/zeekrlife-mp-order/v1/order/realname/account,com.zeekrlife.micro.mporder.v1.order.realname.account
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/refund/apply,com.zeekrlife.micro.mporder.v1.order.refund.apply
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/order/selectConfirmStartInfo,com.zeekrlife.micro.mporder.v1.order.selectConfirmStartInfo
+zeekrlife-mp-order,购车订单中台,POST,读(可能),需参数,,/zeekrlife-mp-order/v1/order/selectContract,com.zeekrlife.micro.mporder.v1.order.selectContract
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/order/selectContractForH5,com.zeekrlife.micro.mporder.v1.order.selectContractForH5
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/sendCode,com.zeekrlife.micro.mporder.v1.order.sendCode
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/order/status,com.zeekrlife.micro.mporder.v1.order.status
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/subOrUserModel/update,com.zeekrlife.micro.mporder.v1.order.subOrUserModel.update
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/supplementaryAgreement,com.zeekrlife.micro.mporder.v1.order.supplementaryAgreement
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/order/tips/toc/queryOrderPayTips,com.zeekrlife.micro.mporder.v1.order.tips.toc.queryOrderPayTips
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/order/toCreateOrder,com.zeekrlife.micro.mporder.v1.order.toCreateOrder
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/toPay,com.zeekrlife.micro.mporder.v1.order.toPay
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/toc/blind/create,com.zeekrlife.micro.mporder.v1.order.blind.create
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/order/toc/checkOrderStatusV2,com.zeekrlife.micro.mporder.v1.order.checkOrderStatus
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,流程id不能为空,/zeekrlife-mp-order/v1/order/toc/getAsyncOrderResult,com.zeekrlife.micro.mporder.v1.order.getAsyncOrderResult
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/order/toc/getOrderPaySuccessSharePage,com.zeekrlife.micro.mporder.v1.order.toc.getOrderPaySuccessSharePage
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/transferConfirm,com.zeekrlife.micro.mporder.v1.order.transferConfirm
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/order/updateOrderOwner,com.zeekrlife.micro.mporder.v1.order.updateOrderOwner
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/order/vehicle/detail,com.zeekrlife.micro.mporder.v1.order.vehicle.detail
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/order/vehicle/listVehicleByUserPhones,com.zeekrlife.micro.mporder.v1.order.vehicle.listVehicleByUserPhones
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常120000,,/zeekrlife-mp-order/v1/order/vehicleCodeList,com.zeekrlife.micro.mporder.v1.order.vehicleCodeList
+zeekrlife-mp-order,购车订单中台,POST,读(可能),服务异常,,/zeekrlife-mp-order/v1/order/vehicleRealNameList,com.zeekrlife.micro.mporder.v1.order.vehicleRealNameList
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常550,,/zeekrlife-mp-order/v1/order/vehicleRealNameStatus,com.zeekrlife.micro.mporder.v1.order.vehicleRealNameStatus
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/posts/pub/list,com.zeekrlife.micro.mporder.v1.posts.pub.list
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常000005,订单ID不能为空,/zeekrlife-mp-order/v1/retail/order/detail,com.zeekrlife.micro.mporder.v1.retail.order.detail
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/retail/order/list,com.zeekrlife.micro.mporder.v1.retail.order.list
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/serverProduct/order/cancelOrder,com.zeekrlife.micro.mpOrder.v1.serverProduct.order.cancelOrder
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/serverProduct/order/getServerOrderCount,com.zeekrlife.micro.mpintegral.v1.serverProduct.order.getServerProductOrderCount
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/serverProduct/order/removeOrder,com.zeekrlife.micro.mporder.v1.serverProduct.order.removeOrder
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/special/order/agreement/choice,com.zeekrlife.micro.mporder.v1.special.agreement.choice
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/special/order/getSpecialOrderOption,com.zeekrlife.micro.mporder.v1.special.getSpecialOrderOption
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/special/order/saveOption,com.zeekrlife.micro.mporder.v1.special.save.option
+zeekrlife-mp-order,购车订单中台,POST,读(可能),未测,,/zeekrlife-mp-order/v1/special/order/signAgreement,com.zeekrlife.micro.mporder.v1.special.sign.agreement
+zeekrlife-mp-order,购车订单中台,POST,读(可能),异常120034,,/zeekrlife-mp-order/v1/subscribe/findReservationList,com.zeekrlife.micro.mporder.v1.subscribe.findReservationList
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/subscribe/queryDealOrderList,com.zeekrlife.micro.mporder.v1.subscribe.queryDealOrderList
+zeekrlife-mp-order,购车订单中台,POST,读(可能),成功,,/zeekrlife-mp-order/v1/subscribe/queryOrderList,com.zeekrlife.micro.mporder.v1.subscribe.queryOrderList
+zeekrlife-mp-order,购车订单中台,GET,读,需参数,,/zeekrlife-mp-order/v1/subscribe/queryReservationList,com.zeekrlife.micro.mporder.v1.subscribe.queryReservationList
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/vehicle/configShare,com.zeekrlife.micro.mporder.v1.vehicle.configShare
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/vehicle/configShare,com.zeekrlife.micro.mporder.v1.vehicle.config.share
+zeekrlife-mp-order,购车订单中台,GET,读,异常1000000004,,/zeekrlife-mp-order/v1/vehicle/getUserOrderSub,com.zeekrlife.micro.mporder.v1.vehicle.getUserOrderSub
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/vehicle/initUpdateUserConfig,om.zeekrlife.micro.mporder.v1.vehicle.initUpdateUserConfig
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/vehicle/initUpdateUserConfig,com.zeekrlife.micro.mporder.v1.vehicle.initUpdateUserConfig
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/vehicle/order/sublist,com.zeekrlife.micro.mporder.v1.vehicle.order.sublist
+zeekrlife-mp-order,购车订单中台,GET,写(伪装成GET),未测,,/zeekrlife-mp-order/v1/vehicle/pub/shareConfig,com.zeekrlife.micro.mporder.v1.vehicle.pub.shareConfig
+zeekrlife-mp-order,购车订单中台,GET,读,服务异常,,/zeekrlife-mp-order/v1/vehicle/queryPreviewOrderDetail,com.zeekrlife.micro.mporder.v1.vehicle.queryPreviewOrderDetail
+zeekrlife-mp-order,购车订单中台,GET,读,404,,/zeekrlife-mp-order/v1/vehicle/store/check,com.zeekrlife.micro.mporder.v1.vehicle.store.check
+zeekrlife-mp-order,购车订单中台,POST,写,未测,,/zeekrlife-mp-order/v1/vehicle/store/confirmMatchCar,com.zeekrlife.micro.mporder.v1.vehicle.store.confirmMatchCar
+zeekrlife-mp-order,购车订单中台,POST,读(可能),服务异常,,/zeekrlife-mp-order/v1/vehicle/store/toc/queryPresentOrderTips,com.zeekrlife.micro.mporder.v1.vehicle.store.toc.queryPresentOrderTips
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/vehicle/sublist,com.zeekrlife.micro.mporder.v1.vehicle.sublist
+zeekrlife-mp-order,购车订单中台,GET,读,成功,,/zeekrlife-mp-order/v1/vehicle/sublistV2,com.zeekrlife.micro.mporder.v1.vehicle.sublistV2
+zeekrlife-mp-osp,文件服务,POST,读(可能),未测,,/zeekrlife-mp-osp/v1/file/open/nativeCache/urls,com.zeekrlife.micro.mposp.v1.file.open.nativeCache.urls
+zeekrlife-mp-sconfig,门店配置,POST,读(可能),成功,,/zeekrlife-mp-sconfig/open/v1/category/getParentTree,com.zeekrlife.micro.mpsconfig.v1.category.open.getParentTree
+zeekrlife-mp-sconfig,门店配置,POST,读(可能),成功,,/zeekrlife-mp-sconfig/open/v1/store/count,com.zeekrlife.micro.mpsconfig.open.v1.store.count
+zeekrlife-mp-sconfig,门店配置,POST,写,未测,,/zeekrlife-mp-sconfig/open/v1/store/listToCNoAuth,com.zeekrlife.micro.mpsconfig.v1.store.open.listToCNoAuth
+zeekrlife-mp-sconfig,门店配置,POST,读(可能),服务异常,,/zeekrlife-mp-sconfig/v1/category/getParent,com.zeekrlife.micro.mpsconfig.v1.category.getParent
+zeekrlife-mp-sconfig,门店配置,POST,读(可能),成功,,/zeekrlife-mp-sconfig/v1/category/getParentTree,com.zeekrlife.micro.mpsconfig.v1.category.getParentTree
+zeekrlife-mp-sconfig,门店配置,POST,写,未测,,/zeekrlife-mp-sconfig/v1/partner/create,com.zeekrlife.micro.mpsconfig.v1.partner.create
+zeekrlife-mp-sconfig,门店配置,POST,读(可能),服务异常,获取店铺距离失败：指定参数缺失,/zeekrlife-mp-sconfig/v1/store/checkDistanceToC,com.zeekrlife.micro.mpsconfig.v1.store.checkDistanceToC
+zeekrlife-mp-sconfig,门店配置,POST,写,未测,,/zeekrlife-mp-sconfig/v1/store/collection/collection,com.zeekrlife.micro.mpsconfig.v1.store.collection.collection
+zeekrlife-mp-sconfig,门店配置,POST,读(可能),服务异常,,/zeekrlife-mp-sconfig/v1/store/getToC,com.zeekrlife.micro.mpsconfig.v1.store.getToC
+zeekrlife-mp-sconfig,门店配置,POST,读(可能),成功,,/zeekrlife-mp-sconfig/v1/store/listToC,com.zeekrlife.micro.mpsconfig.v1.store.listToC
+zeekrlife-mp-sic,签到中心,GET,写(伪装成GET),未测,,/zeekrlife-mp-sic/v1/signin/create,com.zeekrlife.micro.mpsic.v1.signin.create
+zeekrlife-mp-sic,签到中心,GET,读,需参数,,/zeekrlife-mp-sic/v1/signin/omission/page,com.zeekrlife.micro.mpsic.v1.signin.omission.page
+zeekrlife-mp-sic,签到中心,POST,读(可能),服务异常,签到编码不能为空,/zeekrlife-mp-sic/v1/signincalendar/list,com.zeekrlife.micro.mpsic.v1.signincalendar.list
+zeekrlife-mp-sic,签到中心,POST,读(可能),未测,,/zeekrlife-mp-sic/v1/signincalendar/poster,com.zeekrlife.micro.mpsic.v1.signincalendar.poster
+zeekrlife-mp-sic,签到中心,GET,读,需参数,,/zeekrlife-mp-sic/v1/signincentre/get,com.zeekrlife.micro.mpsic.v1.signincentre.get
+zeekrlife-mp-sic,签到中心,GET,读,服务异常,签到编码不能为空,/zeekrlife-mp-sic/v1/signinzgreen/get,com.zeekrlife.micro.mpsic.v1.signinzgreen.get
+zeekrlife-mp-store,门店与试驾,POST,读(可能),需参数,,/zeekrlife-mp-store/open/v1/autoShow/queryClue,com.zeekrlife.micro.store.adapter.web.v1.autoShow.queryClue
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/open/v1/autoShow/submitClue,com.zeekrlife.micro.store.adapter.web.v1.autoShow.submitClue
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/open/v1/coordinate/coordinateDetail,com.zeekrlife.micro.store.adapter.web.v1.coordinate.coordinateDetail
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/open/v1/coordinate/coordinateList,com.zeekrlife.micro.store.adapter.web.v1.coordinate.coordinateList
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/open/v1/coordinate/coordinateSubscribeList,com.zeekrlife.micro.store.adapter.web.v1.coordinate.coordinateSubscribeList
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/open/v1/store/itinerantExhibition/list,com.zeekrlife.micro.mpstore.v1.store.itinerantExhibition.list
+zeekrlife-mp-store,门店与试驾,GET,读,需参数,,/zeekrlife-mp-store/open/v1/store/queryAllStoreNums,com.zeekrlife.micro.mpstore.open.v1.store.queryAllStoreNums
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/open/v1/store/queryCityStoreInfo,com.zeekrlife.micro.mpstore.open.v1.store.queryCityStoreInfo
+zeekrlife-mp-store,门店与试驾,GET,读,成功,,/zeekrlife-mp-store/open/v1/store/queryProvinceStoreNums,com.zeekrlife.micro.mpstore.open.v1.store.queryProvinceStoreNums
+zeekrlife-mp-store,门店与试驾,POST,读(可能),服务异常,车型不能为空,/zeekrlife-mp-store/v1/clue/open/getClueGotoUrl,com.zeekrlife.micro.store.adapter.web.v1.clue.open.getClueGotoUrl
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/v1/clue/open/getZkCertClueTypes,com.zeekrlife.micro.store.adapter.web.v1.clue.open.getZkCertClueTypes
+zeekrlife-mp-store,门店与试驾,POST,读(可能),未测,,/zeekrlife-mp-store/v1/clue/open/officialSiteZkCertClue,com.zeekrlife.micro.store.adapter.web.v1.clue.open.officialSiteZkCertClue
+zeekrlife-mp-store,门店与试驾,POST,读(可能),未测,,/zeekrlife-mp-store/v1/clue/open/substitutionClue,com.zeekrlife.micro.store.adapter.web.v1.clue.open.substitutionClue
+zeekrlife-mp-store,门店与试驾,POST,读(可能),未测,,/zeekrlife-mp-store/v1/clue/open/substitutionClue/store,com.zeekrlife.micro.store.adapter.web.v1.clue.open.substitutionClue.store
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/v1/coordinate/getCoordinateAllFeatures,com.zeekrlife.micro.store.coordinate.getCoordinateAllFeatures
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/v1/coordinate/open/getCoordinateAllTypes,com.zeekrlife.micro.store.coordinate.getCoordinateAllTypes
+zeekrlife-mp-store,门店与试驾,GET,读,需参数,,/zeekrlife-mp-store/v1/driveActivity/open/getCityOpenTime,com.zeekrlife.micro.mpstore.v1.driveActivity.open.getCityOpenTime
+zeekrlife-mp-store,门店与试驾,GET,读,需参数,,/zeekrlife-mp-store/v1/driveActivity/open/getCityOpenTimePoint,com.zeekrlife.micro.mpstore.v1.driveActivity.open.getCityOpenTimePoint
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/v1/driveActivity/pub/submit,com.zeekrlife.micro.mpstore.v1.driveActivity.pub.submit
+zeekrlife-mp-store,门店与试驾,GET,读,需参数,,/zeekrlife-mp-store/v1/driveActivity/query,com.zeekrlife.micro.mpstore.v1.driveActivity.query
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/v1/store/assistant/getFellowInfoByMobile,com.zeekrlife.micro.mpstore.open.v1.store.getFellowInfoByMobile
+zeekrlife-mp-store,门店与试驾,GET,读,需参数,,/zeekrlife-mp-store/v1/store/pub/isExist,com.zeekrlife.micro.mpstore.v1.store.pub.isExist
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/v1/testDrive/create,com.zeekrlife.micro.store.adapter.web.v1.testDrive.create
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/v1/testDrive/getTestDriveByPhone,com.zeekrlife.micro.store.adapter.web.v1.testDrive.getTestDriveByPhone
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/v1/testDrive/open/create,com.zeekrlife.micro.store.adapter.web.v1.testDrive.open.create
+zeekrlife-mp-store,门店与试驾,POST,读(可能),需参数,,/zeekrlife-mp-store/v1/testDrive/open/getMobileCode,com.zeekrlife.micro.store.adapter.web.v1.testDrive.getMobileCode
+zeekrlife-mp-store,门店与试驾,POST,读(可能),需参数,,/zeekrlife-mp-store/v1/testDrive/open/getMobileCodeWithCaptchaCheck,com.zeekrlife.micro.store.adapter.web.v1.testDrive.getMobileCodeWithCaptchaCheck
+zeekrlife-mp-store,门店与试驾,POST,读(可能),成功,,/zeekrlife-mp-store/v1/testDrive/open/getTestDriveByPhone,com.zeekrlife.micro.store.adapter.web.v1.testDrive.open.getTestDriveByPhone
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/v1/testDrive/open/openCreateV2,com.zeekrlife.micro.store.adapter.web.v1.testDrive.open.openCreateV2
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/v1/testDrive/open/openCreateV3,com.zeekrlife.micro.store.adapter.web.v1.testDrive.open.openCreateV3
+zeekrlife-mp-store,门店与试驾,GET,读,未测,,/zeekrlife-mp-store/v1/testDrive/open/queryDriveTestCarSeries,com.zeekrlife.micro.store.adapter.web.v1.testDrive.open.queryDriveTestCarSeries
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/v1/testDrive/open/submitOrdinaryClueOpen,com.zeekrlife.micro.store.adapter.web.v1.testDrive.open.submitOrdinaryClue
+zeekrlife-mp-store,门店与试驾,POST,读(可能),未测,,/zeekrlife-mp-store/v1/testDrive/open/verifyMobileCode,com.zeekrlife.micro.store.adapter.web.v1.testDrive.verifyMobileCode
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/v1/testDrive/open/withDraw,com.zeekrlife.micro.store.adapter.web.v1.testDrive.open.withDraw
+zeekrlife-mp-store,门店与试驾,POST,写,未测,,/zeekrlife-mp-store/v1/testDrive/withDraw,com.zeekrlife.micro.store.adapter.web.v1.testDrive.withDraw
+zeekrlife-mp-unions,用车手册 / 联盟,GET,写(伪装成GET),未测,,/zeekrlife-mp-unions/open/v1/user-manual/menu/like,com.zeekrlife.micro.mpunions.open.v1.usermanual.menu.like
+zeekrlife-mp-unions,用车手册 / 联盟,GET,读,404,,/zeekrlife-mp-unions/open/v1/user-manual/menu/list,com.zeekrlife.micro.mpunions.open.v1.usermanual.menu.list
+zeekrlife-mp-unions,用车手册 / 联盟,GET,读,404,,/zeekrlife-mp-unions/open/v1/user-manual/menu/listMenu,com.zeekrlife.micro.mpunions.open.v1.usermanual.menu.listmenu
+zeekrlife-mp-unions,用车手册 / 联盟,GET,写(伪装成GET),未测,,/zeekrlife-mp-unions/open/v1/user-manual/menu/userlike,com.zeekrlife.micro.mpunions.open.v1.usermanual.menu.userlike
+zeekrlife-mp-unions,用车手册 / 联盟,GET,写(伪装成GET),未测,,/zeekrlife-mp-unions/open/v1/user-manual/menu/userwhetherlike,com.zeekrlife.micro.mpunions.open.v1.usermanual.menu.userwhetherlike
+zeekrlife-mp-unions,用车手册 / 联盟,GET,写(伪装成GET),未测,,/zeekrlife-mp-unions/open/v1/user-manual/menu/wheatherlike,com.zeekrlife.micro.mpunions.open.v1.usermanual.menu.wheatherlike
+zeekrlife-mp-val,碳积分 / 行走,GET,读,成功,,/zeekrlife-mp-val/open/v1/carEnergy/queryActivitys,com.zeekrlife.micro.mpval.v1.carEnergy.queryActivitys
+zeekrlife-mp-val,碳积分 / 行走,POST,写,未测,,/zeekrlife-mp-val/v1/carEnergy/collectIntegralZeekrBalls,com.zeekrlife.micro.mpval.v1.carEnergy.collectIntegralZeekrBalls
+zeekrlife-mp-val,碳积分 / 行走,POST,写,未测,,/zeekrlife-mp-val/v1/carEnergy/collectedAllEnergy,com.zeekrlife.micro.mpval.v1.carEnergy.collectedAllEnergy
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/carEnergy/getLastDayWalkTime,com.zeekrlife.micro.mpval.v1.carEnergy.getLastDayWalkTime
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/carEnergy/getThisWeekRankPage,com.zeekrlife.micro.mpval.v1.carEnergy.getThisWeekRankPage
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/carEnergy/getTotalRankPage,com.zeekrlife.micro.mpval.v1.carEnergy.getTotalRankPage
+zeekrlife-mp-val,碳积分 / 行走,POST,写,未测,,/zeekrlife-mp-val/v1/carEnergy/getUncollectedBallsPageNew,com.zeekrlife.micro.mpval.v1.carEnergy.getUncollectedBallsPageNew
+zeekrlife-mp-val,碳积分 / 行走,POST,写,未测,,/zeekrlife-mp-val/v1/carEnergy/getUncollectedPage,com.zeekrlife.micro.mpval.v1.carEnergy.getUncollectedPage
+zeekrlife-mp-val,碳积分 / 行走,GET,写(伪装成GET),未测,,/zeekrlife-mp-val/v1/carEnergy/joinActivity,com.zeekrlife.micro.mpval.v1.carEnergy.joinActivity
+zeekrlife-mp-val,碳积分 / 行走,POST,写,未测,,/zeekrlife-mp-val/v1/carEnergy/modifySkin,com.zeekrlife.micro.mpval.v1.carEnergy.modifySkin
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),未测,,/zeekrlife-mp-val/v1/carEnergy/qryEnvAchievements,com.zeekrlife.micro.mpval.v1.carEnergy.qryEnvAchievements
+zeekrlife-mp-val,碳积分 / 行走,GET,读,成功,,/zeekrlife-mp-val/v1/carEnergy/queryActivityInfo,com.zeekrlife.micro.mpval.v1.carEnergy.queryActivityInfo
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/carEnergy/queryEnergyRecords,com.zeekrlife.micro.mpval.v1.carEnergy.queryEnergyRecords
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/carEnergy/queryRewardRecords,com.zeekrlife.micro.mpval.v1.carEnergy.queryRewardRecords
+zeekrlife-mp-val,碳积分 / 行走,GET,写(伪装成GET),成功,,/zeekrlife-mp-val/v1/carEnergy/quitActivity,com.zeekrlife.micro.mpval.v1.carEnergy.quitActivity
+zeekrlife-mp-val,碳积分 / 行走,POST,写,未测,,/zeekrlife-mp-val/v1/carEnergy/quitWalkActivity,com.zeekrlife.micro.mpval.v1.carEnergy.quitWalkActivity
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/forestRanking/getLastWeekRankPageV2,com.zeekrlife.micro.mpval.v1.carEnergy.getLastWeekRankPageV2
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/forestRanking/getLastWeekRankPageV2,com.zeekrlife.micro.mpval.v1.carEnergy.getLastWeekRankPage
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/forestRanking/getThisWeekRankPageV2,com.zeekrlife.micro.mpval.v1.forestRanking.getThisWeekRankPageV2
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/forestRanking/getTotalRankPageV2,com.zeekrlife.micro.mpval.v1.forestRanking.getTotalRankPageV2
+zeekrlife-mp-val,碳积分 / 行走,POST,写,未测,,/zeekrlife-mp-val/v1/walkData/initDayWalkData,com.zeekrlife.micro.mpval.v1.walkData.initDayWalkData
+zeekrlife-mp-val,碳积分 / 行走,POST,读(可能),成功,,/zeekrlife-mp-val/v1/walkData/queryUserWalkData,com.zeekrlife.micro.mpval.v1.walkData.queryUserWalkData
+zeekrlife-od-news,资讯,GET,读,未测,,/zeekrlife-od-news/v1/open/news/${columnId}/${newsId},com.zeekrlife.micro.odnews.v1.news
+zeekrlife-od-news,资讯,GET,读,异常200,,/zeekrlife-od-news/v1/open/news/list,com.zeekrlife.micro.odnews.v1.news.list
+zeekrlife-od-news,资讯,GET,读,异常200,,/zeekrlife-od-news/v1/open/news/top/list,com.zeekrlife.micro.odnews.v1.news.top.list
+zeekrlife-pricing-order,定价与券,POST,读(可能),成功,,/zeekrlife-pricing-order/v1/order/pub/toc/getCoupons,com.zeekrlife.micro.mporder.v1.order.pub.getCoupons
+zeekrlife-pricing-order,定价与券,POST,读(可能),成功,,/zeekrlife-pricing-order/v1/order/pub/toc/getDynamicCoupons,com.zeekrlife.micro.mporder.v1.order.pub.getDynamicCoupons
+zeekrlife-rpc-order,订单 RPC,POST,读(可能),404,,/zeekrlife-rpc-order/v1/model/pub/anonymousModelConfig/getUnlimitedWxacode,com.zeekrlife.micro.mporder.v1.model.pub.anonymousModelConfig.getUnlimitedWxacode
+zeekrlife-rpc-order,订单 RPC,POST,读(可能),成功,,/zeekrlife-rpc-order/v1/other/business/pub/zeekrHome,com.zeekrlife.micro.mporder.v1.other.business.pub.zeekrHome
+zeekrlife-search-api,搜索,POST,写,未测,,/zeekrlife-search-api/search/open/api/addFeedBackInfo,com.zeekrlife.dod.search.api.controller.SearchApiController.search.open.api.addFeedBackInfo
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/commonSearch,com.zeekrlife.dod.search.api.controller.SearchApiController.search.open.api.commonSearch
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/getKeywordsList,com.zeekrlife.dod.search.api.controller.SearchApiController.search.open.api.getKeywordsList
+zeekrlife-search-api,搜索,POST,读(可能),未测,,/zeekrlife-search-api/search/open/api/new/behaviorTrack,com.zeekrlife.dod.search.api.controller.search.open.api.new.behaviorTrack
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/new/commonSearch,com.zeekrlife.dod.search.api.controller.search.open.api.new.commonSearch
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/new/complete,com.zeekrlife.dod.search.api.controller.search.open.api.new.complete
+zeekrlife-search-api,搜索,GET,读,异常500,,/zeekrlife-search-api/search/open/api/new/getPictureInfoPageVO,com.zeekrlife.dod.search.api.controller.search.open.api.new.getPictureInfoPageVO
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/new/getQuestionTagList,com.zeekrlife.dod.search.api.controller.search.open.api.new.getQuestionTagList
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/new/getTopicList,com.zeekrlife.dod.search.api.controller.search.open.api.new.TopicPageVO
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/new/searchActive,com.zeekrlife.dod.search.api.controller.search.open.api.new.searchActive
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/new/searchQuestion,com.zeekrlife.dod.search.api.controller.search.open.api.new.searchQuestion
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/new/searchSquare,com.zeekrlife.dod.search.api.controller.search.open.api.new.searchSquare
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/new/searchUser,com.zeekrlife.dod.search.api.controller.search.open.api.new.searchUser
+zeekrlife-search-api,搜索,GET,读,成功,,/zeekrlife-search-api/search/open/api/searchDetail,com.zeekrlife.dod.search.api.controller.SearchApiController.search.open.api.searchDetail
