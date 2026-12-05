@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zeekr-mcp"
-version = "4.1.0"
-description = "Domestic Zeekr China 5-plane API client & 90-tool MCP server with points/sign-in/Z-Green/campaigns & bundled 1,073-endpoint catalog (zero deps, BYOK)"
+version = "4.2.0"
+description = "Domestic Zeekr China 5-plane API client & 91-tool MCP server with Sentry/mode switches, points/sign-in/Z-Green/campaigns & bundled 1,073-endpoint catalog (zero deps, BYOK)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

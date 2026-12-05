@@ -1,14 +1,14 @@
 # zeekr-mcp
 
-国内极氪（Zeekr China）全量多平面 API 客户端与 **MCP Server v4.1**（纯 Python 标准库，零三方依赖，BYOK 零硬编码密钥）。
+国内极氪（Zeekr China）全量多平面 API 客户端与 **MCP Server v4.2**（纯 Python 标准库，零三方依赖，BYOK 零硬编码密钥，支持 `ZEEKR_DISABLED_TOOLS` 按需禁用高危工具）。
 
 > **免责声明**：本项目仅用于个人自有车辆与授权账号的互操作研究，不内置任何厂商密钥或个人凭据，不隶属于极氪、吉利或亿咖通。请勿高频滥用接口。
 
-## 功能概览（90 个 MCP 工具 + 内置 1,073 条全量目录检索）
+## 功能概览（91 个 MCP 工具 + 内置 1,073 条全量目录检索）
 
-覆盖国内极氪 **5 套 HTTP 后端平面**，其中 **80+ 只读 MCP 工具 + 295 条 ToC 目录接口均已实测线上 `HTTP 200` 跑通**：
+覆盖国内极氪 **5 套 HTTP 后端平面**，其中 **81+ 只读 MCP 工具 + 295 条 ToC 目录接口均已实测线上 `HTTP 200` 跑通**：
 
-- **车联网 GRIC v2.1（15 个）**：`zeekr_get_vehicle_status`（125+ 车况字段）、`zeekr_get_soc`（充电限值）、`zeekr_get_vehicles`、`zeekr_get_vehicle_detail`、`zeekr_get_capabilities`（72 项能力码）、`zeekr_get_vehicle_settings`、`zeekr_app_heartbeat`、`zeekr_get_booking_charge`、`zeekr_get_fragrance`、`zeekr_get_sentry_pics`、`zeekr_get_share_list`、`zeekr_get_antitheft_status`、`zeekr_get_digital_keys`、`zeekr_remote_control`、`zeekr_refresh_gric_token`
+- **车联网 GRIC v2.1（16 个）**：`zeekr_get_vehicle_status`（125+ 车况字段，摘要含电量/续航/哨兵/胎压/位置/中文时间）、`zeekr_get_control_state`（哨兵模式 `sentry_mode_on`、驻车舒享、露营/洗车/访客模式、冰箱与手套箱开关）、`zeekr_get_soc`（充电限值）、`zeekr_get_vehicles`、`zeekr_get_vehicle_detail`、`zeekr_get_capabilities`（72 项能力码）、`zeekr_get_vehicle_settings`、`zeekr_app_heartbeat`、`zeekr_get_booking_charge`、`zeekr_get_fragrance`、`zeekr_get_sentry_pics`、`zeekr_get_share_list`、`zeekr_get_antitheft_status`、`zeekr_get_digital_keys`、`zeekr_remote_control`、`zeekr_refresh_gric_token`
 - **车况深挖与计划（19 个）**：`zeekr_get_power_mode`、`zeekr_get_qrvs`（快充实时电压/电流/功率）、`zeekr_get_vtm`（热管理/预空调）、`zeekr_get_fridge`、`zeekr_get_widget_status`、`zeekr_get_charging_plan`（预约充电计划）、`zeekr_get_discharge_soc`（对外放电 SOC）、`zeekr_get_latest_travel_plan`、`zeekr_get_booking_vtm`、`zeekr_get_travel_plan_list`（出发计划 v2）、`zeekr_get_ai_climate`、`zeekr_get_smart_temp`、`zeekr_get_fridge_data`、`zeekr_get_trip_journal`（行车日志分页）、`zeekr_get_car_message_count`、`zeekr_list_iot_products`（灵动贴/安全舱等）、`zeekr_list_fences`（电子围栏）、`zeekr_get_sentinel_photos`、`zeekr_get_digital_key_slots`
 - **行程与月度充电记录（2 个）**：`zeekr_get_trip_mileage`、`zeekr_get_charge_log_monthly`
 - **充电地图 & 浩瀚能源（8 个）**：`zeekr_search_charging_stations`（附近充电站 V4）、`zeekr_get_charging_bubbles`（地图气泡聚合）、`zeekr_get_charging_map_config`、`zeekr_get_active_charge_order`、`zeekr_get_station_detail`（电站详情与电价）、`zeekr_get_station_dynamic`（实时快/慢充空枪与功率）、`zeekr_get_station_connectors`（逐枪明细）、`zeekr_haohan_config`

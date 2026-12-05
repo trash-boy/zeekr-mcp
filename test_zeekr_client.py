@@ -14,6 +14,7 @@ from zeekr_client import (
     _is_auth_expired,
     aliyun_apigw_sign,
     format_charging_stations,
+    format_control_state,
     format_vehicle_summary,
     gric_build_string_to_sign,
     gric_encode_body,
@@ -120,6 +121,7 @@ class ZeekrSigningTests(unittest.TestCase):
             "code": "0",
             "data": {
                 "updateTime": 1796267934000,
+                "basic": {"vstdModeStatus": "2", "position": {"latitude": "31.3", "longitude": "121.5"}},
                 "electricVehicleStatus": {"chargeLevel": "84", "distanceToEmptyOnBatteryOnly": "437", "chargeSts": "0", "statusOfChargerConnection": "0"},
                 "climateStatus": {"interiorTemp": "19.5"},
                 "pollutionStatus": {"interiorPM25": "1"},
@@ -130,8 +132,35 @@ class ZeekrSigningTests(unittest.TestCase):
         summary = format_vehicle_summary(sample)
         self.assertEqual(summary["soc_pct"], "84")
         self.assertEqual(summary["range_km"], "437")
+        self.assertTrue(summary["sentry_mode_on"])
+        self.assertEqual(summary["sentry_mode_status"], "2")
+        self.assertIn("+08:00", summary["update_time_cst"])
         self.assertEqual(summary["doors_open"]["trunk"], "0")
         self.assertEqual(summary["tire_pressure"]["fl"], "250")
+
+    def test_format_control_state(self) -> None:
+        sample = {
+            "code": "0",
+            "data": {
+                "vstdModeState": "1",
+                "vstdModeStatusEventId": "1796364099241",
+                "parkingComfortState": "1",
+                "campingModeState": "0",
+                "washCarModeState": "0",
+                "visitorModeState": "0",
+                "repairModeState": "0",
+                "overheatState": "0",
+                "gpsstate": "1",
+                "storageBoxStatus": [{"boxId": "3", "status": "1"}],
+            },
+        }
+        state = format_control_state(sample)
+        self.assertTrue(state["sentry_mode_on"])
+        self.assertEqual(state["vstd_mode_state"], "1")
+        self.assertIn("+08:00", state["sentry_event_time_cst"])
+        self.assertTrue(state["parking_comfort_on"])
+        self.assertFalse(state["camping_mode_on"])
+        self.assertTrue(state["glovebox_locked"])
 
     def test_format_charging_stations(self) -> None:
         sample = {
@@ -150,7 +179,7 @@ class ZeekrSigningTests(unittest.TestCase):
     def test_all_mcp_tool_schemas_valid(self) -> None:
         names = [t["name"] for t in TOOLS]
         self.assertEqual(len(names), len(set(names)), "Duplicate MCP tool names detected")
-        self.assertEqual(len(names), 90)
+        self.assertEqual(len(names), 91)
         for t in TOOLS:
             self.assertTrue(t["name"].startswith("zeekr_"))
             self.assertTrue(t["description"])
@@ -169,6 +198,7 @@ class ZeekrSigningTests(unittest.TestCase):
     def test_deep_status_tools_present(self) -> None:
         names = {t["name"] for t in TOOLS}
         for tool in (
+            "zeekr_get_control_state",
             "zeekr_get_qrvs",
             "zeekr_get_charging_plan",
             "zeekr_get_travel_plan_list",
@@ -221,8 +251,8 @@ class ZeekrSigningTests(unittest.TestCase):
 
         self.assertEqual(r1["result"]["serverInfo"]["name"], "zeekr-mcp")
         tool_names = [t["name"] for t in r2["result"]["tools"]]
-        self.assertEqual(len(tool_names), 90)
-        for must_have in ("zeekr_get_soc", "zeekr_search_charging_stations", "zeekr_get_station_connectors", "zeekr_search_service_shops", "zeekr_remote_control", "zeekr_publish_post", "zeekr_scan_points_campaigns", "zeekr_daily_signin", "zeekr_collect_energy_balls", "zeekr_raw_request"):
+        self.assertEqual(len(tool_names), 91)
+        for must_have in ("zeekr_get_soc", "zeekr_get_control_state", "zeekr_search_charging_stations", "zeekr_get_station_connectors", "zeekr_search_service_shops", "zeekr_remote_control", "zeekr_publish_post", "zeekr_scan_points_campaigns", "zeekr_daily_signin", "zeekr_collect_energy_balls", "zeekr_raw_request"):
             self.assertIn(must_have, tool_names)
 
 

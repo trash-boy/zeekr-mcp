@@ -413,6 +413,10 @@ class GricClient:
         )
 
     # --- Remote Control & Fragrance ---
+    def control_state(self) -> tuple[int, dict[str, Any]]:
+        """Query live vehicle control-mode switches (Sentry Mode vstdModeState, parking comfort, camping, visitor, etc.)."""
+        return self.request("GET", "/ms-app-bff/api/v1.0/remoteControl/getVehicleState")
+
     def fragrance(self) -> tuple[int, dict[str, Any]]:
         return self.request("GET", "/ms-app-bff/api/v1.0/remoteControl/queryVehicleFragrance")
 
@@ -1243,6 +1247,43 @@ class ZeekrMallClient:
 # ---------------- Formatters ----------------
 
 
+def _fmt_ts_cst(val: Any) -> str | None:
+    if val is None:
+        return None
+    s = str(val).strip()
+    if not s.isdigit():
+        return None
+    try:
+        import datetime as _dt
+
+        ts = int(s) / 1000 if int(s) > 10**12 else int(s)
+        tz = _dt.timezone(_dt.timedelta(hours=8))
+        return _dt.datetime.fromtimestamp(ts, tz=tz).strftime("%Y-%m-%d %H:%M:%S +08:00")
+    except (ValueError, OSError, OverflowError):
+        return None
+
+
+def format_control_state(resp: dict[str, Any]) -> dict[str, Any]:
+    d = resp.get("data") or {}
+    vstd = str(d.get("vstdModeState")) if d.get("vstdModeState") is not None else None
+    boxes = d.get("storageBoxStatus") if isinstance(d.get("storageBoxStatus"), list) else []
+    glovebox = next((b for b in boxes if isinstance(b, dict) and str(b.get("boxId")) == "3"), None)
+    return {
+        "sentry_mode_on": (vstd == "1") if vstd is not None else None,
+        "vstd_mode_state": vstd,
+        "sentry_event_time_cst": _fmt_ts_cst(d.get("vstdModeStatusEventId")),
+        "parking_comfort_on": str(d.get("parkingComfortState")) == "1" if d.get("parkingComfortState") is not None else None,
+        "camping_mode_on": str(d.get("campingModeState")) == "1" if d.get("campingModeState") is not None else None,
+        "wash_car_mode_on": str(d.get("washCarModeState")) == "1" if d.get("washCarModeState") is not None else None,
+        "visitor_mode_on": str(d.get("visitorModeState")) == "1" if d.get("visitorModeState") is not None else None,
+        "repair_mode_on": str(d.get("repairModeState")) == "1" if d.get("repairModeState") is not None else None,
+        "overheat_protection_on": str(d.get("overheatState")) == "1" if d.get("overheatState") is not None else None,
+        "gps_enabled": str(d.get("gpsstate")) == "1" if d.get("gpsstate") is not None else None,
+        "fridge": d.get("fridgeState"),
+        "glovebox_locked": str(glovebox.get("status")) == "1" if isinstance(glovebox, dict) and glovebox.get("status") is not None else None,
+    }
+
+
 def format_vehicle_summary(resp: dict[str, Any]) -> dict[str, Any]:
     d = resp.get("data") or {}
     ev = d.get("electricVehicleStatus") or {}
@@ -1250,6 +1291,9 @@ def format_vehicle_summary(resp: dict[str, Any]) -> dict[str, Any]:
     sa = d.get("drivingSafetyStatus") or {}
     ma = d.get("additionalMaintenanceStatus") or {}
     po = d.get("pollutionStatus") or {}
+    ba = d.get("basic") or {}
+    vstd_status = str(ba.get("vstdModeStatus")) if ba.get("vstdModeStatus") is not None else None
+    pos = ba.get("position") if isinstance(ba.get("position"), dict) else {}
     return {
         "soc_pct": ev.get("chargeLevel"),
         "range_km": ev.get("distanceToEmptyOnBatteryOnly"),
@@ -1260,6 +1304,8 @@ def format_vehicle_summary(resp: dict[str, Any]) -> dict[str, Any]:
         "interior_temp_c": cl.get("interiorTemp"),
         "pm25": po.get("interiorPM25"),
         "central_locked": sa.get("centralLockingStatus"),
+        "sentry_mode_on": (vstd_status in ("1", "2")) if vstd_status is not None else None,
+        "sentry_mode_status": vstd_status,
         "doors_open": {
             "fl": sa.get("doorOpenStatusDriver"),
             "fr": sa.get("doorOpenStatusPassenger"),
@@ -1276,7 +1322,9 @@ def format_vehicle_summary(resp: dict[str, Any]) -> dict[str, Any]:
         },
         "odometer_km": ma.get("odometer"),
         "battery_soh": ma.get("stateOfHealth"),
+        "position": {"latitude": pos.get("latitude"), "longitude": pos.get("longitude")} if pos else None,
         "update_time": d.get("updateTime"),
+        "update_time_cst": _fmt_ts_cst(d.get("updateTime")),
     }
 
 

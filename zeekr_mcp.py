@@ -25,11 +25,12 @@ from zeekr_client import (
     GricClient,
     HaohanClient,
     TocClient,
+    format_control_state,
     format_vehicle_summary,
     load_dotenv,
 )
 
-SERVER_INFO = {"name": "zeekr-mcp", "version": "4.1.0"}
+SERVER_INFO = {"name": "zeekr-mcp", "version": "4.2.0"}
 PROTOCOL_VERSION = "2024-11-05"
 
 _EMPTY_SCHEMA = {"type": "object", "properties": {}, "additionalProperties": False}
@@ -39,7 +40,12 @@ TOOLS: list[dict[str, Any]] = [
     {"name": "zeekr_get_soc", "description": "[GRIC v2.1] Query target charging SOC limit (in tenths, e.g. 1000 = 100.0%). For actual live battery SOC %, use zeekr_get_vehicle_status.", "inputSchema": _EMPTY_SCHEMA},
     {
         "name": "zeekr_get_vehicle_status",
-        "description": "[GRIC v2.1] Query full vehicle status (125+ fields across 10 sections). Set raw=true for full payload.",
+        "description": "[GRIC v2.1] Query full vehicle status (125+ fields across 10 sections; summary includes soc_pct, range_km, sentry_mode_on/vstdModeStatus, doors, tires, position, update_time_cst). Set raw=true for full payload.",
+        "inputSchema": {"type": "object", "properties": {"raw": {"type": "boolean", "default": False}}, "additionalProperties": False},
+    },
+    {
+        "name": "zeekr_get_control_state",
+        "description": "[GRIC v2.1] Query live vehicle control-mode switches (Sentry Mode / 哨兵模式 sentry_mode_on via vstdModeState, parking comfort, camping, wash-car, visitor, repair, fridge, glovebox). Set raw=true for full payload.",
         "inputSchema": {"type": "object", "properties": {"raw": {"type": "boolean", "default": False}}, "additionalProperties": False},
     },
     {"name": "zeekr_get_vehicles", "description": "[GRIC v2.1] List bound vehicles (vin, plateNo, seriesCode, tspHost, tspPlatform, ownerFlag).", "inputSchema": _EMPTY_SCHEMA},
@@ -609,6 +615,9 @@ def dispatch_tool(name: str, args: dict[str, Any]) -> tuple[bool, Any]:
         elif name == "zeekr_get_vehicle_status":
             code, raw = GricClient.from_env().vehicle_status()
             data = format_vehicle_summary(raw) if (not args.get("raw") and code == 200 and str(raw.get("code")) == "0") else raw
+        elif name == "zeekr_get_control_state":
+            code, raw = GricClient.from_env().control_state()
+            data = format_control_state(raw) if (not args.get("raw") and code == 200 and str(raw.get("code")) == "0") else raw
         elif name == "zeekr_get_vehicles":
             code, data = GricClient.from_env().favorite_vehicles()
         elif name == "zeekr_get_vehicle_detail":
@@ -1018,6 +1027,10 @@ def _send(obj: dict[str, Any]) -> None:
     sys.stdout.flush()
 
 
+def _disabled_tools() -> set[str]:
+    return {t.strip() for t in os.environ.get("ZEEKR_DISABLED_TOOLS", "").split(",") if t.strip()}
+
+
 def handle_message(msg: dict[str, Any]) -> None:
     req_id = msg.get("id")
     method = msg.get("method", "")
@@ -1030,9 +1043,14 @@ def handle_message(msg: dict[str, Any]) -> None:
     elif method == "ping":
         _send({"jsonrpc": "2.0", "id": req_id, "result": {}})
     elif method == "tools/list":
-        _send({"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}})
+        disabled = _disabled_tools()
+        _send({"jsonrpc": "2.0", "id": req_id, "result": {"tools": [t for t in TOOLS if t["name"] not in disabled]}})
     elif method == "tools/call":
-        is_err, payload = dispatch_tool(params.get("name", ""), params.get("arguments") or {})
+        name = params.get("name", "")
+        if name in _disabled_tools():
+            is_err, payload = True, {"error": f"Tool {name} is disabled by ZEEKR_DISABLED_TOOLS"}
+        else:
+            is_err, payload = dispatch_tool(name, params.get("arguments") or {})
         _send({"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, indent=2)}], "isError": is_err}})
     elif req_id is not None:
         _send({"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}})
